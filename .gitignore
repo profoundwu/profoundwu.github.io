@@ -12,7 +12,8 @@ _site
 
 # NPM dependencies
 node_modules
-package-lock.json
+playwright-report/
+test-results/
 
 # IDE configurations
 .idea

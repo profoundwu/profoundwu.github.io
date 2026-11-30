@@ -17,3 +17,19 @@ jobs:
         env:
           JEKYLL_ENV: production
       - run: bundle exec htmlproofer _site --disable-external --allow-hash-href
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Upload browser check diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: browser-checks-pr
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

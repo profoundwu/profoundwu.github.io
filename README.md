@@ -66,6 +66,30 @@ bundle exec htmlproofer _site --disable-external --allow-hash-href
 
 `.github/workflows/check.yml` 检查 PR；`pages-deploy.yml` 负责正式部署。构建产物 `_site/` 不提交到仓库。
 
+## 浏览器回归检查
+
+安装 Node.js 22，完成上面的生产构建后运行：
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+测试使用 Chromium 检查桌面和手机页面，覆盖页面初始化、明暗模式与刷新记忆、搜索、目录跳转及关键配色。测试会自动在本机启动和关闭静态预览，不会访问正式站点。
+
+Ruby 通过 Docker 运行时，可先构建，再在宿主机运行上述 npm 命令：
+
+```sh
+docker run --rm -v "$PWD:/site" -w /site -e BUNDLE_PATH=/site/vendor/bundle -e JEKYLL_ENV=production ruby:3.4-bookworm bundle exec jekyll build
+```
+
+默认检查 `_site/`。使用其他构建目录可设置 `E2E_SITE_DIR`；构建使用非空 `baseurl` 时，还须将相同前缀传给测试，例如 `E2E_BASE_PATH=/blog npm run test:e2e`。测试使用本机 4173 端口，端口被占用时会停止，避免误测其他站点。
+
+本地下载浏览器较慢时，可以将 `E2E_CHROMIUM_EXECUTABLE_PATH` 设为已有 Chrome / Chromium 可执行文件的绝对路径。CI 默认安装与锁定的 Playwright 版本匹配的浏览器。
+
+PR 和正式部署前均执行同一套检查，失败会阻止发布。失败的截图、浏览器异常和 trace 保存在 `test-results/`，HTML 报告位于 `playwright-report/`；CI 会将这些文件作为 artifact 保留 7 天。本地可运行 `npx playwright show-report` 查看报告。
+
 ## 修改外观和内容
 
 - `_config.yml`：姓名、签名、站点地址和头像。

@@ -67,6 +67,13 @@ exclude:
   - docs
   - prototype
   - tools
+  - tests
+  - playwright.config.mjs
+  - playwright-report
+  - test-results
+  - node_modules
+  - package.json
+  - package-lock.json
   - vendor
   - Dockerfile
   - compose.yaml
