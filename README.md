@@ -100,6 +100,7 @@ PR 和正式部署前均执行同一套检查，失败会阻止发布。失败�
 - `_includes/topbar.html`：顶部导航与搜索。
 - `_includes/related-posts.html`：合并相关文章与相邻文章，去重后最多 5 条。
 - `_includes/sidebar.html`：侧栏。
+- `assets/js/toc-navigation.js`：统一目录弹窗的安全打开、章节跳转、滚动恢复和高亮清理。Chirpy 继续负责目录生成、关闭按钮、Escape 和断点切换；与主题内部状态的适配集中在该文件内。
 - `_tabs/about.md`：关于页。
 - `assets/img/README.md`：星舰图片来源。
 - `_drafts/writing-example.md`：写作模板，不发布为正式文章。

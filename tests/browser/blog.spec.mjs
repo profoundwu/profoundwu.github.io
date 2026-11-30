@@ -96,7 +96,25 @@ test('搜索文章后可以返回首页列表', async ({ page, isMobile }) => {
 
 test('目录链接定位章节并恢复正文滚动', async ({ page, isMobile }) => {
   await openArticle(page);
-  if (isMobile) await page.getByRole('button', { name: '打开目录' }).click();
+  if (isMobile) {
+    const popup = page.locator('#toc-popup');
+    for (const method of ['button', 'backdrop']) {
+      await page.getByRole('button', { name: '打开目录' }).click();
+      const entry = page.locator('#toc-popup-content a.toc-link').last();
+      const restingColor = await entry.evaluate(element => getComputedStyle(element).color);
+      await entry.focus();
+      await expect(entry).toHaveCSS('color', 'rgb(82, 109, 165)');
+      if (method === 'button') await popup.getByRole('button', { name: 'Close' }).click();
+      else await page.mouse.click(1, 1);
+      await expect(popup).not.toBeVisible();
+
+      await page.getByRole('button', { name: '打开目录' }).click();
+      await expect(page.locator('#toc-popup-content a.toc-link').last()).toHaveCSS('color', restingColor);
+      await page.keyboard.press('Escape');
+      await expect(popup).not.toBeVisible();
+    }
+    await page.getByRole('button', { name: '打开目录' }).click();
+  }
   const links = page.locator(isMobile ? '#toc-popup-content a.toc-link' : '#toc a.toc-link');
   const link = links.last();
   const fragment = await link.getAttribute('href');
@@ -112,8 +130,25 @@ test('目录链接定位章节并恢复正文滚动', async ({ page, isMobile })
   if (isMobile) {
     await page.getByRole('button', { name: '打开目录' }).click();
     await expect(page.locator('#toc-popup')).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(page.locator('#toc-popup')).not.toBeVisible();
+    await expect(page.locator('#toc a.toc-link').first()).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole('button', { name: '打开目录' }).click();
+    await expect(page.locator('#toc-popup-content a.toc-link').last()).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('#toc-popup')).not.toBeVisible();
+
+    // Two activations in one frame must restore the reader's original setting.
+    await page.evaluate(() => {
+      document.documentElement.style.setProperty('scroll-behavior', 'smooth', 'important');
+      const trigger = document.getElementById('toc-solo-trigger');
+      for (let i = 0; i < 2; i++) {
+        trigger.click();
+        document.querySelector('#toc-popup-content a.toc-link:last-child').click();
+      }
+    });
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
   }
 });
 
