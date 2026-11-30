@@ -76,6 +76,11 @@
         placeholder="搜索"
       >
     </search>
+
+    <button id="bo-theme-toggle" class="bo-theme-toggle" type="button" aria-label="切换为黑暗模式" aria-pressed="false" title="切换为黑暗模式">
+      <svg class="bo-theme-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      <svg class="bo-theme-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A9 9 0 0 1 9.8 3.4 9 9 0 1 0 20.6 14.2Z"/></svg>
+    </button>
     <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">
       {{- site.data.locales[include.lang].search.cancel -}}
     </button>

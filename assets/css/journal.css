@@ -34,10 +34,10 @@
 .bo-site #search-input { padding: 0; font-size: 18px; color: #303139; min-width: 0; }
 .bo-site #search-input::placeholder { color: #303139; }
 .bo-site #search:focus-within { width: 220px; }
-.bo-home .bo-hero { display: block; min-height: 270px; border: 0; border-radius: 0; background: #fff; padding: 30px 32px; margin: 0 0 36px; box-shadow: none; overflow: hidden; }
+.bo-home .bo-hero { display: block; min-height: 320px; border: 1px solid #e6e9f0; border-radius: 8px; background: #fff; padding: 40px 36px; margin: 0 0 36px; box-shadow: none; overflow: hidden; }
 .bo-home .bo-eyebrow { font-size: 11px; letter-spacing: 2px; color: #737783; line-height: 1.5; margin-bottom: 24px; }
-.bo-home .bo-hero h1 { font-size: 38px !important; font-weight: 650; line-height: 1.6; margin: 0 !important; letter-spacing: 0; max-width: 65%; }
-.bo-home .bo-hero-art { width: 290px; height: 270px; right: 20px; top: 0; opacity: 1; }
+.bo-home .bo-hero h1 { font-size: 38px !important; font-weight: 650; line-height: 1.6; margin: 0 !important; letter-spacing: 0; max-width: 52%; }
+.bo-home .bo-hero-art { width: 520px; height: 320px; right: 8px; top: 0; opacity: 1; }
 .bo-section-head { display: flex; align-items: center; justify-content: space-between; padding: 0 0 20px; border-bottom: 1px solid #dfe2e9; gap: 16px; }
 .bo-section-head h2 { font-size: 22px; font-weight: 650; line-height: 1.5; margin: 0; }
 .bo-section-head > a { font-size: 15px; color: #526c96; border: 0; white-space: nowrap; }
@@ -79,6 +79,7 @@
 .bo-post article[data-toc] div[class^=language-] .code-header::before { content: ''; display: block; width: 10px; height: 10px; border-radius: 50%; margin-left: 14px; background: #ff5f57; box-shadow: 16px 0 0 #febc2e,32px 0 0 #28c840; }
 .bo-post article[data-toc] div[class^=language-] .code-header > span { justify-self: center; margin-left: 0; }
 @media(min-width:992px) {
+  .bo-home .bo-post-link { padding-inline: 32px; }
   .bo-site #sidebar { display: none !important; }
   /* Remove Chirpy's wide-screen sidebar inset so both page rules align. */
   .bo-site #tail-wrapper { padding-inline: 0 !important; }
@@ -103,7 +104,7 @@
   .bo-site #search-input { font-size: 16px; }
   .bo-site #search .fa-search { font-size: 14px; }
   .bo-home .bo-hero h1 { font-size: 32px !important; }
-  .bo-home .bo-hero-art { right: 0; width: 240px; }
+  .bo-home .bo-hero-art { right: 0; width: 330px; }
 }
 @media(max-width:767px) {
   .bo-home { background: #f5f6fa; }
@@ -111,7 +112,7 @@
   .bo-home .bo-hero { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); height: 178px; min-height: 178px; padding: 22px; border: 1px solid #e6e9f0; border-radius: 16px; margin-bottom: 26px; box-shadow: none; }
   .bo-home .bo-eyebrow { grid-area: 1/1; font-size: 9px; letter-spacing: 1.2px; line-height: 1.5; margin-bottom: 16px; }
   .bo-home .bo-hero h1 { grid-area: 2/1; align-self: center; font-size: clamp(21px,6.4vw,25px) !important; line-height: 1.6; max-width: 100%; }
-  .bo-home .bo-hero-art { grid-area: 2/1; align-self: center; justify-self: end; position: static; margin-right: -18px; width: clamp(100px,calc(100vw - 258px),132px); height: auto; aspect-ratio: 1; opacity: 1; }
+  .bo-home .bo-hero-art { grid-area: 2/1; align-self: center; justify-self: end; position: static; margin-right: -18px; width: clamp(100px,calc(100vw - 258px),132px); height: auto; aspect-ratio: 3 / 2; opacity: 1; }
   .bo-section-head { border: 0; padding: 0 2px 16px; gap: 12px; }
   .bo-section-head h2 { font-size: 19px; }
   .bo-section-head > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }

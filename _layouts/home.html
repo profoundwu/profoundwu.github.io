@@ -10,7 +10,70 @@ layout: default
 <section class="bo-hero" aria-label="欢迎">
   <div class="bo-eyebrow"><span></span>A DEVELOPER'S JOURNAL</div>
   <h1>把问题想清楚，<br>把经验写下来。</h1>
-<svg class="bo-hero-art" viewBox="0 0 240 240" aria-hidden="true"><defs><filter id="soft-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#6c6a88" flood-opacity=".09"/></filter></defs><g fill="none" stroke="#e6e7ed" stroke-width="1.2"><path d="M47 64h75q15 0 15 15v72q0 15 15 15h39M47 176h40q15 0 15-15v-55q0-15 15-15h77"/><circle cx="47" cy="64" r="3" fill="white"/><circle cx="47" cy="176" r="3" fill="white"/></g><g filter="url(#soft-shadow)"><rect x="72" y="74" width="95" height="80" rx="17" fill="white" stroke="#ececf2"/><rect x="84" y="86" width="71" height="43" rx="9" fill="#eef3ff"/><path d="m104 100-7 6 7 6m29-12 7 6-7 6m-12-15-5 18" stroke="#91a8df" stroke-width="2.3" fill="none"/><rect x="85" y="139" width="31" height="3" rx="1.5" fill="#e2e6ef"/><rect x="121" y="139" width="17" height="3" rx="1.5" fill="#eceef4"/><rect x="28" y="40" width="49" height="49" rx="15" fill="white" stroke="#eeeeF2"/><rect x="36" y="48" width="33" height="33" rx="10" fill="#e4f7ef"/><path d="m44 65 5 5 10-11" stroke="#8cc5b1" stroke-width="2" fill="none"/><rect x="167" y="145" width="50" height="50" rx="16" fill="white" stroke="#eeeeF2"/><rect x="175" y="153" width="34" height="34" rx="11" fill="#faeaf1"/><path d="M183 164h18m-18 6h18m-18 6h10" stroke="#d3a6bb" stroke-width="2" fill="none"/><circle cx="194" cy="72" r="20" fill="white" stroke="#eeeeF2"/><path d="M187 72h14m-7-7v14" stroke="#b5b0dd" stroke-width="2"/></g><g fill="#e4e6ef" stroke="none"><circle cx="56" cy="133" r="2"/><circle cx="153" cy="41" r="2"/><circle cx="143" cy="199" r="2"/></g></svg></section>
+<svg class="bo-hero-art" viewBox="28 16 452 280" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="hero-code-color" x1="137" y1="157" x2="211" y2="168" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b596f3"/><stop offset="1" stop-color="#ed77c3"/>
+    </linearGradient>
+    <linearGradient id="hero-dot-fade" x1="135" y1="0" x2="450" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <pattern id="hero-dot-pattern" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="#b5b7c8"/>
+    </pattern>
+    <mask id="hero-dot-mask"><rect x="130" y="12" width="337" height="286" fill="url(#hero-dot-fade)"/></mask>
+    <filter id="hero-editor-shadow" x="-25%" y="-25%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#5c3c68" flood-opacity=".28"/>
+    </filter>
+    <filter id="hero-document-shadow" x="-20%" y="-20%" width="145%" height="155%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#474459" flood-opacity=".12"/>
+    </filter>
+    <filter id="hero-code-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <clipPath id="hero-editor-clip"><rect x="48" y="78" width="280" height="194" rx="15"/></clipPath>
+  </defs>
+  <rect x="130" y="12" width="337" height="286" fill="url(#hero-dot-pattern)" mask="url(#hero-dot-mask)" opacity=".7"/>
+  <g stroke-linecap="round">
+    <path d="M165 81c8-47 42-53 66-23" stroke="#bfabe3" stroke-width="3"/>
+    <path d="M168 65c10-32 34-37 56-19" stroke="#d6cae9" stroke-width="1.3"/>
+    <path d="M304 223c40 42 76 19 90-10" stroke="#353342" stroke-width="3"/>
+    <path d="M310 212c33 41 65 24 78 5" stroke="#9690a7" stroke-width="1.2"/>
+  </g>
+  <g fill="#cfbee9"><circle cx="140" cy="60" r="3.7"/><circle cx="230" cy="36" r="2.5"/></g>
+  <g fill="#373444"><circle cx="164" cy="50" r="1.8"/><circle cx="398" cy="236" r="3.6"/><circle cx="413" cy="220" r="1.7"/></g>
+  <g filter="url(#hero-editor-shadow)">
+    <rect x="48" y="78" width="280" height="194" rx="15" fill="#272735"/>
+    <path d="M48 78h280v31H48z" fill="#343346" clip-path="url(#hero-editor-clip)"/>
+    <circle cx="67" cy="94" r="5" fill="#ff646c"/><circle cx="84" cy="94" r="5" fill="#ffe48a"/><circle cx="101" cy="94" r="5" fill="#69e48b"/>
+    <g stroke="url(#hero-code-color)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m154 145-16 15 16 15m27-38-13 45m29-37 16 15-16 15" opacity=".55" filter="url(#hero-code-glow)"/>
+      <path d="m154 145-16 15 16 15m27-38-13 45m29-37 16 15-16 15"/>
+    </g>
+    <g stroke-width="5.5" stroke-linecap="round">
+      <path d="M73 212h29m13 0h49" stroke="#e779bc"/>
+      <path d="M73 229h44" stroke="#ee7cae"/>
+      <path d="M130 229h20m13 0h19" stroke="#f2b475"/>
+      <path d="M195 229h44m14 0h19" stroke="#8cd8e6"/>
+      <path d="M73 246h25m13 0h45" stroke="#94e1ef"/>
+      <path d="M140 246h16" stroke="#b79ae3"/>
+      <path d="M170 246h32m13 0h19" stroke="#7bee9d"/>
+    </g>
+  </g>
+  <g filter="url(#hero-document-shadow)">
+    <rect class="bo-art-document" x="244" y="49" width="222" height="160" rx="15" fill="white" stroke="#dcdce8" stroke-width="1.5"/>
+    <g class="bo-art-document-lines" stroke="#d9d8e6" stroke-width="5.5" stroke-linecap="round">
+      <path d="M267 86h68"/>
+      <path d="M267 123h94m13 0h69"/>
+      <path d="M267 140h28m14 0h63m14 0h57"/>
+      <path d="M267 156h53m15 0h108"/>
+      <path d="M267 173h83"/>
+    </g>
+    <circle cx="427" cy="86" r="18" fill="#86f4ad"/>
+    <path d="m419 86 6 6 12-13" stroke="#34946d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+</section>
 
 <section class="bo-recent" aria-labelledby="bo-recent-title">
   <header class="bo-section-head">

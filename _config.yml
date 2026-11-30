@@ -14,7 +14,7 @@ social:
     - https://github.com/profoundwu
 avatar: /assets/img/starship.jpg
 social_preview_image: /assets/img/starship.jpg
-theme_mode: light
+theme_mode: # 首次跟随系统，之后记住右上角按钮的选择
 toc: true
 comments:
   provider: ""
