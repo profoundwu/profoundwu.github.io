@@ -78,7 +78,6 @@
   --bo-post-link-underline: #0066cc33;
   --bo-post-quote: #1d1d1f;
   --bo-post-rule: #dcdce2;
-  --bo-post-description-border: #c9cdd5;
   --bo-toc-hover-color: #526da5;
   --bo-toc-glow-bg: linear-gradient(100deg,#e3ecffed,#eee9fcbd 70%,#f3efff8c);
   --bo-toc-glow-border: #dce5fa;
@@ -169,7 +168,6 @@
   --bo-post-link-underline: #5c7398;
   --bo-post-quote: #b7c2d4;
   --bo-post-rule: var(--main-border-color);
-  --bo-post-description-border: var(--main-border-color);
   --bo-toc-hover-color: var(--link-color);
   --bo-toc-glow-bg: #26364e;
   --bo-toc-glow-border: #496182;
