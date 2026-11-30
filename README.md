@@ -69,7 +69,8 @@ bundle exec htmlproofer _site --disable-external --allow-hash-href
 ## 修改外观和内容
 
 - `_config.yml`：姓名、签名、站点地址和头像。
-- `assets/css/light-air.css`：基础阅读配色与目录样式。
+- `assets/css/themes.css`：统一的明暗配色变量，包含正文、导航、表面及交互状态的颜色。
+- `assets/css/light-air.css`：基础阅读与目录样式，通过变量使用配色。
 - `assets/css/journal.css`：当前桌面与手机布局。
 - `_layouts/home.html`：首页横幅、空状态和文章列表，保留每页 5 篇的分页。
 - `_includes/topbar.html`：顶部导航与搜索。

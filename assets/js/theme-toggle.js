@@ -9,9 +9,12 @@
     button.setAttribute('aria-label', label);
     button.setAttribute('aria-pressed', String(dark));
     button.title = label;
-    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
-      meta.content = dark ? '#11151d' : '#fcfcfd';
-    });
+    const background = getComputedStyle(root).getPropertyValue('--main-bg').trim();
+    if (background) {
+      document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+        meta.content = background;
+      });
+    }
   }
   function apply(mode) {
     try {
