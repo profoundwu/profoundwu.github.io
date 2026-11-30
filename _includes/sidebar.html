@@ -25,8 +25,18 @@
   </nav>
 
   <div class="sidebar-bottom d-flex flex-wrap align-items-center w-100">
-
-
+    {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
+      <!-- Chirpy 7.6 initializes this menu even when our topbar button owns the UI.
+           Keep the expected sibling structure hidden so page scripts can finish. -->
+      <div hidden inert>
+        <button id="mode-toggle" type="button" aria-label="主题兼容入口"></button>
+        <ul class="dropdown-menu">
+          <li><button class="dropdown-item" type="button" data-theme-mode="light">明亮</button></li>
+          <li><button class="dropdown-item" type="button" data-theme-mode="dark">黑暗</button></li>
+          <li><button class="dropdown-item" type="button" data-theme-mode="system">跟随系统</button></li>
+        </ul>
+      </div>
+    {% endunless %}
     {% for entry in site.data.contact %}
       {%- assign url = null -%}
 
