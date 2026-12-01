@@ -137,8 +137,8 @@
   --bo-title-color: var(--heading-color);
   --bo-brand-color: var(--heading-color);
   --bo-accent-color: var(--link-color);
-  --bo-nav-active-color: #c4b5fd;
-  --bo-nav-active-bg: #2c2047;
+  --bo-nav-active-color: #ff4545;
+  --bo-nav-active-bg: #3b181c;
   --bo-summary-color: var(--text-muted-color);
   --bo-meta-color: var(--text-muted-color);
   --bo-eyebrow-color: var(--text-muted-color);
@@ -153,7 +153,7 @@
   --bo-mobile-search-border: var(--main-border-color);
   --bo-hover-bg: #202b3c;
   --bo-active-bg: #202b3c;
-  --bo-active-nav-border: #a78bfa;
+  --bo-active-nav-border: #ff3030;
   --bo-selection-bg: #354b6a;
   --bo-selection-color: #f0f4ff;
   --bo-social-color: #bdc8da;
