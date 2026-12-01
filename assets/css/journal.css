@@ -31,8 +31,10 @@
 .bo-header-brand { display: flex; align-items: center; gap: 18px; font-size: 25px; font-weight: 650; white-space: nowrap; color: var(--bo-title-color); border: 0; }
 .bo-header-brand img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 .bo-header-nav { display: flex; gap: 38px; margin-left: auto; align-items: center; }
-.bo-header-nav a { font-size: 18px; line-height: 48px; color: var(--bo-title-color); border-bottom: 2px solid transparent; }
-.bo-header-nav a[aria-current] { color: var(--bo-nav-active-color); border-bottom-color: var(--bo-active-nav-border); }
+.bo-header-nav a { position: relative; isolation: isolate; font-size: 18px; line-height: 48px; color: var(--bo-title-color); border-bottom: 2px solid transparent; }
+.bo-header-nav a[aria-current] { color: var(--bo-nav-active-color); }
+.bo-header-nav a[aria-current]::before { content: ""; position: absolute; inset: 8px -12px; border-radius: 8px; background: var(--bo-nav-active-bg); z-index: -1; pointer-events: none; }
+.bo-header-nav a[aria-current]::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; border-radius: 3px; background: var(--bo-active-nav-border); pointer-events: none; }
 .bo-site #search { background: transparent; border: 0; border-left: 1px solid var(--bo-rule-color); border-radius: 0; width: 118px; padding: 0 0 0 24px; margin-left: 0 !important; gap: 9px; height: 28px; }
 .bo-site #search .fa-search { font-size: 18px; width: 20px; color: var(--bo-title-color); margin: 0; }
 .bo-site #search-input { padding: 0; font-size: 18px; color: var(--bo-title-color); min-width: 0; }
@@ -55,6 +57,7 @@
 .bo-meta { display: flex; align-items: center; gap: 14px; font-size: 13px; line-height: 1.6; color: var(--bo-meta-color); font-variant-numeric: tabular-nums; }
 .bo-meta > span::before { content: '·'; padding-right: 14px; color: var(--bo-meta-color); }
 .bo-meta > span { color: var(--bo-accent-color); }
+.bo-home .bo-section-head > a,.bo-home .bo-meta > .bo-post-category { color: var(--bo-home-link-color); }
 .bo-site #tail-wrapper footer { display: flex; justify-content: flex-start; font-size: 13px; margin: 0; padding: 20px 0; border-top: 1px solid var(--bo-rule-color); color: var(--bo-meta-color); background: transparent; }
 .bo-social { display: flex; align-items: center; gap: 18px; }
 .bo-site #tail-wrapper footer p { margin-bottom: 0; }

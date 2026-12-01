@@ -88,7 +88,7 @@ layout: default
           <p>{% include post-summary.html %}</p>
           <div class="bo-meta">
             {% include datetime.html date=post.date lang=lang %}
-            {% if post.categories.size > 0 %}<span>{{ post.categories | join: ' / ' | escape }}</span>{% endif %}
+            {% if post.categories.size > 0 %}<span class="bo-post-category">{{ post.categories | join: ' / ' | escape }}</span>{% endif %}
             {% if post.pin %}<span>置顶</span>{% endif %}
           </div>
         </a>

@@ -44,7 +44,9 @@
   --bo-title-color: #303139;
   --bo-brand-color: #3a3b47;
   --bo-accent-color: #526c96;
-  --bo-nav-active-color: #526c96;
+  --bo-home-link-color: #65a0ff;
+  --bo-nav-active-color: #c2410c;
+  --bo-nav-active-bg: #fff1e6;
   --bo-summary-color: #626a78;
   --bo-meta-color: #687181;
   --bo-eyebrow-color: #737783;
@@ -59,7 +61,7 @@
   --bo-mobile-search-border: #e1e4eb;
   --bo-hover-bg: #f5f7fc;
   --bo-active-bg: #f0f4fc;
-  --bo-active-nav-border: #718cb6;
+  --bo-active-nav-border: #f97316;
   --bo-selection-bg: #dce7fb;
   --bo-selection-color: #273650;
   --bo-social-color: #929292;
@@ -135,7 +137,8 @@
   --bo-title-color: var(--heading-color);
   --bo-brand-color: var(--heading-color);
   --bo-accent-color: var(--link-color);
-  --bo-nav-active-color: var(--heading-color);
+  --bo-nav-active-color: #c4b5fd;
+  --bo-nav-active-bg: #2c2047;
   --bo-summary-color: var(--text-muted-color);
   --bo-meta-color: var(--text-muted-color);
   --bo-eyebrow-color: var(--text-muted-color);
@@ -150,7 +153,7 @@
   --bo-mobile-search-border: var(--main-border-color);
   --bo-hover-bg: #202b3c;
   --bo-active-bg: #202b3c;
-  --bo-active-nav-border: #8eaddb;
+  --bo-active-nav-border: #a78bfa;
   --bo-selection-bg: #354b6a;
   --bo-selection-color: #f0f4ff;
   --bo-social-color: #bdc8da;
