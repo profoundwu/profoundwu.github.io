@@ -70,23 +70,26 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 .bo-post article[data-toc] > header h1 { font-size: 30px; line-height: 1.5; margin: 0 0 14px !important; }
 .bo-post article[data-toc] > header .post-desc { border: 0; border-radius: 0; padding: 0; font-size: 16px; font-weight: 400 !important; line-height: 1.8; margin: 0 0 18px !important; color: var(--bo-post-description); }
 .bo-post article[data-toc] > header .post-meta > div { padding-top: 0 !important; }
+.bo-post-details { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; line-height: 1.8; }
+.bo-reading-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.bo-post-taxonomy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bo-post-taxonomy a { color: var(--link-color); }
+.bo-post-taxonomy .post-tag { margin: 0; }
 .bo-post article[data-toc] > .content { border-top: 1px solid var(--bo-post-rule); border-bottom: 1px solid var(--bo-post-rule); margin-top: 22px; margin-bottom: 24px; padding-top: 8px; padding-bottom: 24px; }
 .bo-post article[data-toc] > .content > h2:first-child { margin-top: 24px; }
 .bo-post #toc-solo-trigger { margin-top: 18px; min-height: 44px; }
 .bo-post #toc-wrapper { top: 88px; }
 .bo-post #toc-wrapper .toc-link { color: var(--text-muted-color); }
 .bo-post #toc-wrapper .is-active-link { color: var(--toc-highlight); }
-/* Keep recommendation bounds identical to the article's content insets. */
-.bo-site #related-posts.bo-related { padding-top: 28px; margin: 38px 32px 0; border-top: 1px solid var(--bo-rule-color); }
-#related-posts.bo-related > h2 { font-size: 21px; font-weight: 600; margin: 0 0 18px; color: var(--bo-related-heading-color); line-height: 1.5; }
+.bo-post .post-tail-wrapper { border-bottom: 0; margin-top: 0; }
+.bo-post-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
+.bo-post-footer .license-wrapper { line-height: 1.7; }
+.bo-post-footer .share-wrapper { white-space: nowrap; }
+/* Share the home article list, inside the article's content bounds. */
+.bo-site #related-posts.bo-related { margin: 38px 32px 0; }
 .bo-related ul { list-style: none; padding: 0; margin: 0; }
-.bo-related li { border-top: 1px solid var(--bo-soft-rule-color); }
-.bo-related li:last-child { border-bottom: 1px solid var(--bo-soft-rule-color); }
-.bo-related li > a { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px 24px; padding: 24px 0; color: inherit; border: 0; background: transparent; text-decoration: none; box-shadow: none; border-radius: 0; }
-.bo-related li > a:hover { background: var(--bo-hover-bg); }
-.bo-related h3 { font-size: 18px; font-weight: 600; line-height: 1.65; margin: 0; color: var(--bo-title-color); }
-.bo-related time { align-self: start; padding-top: 4px; font-size: 12px; color: var(--bo-meta-color); line-height: 1.8; white-space: nowrap; font-variant-numeric: tabular-nums; }
-#related-posts.bo-related p { grid-column: 1/-1; display: block; white-space: normal; -webkit-line-clamp: unset; overflow: visible; text-overflow: clip; margin: 0; font-size: 15px; line-height: 1.85; color: var(--bo-summary-color); }
+#related-posts.bo-related p { display: block; white-space: normal; -webkit-line-clamp: unset; overflow: visible; text-overflow: clip; }
+#related-posts.bo-related time { font-size: inherit; color: inherit; }
 .bo-post article[data-toc] div[class^=language-] .code-header { display: grid; grid-template-columns: 64px minmax(0,1fr) 36px; margin-left: 0; margin-right: 0; }
 .bo-post article[data-toc] div[class^=language-] .code-header::before { content: ''; display: block; width: 10px; height: 10px; border-radius: 50%; margin-left: 14px; background: #ff5f57; box-shadow: 16px 0 0 #febc2e,32px 0 0 #28c840; }
 .bo-post article[data-toc] div[class^=language-] .code-header > span { justify-self: center; margin-left: 0; }
@@ -103,7 +106,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 .bo-hero-art #hero-dot-pattern circle { fill: var(--bo-art-dots); }
 
 @media(min-width:992px) {
-  .bo-home .bo-post-link { padding-inline: 32px; }
+  .bo-post-link { padding-inline: 32px; }
   .bo-site #sidebar { display: none !important; }
   /* Remove Chirpy's wide-screen sidebar inset so both page rules align. */
   .bo-site #tail-wrapper { padding-inline: 0 !important; }
@@ -154,9 +157,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-post-link:active { background: var(--bo-active-bg); }
   .bo-home #tail-wrapper { padding-left: 4px; padding-right: 4px; }
   .bo-site #tail-wrapper footer { background: transparent; }
-  .bo-site #related-posts.bo-related { margin-left: 23px; margin-right: 23px; padding-top: 24px; }
-  .bo-related li > a { grid-template-columns: minmax(0,1fr); padding: 20px 0; gap: 10px; }
-  .bo-related time { padding-top: 0; line-height: 1.6; }
+  .bo-site #related-posts.bo-related { margin-left: 23px; margin-right: 23px; }
 }
 @media(max-width:575px) {
   .bo-empty { padding: 45px 16px; }
@@ -167,5 +168,4 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-post article[data-toc] > header .post-desc { font-size: 15px; line-height: 1.8; }
   .bo-post article[data-toc] > .content { padding-top: 0; margin-top: 18px; }
   .bo-post #toc-solo-trigger { margin-top: 14px; }
-  .bo-related h3 { font-size: 17px; }
 }

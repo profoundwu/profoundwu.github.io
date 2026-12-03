@@ -7,13 +7,18 @@
 {% assign related_posts = related_candidates | uniq | where_exp: 'post', 'post.url != page.url and post.hidden != true' %}
 {% if related_posts.size > 0 %}
 <section id="related-posts" class="bo-related" aria-labelledby="related-label">
-  <h2 id="related-label">相关文章推荐</h2>
-  <ul>
+  <header class="bo-section-head">
+    <h2 id="related-label">相关文章推荐</h2>
+  </header>
+  <ul class="bo-post-list">
     {% for post in related_posts limit: 5 %}
-    <li><a href="{{ post.url | relative_url }}">
+    <li class="bo-post-item"><a class="bo-post-link" href="{{ post.url | relative_url }}">
       <h3>{{ post.title | escape }}</h3>
-      {% include datetime.html date=post.date lang=include.lang %}
       <p>{% include post-summary.html %}</p>
+      <div class="bo-meta">
+        {% include datetime.html date=post.date lang=include.lang %}
+        {% if post.categories.size > 0 %}<span class="bo-post-category">{{ post.categories | join: ' / ' | escape }}</span>{% endif %}
+      </div>
     </a></li>
     {% endfor %}
   </ul>
