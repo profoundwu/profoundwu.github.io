@@ -66,7 +66,8 @@
 .bo-empty { background: var(--card-bg); border: 1px solid var(--card-border-color); border-radius: 15px; text-align: center; padding: 65px 20px; box-shadow: var(--bo-empty-shadow); }
 .bo-empty p { font-size: 13px; color: #92929e; margin: 0; }
 article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-color); border-radius: 16px; padding: 32px !important; box-shadow: var(--bo-article-shadow); }
-.bo-post article[data-toc] { padding: 28px 32px !important; box-shadow: none; }
+.bo-post #topbar-wrapper { background: var(--card-bg); border: 1px solid var(--card-border-color); border-radius: 16px; }
+.bo-post article[data-toc] { padding: 28px 32px !important; background: var(--main-bg); border: 1px solid var(--bo-rule-color); box-shadow: none; }
 .bo-post article[data-toc] > header h1 { font-size: 30px; line-height: 1.5; margin: 0 0 14px !important; }
 .bo-post article[data-toc] > header .post-desc { border: 0; border-radius: 0; padding: 0; font-size: 16px; font-weight: 400 !important; line-height: 1.8; margin: 0 0 18px !important; color: var(--bo-post-description); }
 .bo-post article[data-toc] > header .post-meta > div { padding-top: 0 !important; }
@@ -85,9 +86,15 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 .bo-post-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
 .bo-post-footer .license-wrapper { line-height: 1.7; }
 .bo-post-footer .share-wrapper { white-space: nowrap; }
-/* Share the home article list, inside the article's content bounds. */
-.bo-site #related-posts.bo-related { margin: 38px 32px 0; }
+/* Outline the reading sections against the original page background. */
+.bo-site #related-posts.bo-related { margin: 24px 0 0; padding: 28px 32px 0; background: var(--main-bg); border: 1px solid var(--bo-rule-color); border-radius: 16px; }
 .bo-related ul { list-style: none; padding: 0; margin: 0; }
+#related-posts .bo-post-list { gap: 0; }
+#related-posts .bo-post-item { background: transparent; border: 0; border-bottom: 1px solid var(--bo-soft-rule-color); border-radius: 0; }
+#related-posts .bo-post-item:last-child { border-bottom: 0; }
+#related-posts .bo-post-link { padding: 24px 0; }
+#related-posts .bo-post-link h3 { overflow-wrap: anywhere; }
+#related-posts .bo-post-link:focus-visible { outline: 2px solid var(--bo-focus-color); outline-offset: 4px; border-radius: 4px; }
 #related-posts.bo-related p { display: block; white-space: normal; -webkit-line-clamp: unset; overflow: visible; text-overflow: clip; }
 #related-posts.bo-related time { font-size: inherit; color: inherit; }
 .bo-post article[data-toc] div[class^=language-] .code-header { display: grid; grid-template-columns: 64px minmax(0,1fr) 36px; margin-left: 0; margin-right: 0; }
@@ -110,7 +117,10 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-site #sidebar { display: none !important; }
   /* Remove Chirpy's wide-screen sidebar inset so both page rules align. */
   .bo-site #tail-wrapper { padding-inline: 0 !important; }
-  .bo-post article[data-toc] { border: 0; background: transparent; }
+  #related-posts.bo-related p { display: none; }
+  #related-posts .bo-meta { flex-wrap: wrap; }
+  #related-posts .bo-post-category { margin-left: auto; padding: 2px 8px; border-radius: 4px; background: var(--tag-hover); }
+  #related-posts .bo-post-category::before { content: none; }
 }
 @media(min-width:1200px) {
   .bo-post .bo-content-row { display: grid; grid-template-columns: minmax(0,1fr) 24%; gap: 30px; }
@@ -157,7 +167,8 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-post-link:active { background: var(--bo-active-bg); }
   .bo-home #tail-wrapper { padding-left: 4px; padding-right: 4px; }
   .bo-site #tail-wrapper footer { background: transparent; }
-  .bo-site #related-posts.bo-related { margin-left: 23px; margin-right: 23px; }
+  .bo-site #related-posts.bo-related { padding: 24px 22px 0; }
+  #related-posts .bo-post-link { padding-block: 20px; }
 }
 @media(max-width:575px) {
   .bo-empty { padding: 45px 16px; }
