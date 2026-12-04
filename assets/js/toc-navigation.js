@@ -129,6 +129,24 @@
     closePopup();
   }, { capture: true });
   const desktop = matchMedia('(min-width: 1200px)');
+  const article = document.querySelector('main > article');
+  const rail = document.getElementById('panel-wrapper');
+  const readingEdge = document.querySelector('.bo-reading-edge');
+  const railSize = new ResizeObserver(([entry]) => {
+    if (!desktop.matches || !rail) return;
+    const height = entry.borderBoxSize[0].blockSize;
+    rail.style.height = `${height}px`;
+    if (readingEdge) readingEdge.style.height = `${height + 32}px`;
+  });
+  function sizeDesktopRail() {
+    railSize.disconnect();
+    if (desktop.matches && article && rail) railSize.observe(article);
+    else {
+      rail?.style.removeProperty('height');
+      readingEdge?.style.removeProperty('height');
+    }
+  }
+  sizeDesktopRail();
   const options = () => ({
     tocSelector: desktop.matches ? '#toc' : '#toc-popup-content',
     contentSelector: 'main > article > .content',
@@ -136,8 +154,9 @@
     headingSelector: 'h2, h3, h4',
     orderedList: false,
     scrollSmooth: false,
-    collapseDepth: desktop.matches ? 0 : 4,
-    headingsOffset: desktop.matches ? 32 : 48
+    collapseDepth: desktop.matches ? 6 : 4,
+    // Activate the heading in the reading band just below the fixed top rule.
+    headingsOffset: desktop.matches ? 120 : 48
   });
   let initialized = false;
   function ensureOutline() {
@@ -154,6 +173,7 @@
     }, 0));
   }
   desktop.addEventListener('change', () => {
+    sizeDesktopRail();
     finishClose();
     if (initialized) tocbot.refresh(options());
     else if (desktop.matches) ensureOutline();
