@@ -42,7 +42,13 @@
   trigger.addEventListener('click', handleToggle, true);
   mask.addEventListener('click', handleToggle, true);
   closeButton.addEventListener('click', () => setOpen(false));
+  // Safari may retain :focus-visible when focus moves after a touch.
+  // Keep focus in the drawer, but show its ring only for keyboard input.
+  document.addEventListener('pointerdown', () => {
+    closeButton.setAttribute('data-pointer-focus', '');
+  }, true);
   document.addEventListener('keydown', (event) => {
+    closeButton.removeAttribute('data-pointer-focus');
     if (!open) return;
     if (event.key === 'Escape') {
       event.preventDefault();

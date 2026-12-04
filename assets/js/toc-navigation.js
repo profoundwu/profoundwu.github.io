@@ -1,6 +1,6 @@
 /* Article outline enhancements for Chirpy 7.6.
-   The theme renders the TOC and handles close controls and responsive changes.
-   This module owns safe opening, native chapter navigation and highlight state. */
+   The theme renders the TOC and refreshes its content at responsive breakpoints.
+   This module owns the dialog lifecycle, chapter navigation and highlight state. */
 (() => {
   const panel = document.getElementById('toc-popup-content');
   const dialog = document.getElementById('toc-popup');
@@ -11,6 +11,7 @@
   let glow;
   let current;
   let restorePendingScroll;
+  let closeVersion = 0;
 
   function clearHighlight() {
     glow?.classList.remove('is-visible');
@@ -60,6 +61,26 @@
     panel.querySelector('li.is-active-li')?.scrollIntoView({ block: 'center' });
   }
 
+  function finishClose() {
+    closeVersion++;
+    clearHighlight();
+    setScrollLocked(false);
+    dialog.close();
+    dialog.removeAttribute('closing');
+  }
+
+  function closePopup() {
+    if (!dialog.open || isClosing()) return;
+    clearHighlight();
+    dialog.setAttribute('closing', '');
+    const version = ++closeVersion;
+    // A cancelled or absent CSS animation must still complete the close.
+    // The version prevents an old animation from closing a reopened dialog.
+    Promise.allSettled(dialog.getAnimations().map(animation => animation.finished)).then(() => {
+      if (version === closeVersion) finishClose();
+    });
+  }
+
   function closeBeforeNavigation() {
     restorePendingScroll?.();
     const behavior = root.style.getPropertyValue('scroll-behavior');
@@ -70,9 +91,7 @@
       restorePendingScroll = null;
     };
     root.style.setProperty('scroll-behavior', 'auto', 'important');
-    clearHighlight();
-    setScrollLocked(false);
-    dialog.close();
+    finishClose();
     // Native fragment navigation completes before the next animation frame.
     const frame = requestAnimationFrame(restore);
     restorePendingScroll = () => {
@@ -83,6 +102,18 @@
 
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0) return;
+    if (closeButton?.contains(event.target)) {
+      event.stopPropagation();
+      closePopup();
+      return;
+    }
+    if (event.target === dialog) {
+      event.stopPropagation();
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) closePopup();
+      return;
+    }
     const trigger = event.target.closest('.toc-trigger');
     if (trigger) {
       // Avoid the theme's unguarded active-entry lookup when opening.
@@ -97,6 +128,16 @@
     event.stopPropagation();
     if (!isClosing()) closeBeforeNavigation();
   }, { capture: true });
+
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    closePopup();
+  }, { capture: true });
+  // Close before the theme refreshes the desktop TOC, without waiting on motion.
+  matchMedia('(min-width: 1200px)').addEventListener('change', (event) => {
+    if (event.matches) finishClose();
+  });
 
   panel.addEventListener('pointerover', (event) => {
     if (event.pointerType !== 'touch') highlight(event.target.closest('a.toc-link'));

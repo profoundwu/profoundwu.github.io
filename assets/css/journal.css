@@ -19,6 +19,7 @@
 /* Narrow mobile rail: image identity, colored symbols and generous hit areas. */
 .bo-sidebar-close { position: static; flex-shrink: 0; margin: 0 auto max(12px,env(safe-area-inset-bottom)); display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--bo-summary-color); }
 .bo-sidebar-close:hover { background: var(--sidebar-hover-bg); }
+.bo-sidebar-close[data-pointer-focus]:focus { outline: none; box-shadow: none; }
 .bo-sidebar-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .bo-site #sidebar .profile-wrapper { width: 100%; padding: 0; margin: max(20px,env(safe-area-inset-top)) 0 28px; text-align: center; }
 .bo-site #sidebar #avatar { display: block; width: 44px !important; height: 44px !important; margin-inline: auto; position: relative; overflow: visible; border: 2px solid var(--bo-rail-avatar-ring); outline: none; box-shadow: none; }

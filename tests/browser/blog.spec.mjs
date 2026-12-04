@@ -66,6 +66,38 @@ test('手机导航管理隐藏状态、焦点、关闭和桌面切换', async ({
   await expect(sidebar).toHaveAttribute('inert', '');
 });
 
+for (const [name, route] of [['首页', './'], ['专题', 'categories/'], ['归档', 'archives/']]) {
+  test(`${name}手机关闭按钮触屏无外框、键盘有焦点提示`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, '手机抽屉导航');
+    await page.goto(route);
+    const trigger = page.getByRole('button', { name: '打开导航', exact: true });
+    const close = page.getByRole('button', { name: '关闭导航', exact: true });
+
+    // Begin with keyboard focus, then switch to touch to cover retained focus.
+    await trigger.focus();
+    await trigger.tap();
+    await expect(close).toBeFocused();
+    await expect(close).toHaveCSS('outline-style', 'none');
+    await close.tap();
+    await expect(trigger).toBeFocused();
+
+    await page.keyboard.press('Enter');
+    await expect(close).toBeFocused();
+    await expect(close).toHaveCSS('outline-style', 'solid');
+    await expect(close).toHaveCSS('outline-width', '3px');
+
+    // Switching back to touch should immediately remove the ring.
+    await close.tap();
+    await trigger.tap();
+    await expect(close).toBeFocused();
+    await expect(close).toHaveCSS('outline-style', 'none');
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(close).toBeFocused();
+    await expect(close).toHaveCSS('outline-style', 'solid');
+  });
+}
+
 for (const [name, route] of [
   ['关于', 'about/'], ['专题', 'categories/'], ['归档', 'archives/'], ['标签', 'tags/']
 ]) {
@@ -199,6 +231,47 @@ test('目录链接定位章节并恢复正文滚动', async ({ page, isMobile })
     });
     await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
   }
+});
+
+test('手机目录关闭动画被取消后仍可关闭并重新打开', async ({ page, isMobile }) => {
+  test.skip(!isMobile, '手机目录弹窗');
+  await openArticle(page);
+  const popup = page.locator('#toc-popup');
+  await page.getByRole('button', { name: '打开目录' }).click();
+  const cancelled = await popup.evaluate(dialog => {
+    dialog.querySelector('#toc-popup-close').click();
+    const animations = dialog.getAnimations();
+    animations.forEach(animation => animation.cancel());
+    return animations.length;
+  });
+  expect(cancelled).toBeGreaterThan(0);
+  await expect(popup).not.toBeVisible();
+  await expect(popup).not.toHaveAttribute('closing');
+  await expect(page.locator('html')).not.toHaveClass(/overflow-hidden/);
+  await expect(page.locator('body')).not.toHaveClass(/overflow-hidden/);
+  await page.getByRole('button', { name: '打开目录' }).click();
+  await expect(popup).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(popup).not.toBeVisible();
+});
+
+test('手机目录无动画时连续关闭仍可重新打开', async ({ page, isMobile }) => {
+  test.skip(!isMobile, '手机目录弹窗');
+  await openArticle(page);
+  await page.addStyleTag({ content: '#toc-popup { animation: none !important; }' });
+  const popup = page.locator('#toc-popup');
+  await page.getByRole('button', { name: '打开目录' }).click();
+  await popup.getByRole('button', { name: 'Close' }).evaluate(button => {
+    button.click();
+    button.click();
+  });
+  await expect(popup).not.toBeVisible();
+  await expect(popup).not.toHaveAttribute('closing');
+  await expect(page.locator('html')).not.toHaveClass(/overflow-hidden/);
+  await page.getByRole('button', { name: '打开目录' }).click();
+  await expect(popup).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(popup).not.toBeVisible();
 });
 
 test('返回顶部按钮将长文章滚回开头', async ({ page }) => {
