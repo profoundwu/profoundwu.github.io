@@ -39,3 +39,15 @@
 验证包括生产构建、内部链接、桌面与手机浏览器交互、代码复制和图片灯箱。专题追加检查覆盖展开收起、后续专题位移、键盘、连续点击和减少动画设置。
 
 可查看 [第一轮前后对比](design-review/index.html)、[专题交互前后对比](design-review/topics-comparison.html) 和 [可点击的专题交互预览](design-review/topics-preview.html)。这些文档及演示资源不进入正式站点构建。
+
+### 同日追加确认：专题留白与手机导航
+
+用户逐项查看效果后，确认以下调整，并授权提交和推送。
+
+- 专题内容区最大宽度收至 800px 并居中，篇数和箭头在右侧成组；标题与展开后的文章沿同一内容区排列。
+- 顶部导航和手机导航中的“文章”改为“首页”，仅在首页显示当前状态。
+- 手机导航从 260px 抽屉改为 80px 图标栏，头像从 88px 缩至 44px。移除侧栏站名、口号和可见导航文字，保留无障碍名称、焦点管理与关闭操作。
+- 保留首页、专题、归档图标形状，分别使用蓝、紫、橙色。头像外圈使用由深蓝到浅蓝的渐变，RSS 订阅图标使用粉红色。
+- 底部关闭按钮使用红色圆环和红色叉号，保留 44px 点击区域。明暗模式均有对应配色，横屏下关闭按钮完整可见。
+
+查看 [专题留白对比](design-review/topics-width-comparison.html)、[手机导航前后对比](design-review/mobile-rail-comparison.html)、[头像与订阅配色](design-review/avatar-gradient-comparison.html) 和 [关闭按钮对比](design-review/red-close-comparison.html)。截图保留各轮调整时的状态，实际实现以当前代码为准。
