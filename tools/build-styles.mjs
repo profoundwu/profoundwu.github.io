@@ -75,7 +75,8 @@ const inputs = [
   resolve(root, 'assets/css/icons.css'),
   resolve(root, 'assets/css/themes.css'),
   resolve(root, 'assets/css/light-air.css'),
-  resolve(root, 'assets/css/journal.css')
+  resolve(root, 'assets/css/journal.css'),
+  resolve(root, 'assets/css/code-theme.css')
 ];
 if (!(await readFile(inputs[0], 'utf8')).includes('--bs-body-font-family')) {
   throw new Error('Build the production Jekyll site before running npm run build:css');

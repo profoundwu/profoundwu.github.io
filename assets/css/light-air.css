@@ -49,6 +49,6 @@ article[data-toc] .content .table-wrapper{border:1px solid var(--main-border-col
 article[data-toc] .content .table-wrapper>table{min-width:100%}
 article[data-toc] .content .table-wrapper tbody tr:last-child{border-bottom:0}
 
-/* Natural-language prompt examples should read without horizontal panning. */
-article[data-toc] .language-markdown .rouge-gutter{display:none}
-article[data-toc] .language-markdown .rouge-code pre{white-space:pre-wrap;overflow-wrap:anywhere;padding-inline:14px}
+/* Natural-language fences share the code window and wrap without line numbers. */
+article[data-toc] div:is(.language-markdown,.language-text,.language-plaintext) .rouge-gutter{display:none}
+article[data-toc] div:is(.language-markdown,.language-text,.language-plaintext) .rouge-code pre{white-space:pre-wrap;overflow-wrap:anywhere;padding-inline:14px}

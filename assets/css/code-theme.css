@@ -1,0 +1,66 @@
+/* Light: inspired by Josh W. Comeau's code palette:
+   https://www.joshwcomeau.com/animation/scroll-driven-animations/
+   Dark: Dracula, https://draculatheme.com/contribute
+   Mapped to Rouge tokens; secondary text is adjusted for readable contrast. */
+:root article[data-toc]{
+ --bo-code-bg:#e8f1fc;
+ --bo-code-fg:#2a2a2a;
+ --bo-code-border:#ccd9ed;
+ --bo-code-muted:#3f6d85;
+ --bo-code-keyword:#651fff;
+ --bo-code-property:#d00073;
+ --bo-code-number:#bf00b8;
+ --bo-code-string:#0000ff;
+ --bo-code-function:#3b56f0;
+ --bo-code-selector:#a300f4;
+ --bo-code-tag:#d00073;
+ --bo-code-punctuation:#000;
+ --bo-code-selection:#cbdcf6;
+ --bo-code-added:#006b52;
+ --bo-code-added-bg:#d5f2e8;
+ --bo-code-deleted:#a81043;
+ --bo-code-deleted-bg:#ffe0e9;
+ --highlight-bg-color:var(--bo-code-bg);
+ --language-border-color:var(--bo-code-border);
+ --highlight-lineno-color:var(--bo-code-muted);
+}
+:root[data-bs-theme="dark"] article[data-toc]{
+ --bo-code-bg:#282a36;
+ --bo-code-fg:#f8f8f2;
+ --bo-code-border:#44475a;
+ --bo-code-muted:#9ba8d1;
+ --bo-code-keyword:#ff79c6;
+ --bo-code-property:#8be9fd;
+ --bo-code-number:#bd93f9;
+ --bo-code-string:#f1fa8c;
+ --bo-code-function:#50fa7b;
+ --bo-code-selector:#8be9fd;
+ --bo-code-tag:#ff79c6;
+ --bo-code-punctuation:#f8f8f2;
+ --bo-code-selection:#44475a;
+ --bo-code-added:#50fa7b;
+ --bo-code-added-bg:#233c32;
+ --bo-code-deleted:#ff5555;
+ --bo-code-deleted-bg:#282a36;
+}
+
+/* Specificity also overrides Chirpy's explicit light/dark token rules. */
+:root article[data-toc] div.highlighter-rouge,
+:root article[data-toc] .highlight{color:var(--bo-code-fg);background:var(--bo-code-bg)}
+:root article[data-toc] .highlight code{color:inherit}
+:root article[data-toc] .highlight [class]{color:var(--bo-code-fg);background:transparent;font-weight:400;font-style:normal}
+:root article[data-toc] .highlight :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.kv,.nb,.bp){color:var(--bo-code-keyword)}
+:root article[data-toc] .highlight :is(.na,.nl,.py,.nv,.vc,.vg,.vi,.vm){color:var(--bo-code-property)}
+:root article[data-toc] .highlight :is(.m,.mb,.mf,.mh,.mi,.il,.mo,.mx,.no){color:var(--bo-code-number)}
+:root article[data-toc] .highlight :is(.s,.s1,.s2,.sa,.sb,.sc,.sd,.se,.sh,.si,.sr,.ss,.sx,.dl){color:var(--bo-code-string)}
+:root article[data-toc] .highlight :is(.nf,.fm){color:var(--bo-code-function)}
+:root article[data-toc] .highlight :is(.nc,.nd,.ne,.nn,.nx){color:var(--bo-code-selector)}
+:root article[data-toc] .highlight .nt{color:var(--bo-code-tag)}
+:root article[data-toc] .highlight :is(.o,.ow,.p,.pi){color:var(--bo-code-punctuation)}
+:root article[data-toc] .highlight :is(.c,.c1,.cm,.cp,.cpf,.cs,.ch,.gu,.lineno){color:var(--bo-code-muted)}
+:root article[data-toc] .highlight :is(.gd,.err,.gr,.gt){color:var(--bo-code-deleted);background:var(--bo-code-deleted-bg)}
+:root article[data-toc] .highlight .gi{color:var(--bo-code-added);background:var(--bo-code-added-bg)}
+:root article[data-toc] .highlight .ge{font-style:italic}
+:root article[data-toc] .highlight :is(.gs,.gh){font-weight:600}
+:root article[data-toc] .highlight ::selection{background:var(--bo-code-selection);color:var(--bo-code-fg)}
+:root article[data-toc] div.highlighter-rouge .code-header{--code-header-text-color:var(--bo-code-muted);--code-header-icon-color:var(--bo-code-muted)}

@@ -499,6 +499,53 @@ test('文章灯箱、占位图与 Mermaid 跟随主题切换', async ({ page }) 
   await expect(page.locator('.glightbox-container')).not.toBeVisible();
 });
 
+for (const mode of ['light', 'dark']) {
+  test(`text 输入示例自动换行且可以复制，主题 ${mode}`, async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.emulateMedia({ colorScheme: mode });
+    await page.goto('./posts/claude-code-four-working-habits/');
+    const blocks = page.locator('article .language-text.highlighter-rouge');
+    await expect(blocks).toHaveCount(3);
+    await expect(page.locator('article code.language-plaintext.highlighter-rouge').first()).toHaveCSS('border-top-width', '0px');
+    await expect(page.locator('html')).toHaveAttribute('data-bs-theme', mode);
+    const first = blocks.first();
+    await expect(first).toContainText('请检查 @login.ts 中的 handleLogin 函数');
+    await expect(first.locator('.rouge-gutter')).toBeHidden();
+    await expect(first.locator('.rouge-code pre')).toHaveCSS('white-space', 'pre-wrap');
+    expect(await first.locator('.code-header').evaluate(element => getComputedStyle(element, '::before').display)).toBe('block');
+    const copy = first.getByRole('button', { name: 'copy', exact: true });
+    const expected = await first.locator('.rouge-code').textContent();
+    await copy.click();
+    await expect(first.locator('i.fa-check')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(expected);
+    // Long file names and URLs must wrap without creating an inner scroll area.
+    await first.locator('.rouge-code pre').evaluate(element => element.append('x'.repeat(500)));
+    const widths = await first.locator('.highlight').evaluate(element => ({ width: element.clientWidth, scroll: element.scrollWidth }));
+    expect(widths.scroll).toBeLessThanOrEqual(widths.width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+    await copy.focus();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Shift+Tab');
+    await expect(copy).toBeFocused();
+    await expect(copy).toHaveCSS('outline-style', 'solid');
+    const windowStyle = element => {
+      const header = element.querySelector('.code-header');
+      const body = element.querySelector('.rouge-code pre');
+      const frame = getComputedStyle(element);
+      const bar = getComputedStyle(header);
+      const lights = getComputedStyle(header, '::before');
+      const type = getComputedStyle(body);
+      return { radius: frame.borderRadius, background: frame.backgroundColor, border: frame.boxShadow,
+        header: bar.display, height: bar.height, columns: bar.gridTemplateColumns,
+        lights: [lights.width, lights.height, lights.backgroundColor, lights.boxShadow],
+        font: [type.fontFamily, type.fontSize, type.lineHeight] };
+    };
+    const textStyle = await first.evaluate(windowStyle);
+    await page.goto('./posts/write-prompts-like-assigning-tasks-to-an-intern/');
+    expect(await page.locator('article .language-markdown').first().evaluate(windowStyle)).toEqual(textStyle);
+  });
+}
+
 test('代码复制写入剪贴板并显示成功图标', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await openArticle(page);

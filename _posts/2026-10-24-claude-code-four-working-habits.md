@@ -28,7 +28,9 @@ toc: true
 
 例如：
 
-> 请检查 @login.ts 中的 `handleLogin` 函数，补上邮箱为空时的校验。
+```text
+请检查 @login.ts 中的 handleLogin 函数，补上邮箱为空时的校验。
+```
 
 这比只说“帮我修一下登录”更容易让 Agent 找到相关内容。
 
@@ -40,11 +42,15 @@ toc: true
 
 例如，确定登录功能的改造方案后，可以让当前 Agent 整理交接文档：
 
-> 请将已确认的目标、约束、方案、相关文件、验收标准和待办事项整理到 `handoff.md`，并单独标出尚未确定的问题。
+```text
+请将已确认的目标、约束、方案、相关文件、验收标准和待办事项整理到 handoff.md，并单独标出尚未确定的问题。
+```
 
 然后开启新会话：
 
-> 请阅读 handoff.md，按照其中的方案和待办事项，完成登录功能的修改。
+```text
+请阅读 handoff.md，按照其中的方案和待办事项，完成登录功能的修改。
+```
 
 交接文档应分清“已经决定的内容”和“仍需确认的问题”，避免接手的 Agent 把讨论中的猜测当成定论。也可以使用 [Matt Pocock 的 handoff skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md) 帮助整理。
 
