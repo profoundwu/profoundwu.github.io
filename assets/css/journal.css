@@ -8,12 +8,15 @@
 .bo-site #main-wrapper > .container { max-width: 1200px; padding: 0 28px !important; }
 .bo-site main { width: 100%; min-width: 0; padding: 32px 0 0 !important; }
 .bo-site .bo-content-row,.bo-site .bo-footer-row { margin: 0; --bs-gutter-x: 0; }
-.bo-home main { max-width: 1048px; margin: auto; padding-top: 36px !important; }
+.bo-home main { max-width: 1048px; margin: 0 auto; padding-top: 36px !important; }
 .bo-site #panel-wrapper { display: none; }
 .bo-site #panel-wrapper .panel-heading { font-size: 14px; font-weight: 650; margin-bottom: 18px; }
 .bo-site #panel-wrapper .access { border-left: 0; padding-left: 12px; }
 .bo-site #tail-wrapper { width: 100%; min-width: 0; margin-top: 38px; }
 .bo-site #sidebar { border-right: 1px solid var(--sidebar-border-color); box-shadow: 4px 0 25px #20243802; }
+.bo-sidebar-close { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--bo-summary-color); }
+.bo-sidebar-close:hover { background: var(--sidebar-hover-bg); }
+.bo-sidebar-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .bo-site #sidebar .profile-wrapper { padding-inline: 1.5rem; margin-top: 32px; margin-bottom: 24px; text-align: center; }
 .bo-site #sidebar .bo-brand { display: flex; align-items: center; justify-content: center; color: var(--bo-brand-color) !important; font-size: 18px; font-weight: 650; letter-spacing: 0; margin-bottom: 26px; }
 .bo-site #sidebar #avatar { width: 88px !important; height: 88px !important; margin-inline: auto; box-shadow: none; }
@@ -110,6 +113,9 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 .bo-hero-art .bo-art-document { fill: var(--bo-art-document-bg); stroke: var(--bo-art-document-border); }
 .bo-hero-art .bo-art-document-lines { stroke: var(--bo-art-document-lines); }
 .bo-hero-art #hero-dot-pattern circle { fill: var(--bo-art-dots); }
+/* Anchor the year node to Chirpy's timeline, independent of year glyph widths. */
+.bo-site #archives .year::after { position: absolute; left: 75px; top: 18px; }
+:root .bo-site #archives ul li:nth-child(odd) { background-color: var(--bo-archive-row-bg); background-image: none; }
 
 @media(min-width:992px) {
   .bo-post-link { padding-inline: 32px; }
@@ -135,7 +141,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-site[sidebar-display] #sidebar { transform: translateX(0); }
   .bo-site #sidebar-trigger,.bo-site #search-trigger { display: block; }
   .bo-site #sidebar-trigger.d-none,.bo-site #search-trigger.d-none,.bo-site #topbar-title.d-none { display: none !important; }
-  .bo-site #topbar-title { display: block; text-align: center; flex: 1; min-width: 0; }
+  .bo-site #topbar-title { display: block; text-align: center; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bo-site main { padding-top: 24px !important; }
   .bo-site #search { display: none; flex: 1; width: auto; min-width: 0; border: 1px solid var(--bo-mobile-search-border); border-radius: 10px; padding: 0 10px; height: 34px; gap: 6px; }
   .bo-site #search:focus-within { width: auto; }
@@ -153,7 +159,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-home .bo-hero { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); height: 178px; min-height: 178px; padding: 22px; border: 1px solid var(--bo-surface-border); border-radius: 16px; margin-bottom: 26px; box-shadow: none; }
   .bo-home .bo-eyebrow { grid-area: 1/1; font-size: 9px; letter-spacing: 1.2px; line-height: 1.5; margin-bottom: 16px; }
   .bo-home .bo-hero h1 { grid-area: 2/1; align-self: center; font-size: clamp(21px,6.4vw,25px) !important; line-height: 1.6; max-width: 100%; }
-  .bo-home .bo-hero-art { grid-area: 2/1; align-self: center; justify-self: end; position: static; margin-right: -18px; width: clamp(100px,calc(100vw - 258px),132px); height: auto; aspect-ratio: 3 / 2; opacity: 1; }
+  .bo-home .bo-hero-art { grid-area: 2/1; align-self: center; justify-self: end; position: static; width: clamp(88px,calc(100vw - 258px),132px); height: auto; aspect-ratio: 3 / 2; opacity: 1; }
   .bo-section-head { border: 0; padding: 0 2px 16px; gap: 12px; }
   .bo-section-head h2 { font-size: 19px; }
   .bo-section-head > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
@@ -167,6 +173,20 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-post-link:active { background: var(--bo-active-bg); }
   .bo-home #tail-wrapper { padding-left: 4px; padding-right: 4px; }
   .bo-site #tail-wrapper footer { background: transparent; }
+  /* Give titles their own line instead of competing with publication dates. */
+  .bo-site :is(#page-category,#page-tag) ul > li { display: grid !important; grid-template-columns: 5px minmax(0,1fr); column-gap: 10px; row-gap: 5px; padding-block: 12px; }
+  .bo-site :is(#page-category,#page-tag) ul > li::before { grid-column: 1; grid-row: 1; margin: 0; }
+  .bo-site :is(#page-category,#page-tag) ul > li > a { grid-column: 2; grid-row: 1; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.65; }
+  .bo-site :is(#page-category,#page-tag) .dash { display: none; }
+  .bo-site :is(#page-category,#page-tag) ul > li > time { grid-column: 2; grid-row: 2; }
+  .bo-site #archives ul li { position: relative; min-height: 50px; padding-left: 104px; white-space: normal; overflow: visible; line-height: 1.65; }
+  .bo-site #archives ul li::before { position: absolute; float: none; left: 77px; top: 0; height: 100%; }
+  .bo-site #archives ul:last-child li:last-child::before { height: 25px; }
+  .bo-site #archives .date { position: absolute; top: 10px; right: auto; line-height: 29px; }
+  .bo-site #archives .date.day { left: 0; }
+  .bo-site #archives .date.month { left: 27px; }
+  .bo-site #archives a { display: block; position: static; margin-left: 0; padding: 10px 0; overflow-wrap: anywhere; }
+  .bo-site #archives a::before { position: absolute; float: none; left: 75px; top: 21px; }
   .bo-site #related-posts.bo-related { padding: 24px 22px 0; }
   #related-posts .bo-post-link { padding-block: 20px; }
 }

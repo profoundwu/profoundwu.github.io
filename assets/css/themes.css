@@ -44,7 +44,8 @@
   --bo-title-color: #303139;
   --bo-brand-color: #3a3b47;
   --bo-accent-color: #526c96;
-  --bo-home-link-color: #65a0ff;
+  --bo-home-link-color: #3569b7;
+  --bo-archive-row-bg: #f7f8fb;
   --bo-nav-active-color: #c2410c;
   --bo-nav-active-bg: #fff1e6;
   --bo-summary-color: #626a78;
@@ -137,6 +138,8 @@
   --bo-title-color: var(--heading-color);
   --bo-brand-color: var(--heading-color);
   --bo-accent-color: var(--link-color);
+  --bo-home-link-color: #65a0ff;
+  --bo-archive-row-bg: #1d2634;
   --bo-nav-active-color: #ff4545;
   --bo-nav-active-bg: #3b181c;
   --bo-summary-color: var(--text-muted-color);

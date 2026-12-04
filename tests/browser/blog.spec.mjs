@@ -23,6 +23,45 @@ test('首页完成初始化并显示文章入口', async ({ page }) => {
   await expect(page.getByRole('button', { name: '切换为黑暗模式' })).toBeVisible();
 });
 
+test('手机导航管理隐藏状态、焦点、关闭和桌面切换', async ({ page, isMobile }) => {
+  test.skip(!isMobile, '手机抽屉导航');
+  await page.goto('./');
+  const sidebar = page.locator('#sidebar');
+  const trigger = page.getByRole('button', { name: '打开导航', exact: true });
+  const close = page.getByRole('button', { name: '关闭导航', exact: true });
+  await expect(sidebar).toHaveAttribute('inert', '');
+  await trigger.focus();
+  await page.keyboard.press('Shift+Tab');
+  expect(await sidebar.evaluate(element => element.contains(document.activeElement))).toBe(false);
+
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(sidebar.getByRole('link', { name: 'rss', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await expect(sidebar).toHaveAttribute('inert', '');
+
+  await trigger.click();
+  await close.click();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.locator('#mask').click({ position: { x: 300, y: 100 } });
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await trigger.click();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(page.locator('#main-wrapper')).not.toHaveAttribute('inert', '');
+  await expect(page.locator('.bo-header-brand')).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await trigger.click();
+  await sidebar.getByRole('link', { name: '专题', exact: true }).click();
+  await expect(page.locator('#topbar-title')).toHaveText('专题');
+  await expect(sidebar).toHaveAttribute('inert', '');
+});
+
 for (const [name, route] of [
   ['关于', 'about/'], ['专题', 'categories/'], ['归档', 'archives/'], ['标签', 'tags/']
 ]) {
@@ -87,6 +126,10 @@ test('搜索文章后可以返回首页列表', async ({ page, isMobile }) => {
   const title = await page.locator('.bo-post-link h3').first().innerText();
   if (isMobile) await page.getByRole('button', { name: '打开搜索' }).click();
   const input = page.getByRole('searchbox', { name: '搜索文章' });
+  await input.fill(title.slice(0, 8));
+  await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
+  await input.fill('不存在的测试条目xyz');
+  await expect(page.locator('#search-results')).toBeEmpty();
   await input.fill(title.slice(0, 8));
   await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
   if (isMobile) await page.locator('#search-cancel').click();

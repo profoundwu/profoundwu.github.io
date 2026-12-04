@@ -46,13 +46,17 @@
     </nav>
     <!-- endof #breadcrumb -->
 
-    <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="打开导航">
+    <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false">
       <i class="fas fa-bars fa-fw"></i>
     </button>
 
     <div id="topbar-title">
-      {% if page.layout == 'home' %}
+      {% if page.layout == 'home' or page.url == '/404.html' %}
         吴博的网络日志
+      {% elsif page.layout == 'categories' %}
+        专题
+      {% elsif page.layout == 'category' or page.layout == 'tag' %}
+        {{ page.title }}
       {% elsif page.collection == 'tabs' or page.layout == 'page' %}
         {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
         {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
