@@ -4,7 +4,17 @@ import { test as base, expect } from '@playwright/test';
 const test = base.extend({
   runtimeErrors: [async ({ page }, use, testInfo) => {
     const errors = [];
+    const legacyScripts = [];
+    const legacyStyles = [];
     page.on('pageerror', error => errors.push(error.stack || error.message));
+    page.on('request', request => {
+      if (/\/assets\/js\/dist\/(home|post|page|misc|commons|categories)\.min\.js/.test(request.url())) {
+        legacyScripts.push(request.url());
+      }
+      if (/\/assets\/css\/(jekyll-theme-chirpy|icons|themes|light-air|journal)\.css(?:[?#]|$)/.test(request.url())) {
+        legacyStyles.push(request.url());
+      }
+    });
     await use(errors);
     if (errors.length) {
       await testInfo.attach('browser-errors', {
@@ -12,6 +22,8 @@ const test = base.extend({
       });
     }
     expect(errors, 'Pages must finish initialization without uncaught errors').toEqual([]);
+    expect(legacyScripts, 'Pages must use the owned runtime instead of legacy page bundles').toEqual([]);
+    expect(legacyStyles, 'Pages must load the shared and page styles instead of full source stylesheets').toEqual([]);
   }, { auto: true }]
 });
 
@@ -21,6 +33,7 @@ test('首页完成初始化并显示文章入口', async ({ page }) => {
   await expect(page.getByRole('main')).toBeVisible();
   await expect(page.locator('.bo-post-link').first()).toBeVisible();
   await expect(page.getByRole('button', { name: '切换为黑暗模式' })).toBeVisible();
+  await expect(page.locator('#mode-toggle')).toHaveCount(0);
 });
 
 test('手机导航管理隐藏状态、焦点、关闭和桌面切换', async ({ page, isMobile }) => {
@@ -64,6 +77,39 @@ test('手机导航管理隐藏状态、焦点、关闭和桌面切换', async ({
   await sidebar.getByRole('link', { name: '专题', exact: true }).click();
   await expect(page.locator('#topbar-title')).toHaveText('专题');
   await expect(sidebar).toHaveAttribute('inert', '');
+});
+
+test('首页保留手机、平板和桌面的布局间距', async ({ page }) => {
+  await page.goto('./');
+  for (const [width, padding] of [[390, '20px'], [900, '24px'], [1280, '36px']]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.getByRole('main')).toHaveCSS('padding-top', padding);
+  }
+});
+
+test('索引和文章只加载各自需要的样式', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('link[href$="/runtime/common.min.css"]')).toHaveCount(1);
+  await expect(page.locator('link[href$="/runtime/index.min.css"]')).toHaveCount(1);
+  await expect(page.locator('link[href$="/runtime/article.min.css"]')).toHaveCount(0);
+  await openArticle(page);
+  await expect(page.locator('link[href$="/runtime/common.min.css"]')).toHaveCount(1);
+  await expect(page.locator('link[href$="/runtime/index.min.css"]')).toHaveCount(0);
+  await expect(page.locator('link[href$="/runtime/article.min.css"]')).toHaveCount(1);
+});
+
+test('普通页面的行内代码保留共享样式', async ({ page }) => {
+  await page.goto('about/');
+  await expect(page.locator('link[href$="/runtime/article.min.css"]')).toHaveCount(0);
+  await page.locator('main .content').evaluate(content => {
+    const code = document.createElement('code');
+    code.className = 'language-plaintext highlighter-rouge';
+    code.textContent = 'inline example';
+    content.append(code);
+  });
+  const inline = page.locator('main code.highlighter-rouge');
+  await expect(inline).toHaveCSS('padding', '3px 5px');
+  await expect(inline).toHaveCSS('border-radius', '6px');
 });
 
 for (const [name, route] of [['首页', './'], ['专题', 'categories/'], ['归档', 'archives/']]) {
@@ -143,6 +189,8 @@ for (const mode of ['light', 'dark']) {
     const dark = mode === 'dark';
     await page.emulateMedia({ colorScheme: mode });
     await page.goto('./');
+    const background = await page.locator('html').evaluate(element => getComputedStyle(element).getPropertyValue('--main-bg').trim());
+    await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', background);
     await expect(page.locator('.bo-hero')).toHaveCSS('background-color', dark ? 'rgb(25, 31, 42)' : 'rgb(255, 255, 255)');
     await expect(page.locator('.bo-hero h1')).toHaveCSS('color', dark ? 'rgb(240, 243, 248)' : 'rgb(48, 49, 57)');
     if (isMobile) {
@@ -322,11 +370,51 @@ test('手机目录无动画时连续关闭仍可重新打开', async ({ page, is
 
 test('返回顶部按钮将长文章滚回开头', async ({ page }) => {
   await openArticle(page);
-  await page.locator('article[data-toc] > .content h2').last().scrollIntoViewIfNeeded();
   const button = page.locator('#back-to-top');
+  await page.evaluate(() => window.scrollTo({ top: 49, behavior: 'instant' }));
+  await expect(button).not.toHaveClass(/show/);
+  await page.evaluate(() => window.scrollTo({ top: 51, behavior: 'instant' }));
+  await expect(button).toHaveClass(/show/);
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(50);
+  await expect(button).toHaveClass(/show/);
+  await page.locator('article[data-toc] > .content h2').last().scrollIntoViewIfNeeded();
   await expect(button).toBeVisible();
   await button.click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('公共初始化避免同步读取样式和滚动布局', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.startupLayoutReads = { style: 0, scroll: 0 };
+    const fromCommon = () => new Error().stack?.includes('/assets/js/runtime/common.min.js');
+    const computedStyle = window.getComputedStyle;
+    window.getComputedStyle = function (...args) {
+      if (fromCommon()) window.startupLayoutReads.style++;
+      return computedStyle.apply(this, args);
+    };
+    const scrollY = Object.getOwnPropertyDescriptor(window, 'scrollY');
+    Object.defineProperty(window, 'scrollY', {
+      ...scrollY,
+      get() {
+        if (fromCommon()) window.startupLayoutReads.scroll++;
+        return scrollY.get.call(this);
+      }
+    });
+  });
+  await openArticle(page);
+  expect(await page.evaluate(() => window.startupLayoutReads)).toEqual({ style: 0, scroll: 0 });
+});
+
+test('手机目录在首次打开时才生成，并在切换到桌面后正常显示', async ({ page, isMobile }) => {
+  test.skip(!isMobile, '手机按需目录');
+  await openArticle(page);
+  await expect(page.locator('a.toc-link')).toHaveCount(0);
+  await page.getByRole('button', { name: '打开目录', exact: true }).click();
+  await expect(page.locator('#toc-popup-content a.toc-link').first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(page.locator('#toc a.toc-link').first()).toBeVisible();
 });
 
 
@@ -352,6 +440,45 @@ test('首屏避免图标字体和搜索索引，搜索失败后可以重试', as
 });
 
 
+test('文章灯箱、占位图与 Mermaid 跟随主题切换', async ({ page }) => {
+  // Exercise optional media through the real article shell and runtime entry.
+  await page.route('**/posts/write-prompts-like-assigning-tasks-to-an-intern/', async route => {
+    const response = await route.fetch();
+    const base = new URL('../../', route.request().url());
+    const asset = path => new URL(`assets/${path}`, base).pathname;
+    const libraries = `<link rel="stylesheet" href="${asset('lib/glightbox/glightbox.min.css')}">
+      <script defer src="${asset('lib/glightbox/glightbox.min.js')}"></script>
+      <script defer src="${asset('lib/mermaid/mermaid.min.js')}"></script>`;
+    const media = `<p><a class="popup img-link light shimmer" href="${asset('img/avatar-96.webp')}"><img src="${asset('img/avatar-96.webp')}" alt="Light fixture" loading="lazy" width="96" height="96"></a></p>
+      <p><a class="popup img-link dark shimmer" href="${asset('img/avatar-192.webp')}"><img src="${asset('img/avatar-192.webp')}" alt="Dark fixture" loading="lazy" width="96" height="96"></a></p>
+      <p><a class="popup img-link blur" href="${asset('img/avatar-192.webp')}"><img data-src="${asset('img/avatar-192.webp')}" data-lqip="true" src="${asset('img/avatar-96.webp')}" alt="Preview fixture" width="96" height="96"></a></p>
+      <pre><code class="language-mermaid">flowchart LR\n A[Start] --&gt; B[Done]</code></pre>`;
+    const body = (await response.text())
+      .replace(/(<script defer src="[^"]*\/assets\/js\/runtime\/article\.min\.js"><\/script>)/, `${libraries}$1`)
+      .replace('<div class="content">', `<div class="content">${media}`);
+    await route.fulfill({ response, body });
+  });
+  await openArticle(page);
+  const node = page.locator('.mermaid .node rect').first();
+  await expect(node).toBeVisible();
+  const lightFill = await node.evaluate(element => getComputedStyle(element).fill);
+  const preview = page.locator('img[alt="Preview fixture"]');
+  await expect.poll(() => preview.evaluate(image => image.complete && image.naturalWidth)).toBe(192);
+  await expect(preview.locator('..')).not.toHaveClass(/blur/);
+  await page.locator('a.popup.light').click();
+  await expect(page.locator('.glightbox-container')).toBeVisible();
+  await expect(page.locator('.gslide')).toHaveCount(2);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.glightbox-container')).not.toBeVisible();
+  await page.getByRole('button', { name: '切换为黑暗模式' }).click();
+  await expect(node).not.toHaveCSS('fill', lightFill);
+  await page.locator('a.popup.dark').click();
+  await expect(page.locator('.glightbox-container')).toBeVisible();
+  await expect(page.locator('.gslide')).toHaveCount(2);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.glightbox-container')).not.toBeVisible();
+});
+
 test('代码复制写入剪贴板并显示成功图标', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await openArticle(page);
@@ -361,6 +488,23 @@ test('代码复制写入剪贴板并显示成功图标', async ({ page, context 
   await header.getByRole('button', { name: 'copy', exact: true }).click();
   await expect(header.locator('i.fa-check')).toBeVisible();
   await expect.poll(() => page.evaluate(async () => (await navigator.clipboard.readText()).trim())).toBe(expected);
+  await expect(header.locator('i.fa-clipboard')).toBeVisible();
+});
+
+test('文章日期提示和分享链接复制正常', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await openArticle(page);
+  const date = page.locator('article time[data-bs-toggle="tooltip"]').first();
+  const title = await date.getAttribute('data-bs-title');
+  expect(title).toBeTruthy();
+  await date.hover();
+  await expect(page.getByRole('tooltip')).toHaveText(title);
+  await page.mouse.move(0, 0);
+  await expect(page.getByRole('tooltip')).not.toBeVisible();
+  const copy = page.getByRole('button', { name: 'Copy link', exact: true });
+  await copy.click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+  await expect(page.getByRole('tooltip')).toHaveText(await copy.getAttribute('data-title-succeed'));
 });
 
 

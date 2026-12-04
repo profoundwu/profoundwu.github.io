@@ -1,9 +1,9 @@
-{% if page.image or page.content contains '<img' or page.content contains '<iframe' %}
+{% if page.image or content contains '<img' or content contains '<iframe' %}
   <script>
     (() => {
-      const needsImages = {% if page.image or page.content contains '<img' %}true{% else %}false{% endif %}
+      const needsImages = {% if page.image or content contains '<img' %}true{% else %}false{% endif %}
         && !('loading' in HTMLImageElement.prototype);
-      const needsFrames = {% if page.content contains '<iframe' %}true{% else %}false{% endif %}
+      const needsFrames = {% if content contains '<iframe' %}true{% else %}false{% endif %}
         && !('loading' in HTMLIFrameElement.prototype);
       if (!needsImages && !needsFrames) return;
       const stylesheet = document.createElement('link');

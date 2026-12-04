@@ -94,18 +94,24 @@ PR 和正式部署前均执行同一套检查，失败会阻止发布。失败�
 
 - `_config.yml`：姓名、签名、站点地址和头像。
 - `assets/css/themes.css`：统一的明暗配色变量，包含正文、导航、表面及交互状态的颜色。
+- 修改 `--main-bg` 时，同步 `_includes/head.html` 中明暗两种 `theme-color`。主题按钮直接复用这些颜色，避免初始化时强制计算整页样式；浏览器测试会检查两者一致。
 - `assets/css/light-air.css`：字体、正文排版与目录交互样式，通过变量使用配色。
 - `assets/css/journal.css`：页面容器、导航、首页、文章外框及其桌面与手机布局。
+- `assets/css/runtime/`：公共、索引和文章的样式产物，页面按内容加载。上述 CSS 是编辑源，不再作为完整样式文件请求；构建保留媒体查询、交互状态和全部语法高亮标记，仅删除明确停用的主题控件。
+- `tools/build-styles.mjs`：先执行生产 Jekyll 构建，再运行 `npm run build:css`，从锁定主题的编译结果和站点编辑源生成精简样式，同时更新 `_site/`。生成文件随源码提交；CI 在生产构建后用 `npm run check:css` 核对一致性。重新使用旧控件时，构建会要求恢复其样式，防止静默缺失。
 - `_layouts/home.html`：首页横幅、空状态和文章列表，保留每页 5 篇的分页。
 - `_includes/topbar.html`：顶部导航与搜索。
 - `assets/css/icons.css`：轻量 SVG 图标，保留 Chirpy 的图标类名以兼容交互。
 - `_includes/head.html`、`_includes/js-selector.html`：基于 Chirpy 7.6 的资源入口覆写；主题升级时对照上游检查。图片灯箱只在含图片的页面加载。
+- `_javascript/common.js`、`_javascript/article.js`：公共页面与文章的脚本入口，只导入实际使用的行为；Bootstrap 仅保留文章提示所需的 Tooltip，不再加载继承主题的整页脚本。
+- “返回顶部”用 50px 位置标记和 IntersectionObserver 更新，不在初始化及每次滚动时同步读取布局。手机目录首次打开时生成，桌面目录在首帧后生成；日期与分享提示使用委托事件，复制提示首次使用时创建。
+- `assets/js/runtime/`：已生成并纳入版本库的精简脚本，Ruby 本地预览和 Docker 可直接使用。修改入口或相关脚本后，运行 `npm ci`、`npm run build:js`，并一并提交生成文件；CI 用 `npm run check:js` 检查源码与产物一致。
 - `_includes/search-loader.html`：首次聚焦搜索时读取索引，包含加载、失败重试和无结果反馈。
 - `_layouts/categories.html`、`_data/topics.yml`：专题折叠列表与可选简介，点击整行展开全部文章；`assets/js/topics-toggle.js` 提供可中断动画，无脚本时保留原生展开功能。
 - `docs/design-review/index.html`：本轮同尺寸的修改前后截图与资源对比，不发布到正式站点。
 - `_includes/related-posts.html`：合并相关文章与相邻文章，去重后最多 5 条。
 - `_includes/sidebar.html`：手机端 80px 图标侧栏，44px 头像；只显示彩色导航图标，保留无障碍名称。
-- `assets/js/toc-navigation.js`：统一目录弹窗的安全打开、章节跳转、滚动恢复和高亮清理。Chirpy 继续负责目录生成、关闭按钮、Escape 和断点切换；与主题内部状态的适配集中在该文件内。
+- `assets/js/toc-navigation.js`：统一管理目录生成、断点切换、弹窗开关、章节跳转、滚动恢复和高亮清理，通过文章入口构建后加载。
 - `_tabs/about.md`：关于页。
 - `assets/img/README.md`：星舰图片来源。
 - `_drafts/writing-example.md`：写作模板，不发布为正式文章。

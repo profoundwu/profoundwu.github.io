@@ -1,10 +1,9 @@
-/* Article outline enhancements for Chirpy 7.6.
-   The theme renders the TOC and refreshes its content at responsive breakpoints.
-   This module owns the dialog lifecycle, chapter navigation and highlight state. */
+/* Own outline generation, responsive refresh and dialog lifecycle together. */
 (() => {
   const panel = document.getElementById('toc-popup-content');
   const dialog = document.getElementById('toc-popup');
-  if (!panel || !dialog) return;
+  if (!panel || !dialog || !document.querySelector('main > article[data-toc="true"]') ||
+      typeof tocbot === 'undefined') return;
 
   const root = document.documentElement;
   const closeButton = dialog.querySelector('#toc-popup-close');
@@ -41,7 +40,7 @@
     glow.classList.add('is-visible');
   }
 
-  // Keep Chirpy's private scroll-lock and closing conventions in these helpers.
+  // Scroll locking and closing state are managed together.
   function setScrollLocked(locked) {
     root.classList.toggle('overflow-hidden', locked);
     document.body.classList.toggle('overflow-hidden', locked);
@@ -53,6 +52,7 @@
 
   function openPopup() {
     if (dialog.open || isClosing()) return;
+    ensureOutline();
     clearHighlight();
     setScrollLocked(true);
     dialog.showModal();
@@ -103,12 +103,10 @@
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0) return;
     if (closeButton?.contains(event.target)) {
-      event.stopPropagation();
       closePopup();
       return;
     }
     if (event.target === dialog) {
-      event.stopPropagation();
       const bounds = dialog.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right ||
           event.clientY < bounds.top || event.clientY > bounds.bottom) closePopup();
@@ -116,28 +114,57 @@
     }
     const trigger = event.target.closest('.toc-trigger');
     if (trigger) {
-      // Avoid the theme's unguarded active-entry lookup when opening.
-      event.stopPropagation();
       openPopup();
       return;
     }
     const link = event.target.closest('a.toc-link');
     if (!link || !panel.contains(link) || !dialog.open ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    // Leave the link's default action intact; skip the theme's delayed close.
-    event.stopPropagation();
+    // Leave native fragment navigation intact after releasing the scroll lock.
     if (!isClosing()) closeBeforeNavigation();
   }, { capture: true });
 
   dialog.addEventListener('cancel', (event) => {
     event.preventDefault();
-    event.stopImmediatePropagation();
     closePopup();
   }, { capture: true });
-  // Close before the theme refreshes the desktop TOC, without waiting on motion.
-  matchMedia('(min-width: 1200px)').addEventListener('change', (event) => {
-    if (event.matches) finishClose();
+  const desktop = matchMedia('(min-width: 1200px)');
+  const options = () => ({
+    tocSelector: desktop.matches ? '#toc' : '#toc-popup-content',
+    contentSelector: 'main > article > .content',
+    ignoreSelector: '[data-toc-skip]',
+    headingSelector: 'h2, h3, h4',
+    orderedList: false,
+    scrollSmooth: false,
+    collapseDepth: desktop.matches ? 0 : 4,
+    headingsOffset: desktop.matches ? 32 : 48
   });
+  let initialized = false;
+  function ensureOutline() {
+    if (initialized) return;
+    tocbot.init(options());
+    initialized = true;
+    document.getElementById('toc-wrapper')?.classList.remove('invisible');
+  }
+  // A closed mobile dialog needs no generated links or scroll listeners.
+  // On desktop, let the first frame paint before reading heading geometry.
+  if (desktop.matches) {
+    requestAnimationFrame(() => setTimeout(() => {
+      if (desktop.matches) ensureOutline();
+    }, 0));
+  }
+  desktop.addEventListener('change', () => {
+    finishClose();
+    if (initialized) tocbot.refresh(options());
+    else if (desktop.matches) ensureOutline();
+  });
+  const soloTrigger = document.getElementById('toc-solo-trigger');
+  const bar = document.getElementById('toc-bar');
+  if (soloTrigger && bar) {
+    new IntersectionObserver(entries => {
+      bar.classList.toggle('invisible', entries[0].isIntersecting);
+    }, { rootMargin: '-48px 0px 0px 0px' }).observe(soloTrigger);
+  }
 
   panel.addEventListener('pointerover', (event) => {
     if (event.pointerType !== 'touch') highlight(event.target.closest('a.toc-link'));

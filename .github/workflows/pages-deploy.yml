@@ -35,6 +35,8 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run check:js
+      - run: npm run check:css
       - run: npx playwright install --with-deps chromium
       - name: Check browser behavior
         run: npm run test:e2e

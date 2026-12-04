@@ -1,4 +1,4 @@
-/* Own the drawer lifecycle, including focus, instead of Chirpy's visual toggle. */
+/* The mobile drawer owns visibility, focus and keyboard navigation. */
 (() => {
   const sidebar = document.getElementById('sidebar');
   const trigger = document.getElementById('sidebar-trigger');
@@ -33,14 +33,12 @@
   }
 
   function handleToggle(event) {
-    // Stop the theme's click handler from maintaining a second drawer state.
     event.preventDefault();
-    event.stopImmediatePropagation();
     setOpen(!open);
   }
 
-  trigger.addEventListener('click', handleToggle, true);
-  mask.addEventListener('click', handleToggle, true);
+  trigger.addEventListener('click', handleToggle);
+  mask.addEventListener('click', handleToggle);
   closeButton.addEventListener('click', () => setOpen(false));
   // Safari may retain :focus-visible when focus moves after a touch.
   // Keep focus in the drawer, but show its ring only for keyboard input.
