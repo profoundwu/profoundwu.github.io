@@ -115,6 +115,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 .bo-hero-art #hero-dot-pattern circle { fill: var(--bo-art-dots); }
 /* Anchor the year node to Chirpy's timeline, independent of year glyph widths. */
 .bo-site #archives .year::after { position: absolute; left: 75px; top: 18px; }
+.bo-site #archives .bo-archive-date { display: inline-block; width: 64px; color: var(--bo-meta-color); font-family: var(--bo-font-sans); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
 :root .bo-site #archives ul li:nth-child(odd) { background-color: var(--bo-archive-row-bg); background-image: none; }
 
 @media(min-width:992px) {
@@ -135,17 +136,22 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-site #main-wrapper > .container { padding: 0 12px !important; }
   .bo-site #topbar-wrapper { height: 56px; background: var(--bo-mobile-header-bg); }
   .bo-post #topbar-wrapper { border: 1px solid var(--card-border-color); border-radius: 16px; }
-  .bo-site #topbar { padding: 0 !important; gap: 0; }
+  .bo-site #topbar { position: relative; padding: 0 8px !important; gap: 4px; }
   .bo-header-brand,.bo-header-nav { display: none; }
   .bo-site #sidebar { width: 260px; transform: translateX(-100%); }
   .bo-site[sidebar-display] #sidebar { transform: translateX(0); }
   .bo-site #sidebar-trigger,.bo-site #search-trigger { display: block; }
+  .bo-site #sidebar-trigger,.bo-site #search-trigger { flex: 0 0 44px; width: 44px; height: 44px; padding: 0; }
+  .bo-site #sidebar-trigger { display: inline-grid; place-items: center; flex-basis: 40px; width: 40px; height: 40px; border: 1px solid var(--bo-toggle-border); border-radius: 6px; background: var(--bo-toggle-bg); color: var(--bo-toggle-color); text-decoration: none; }
+  .bo-site #sidebar-trigger i { color: inherit; font-size: 16px; }
+  .bo-site #sidebar-trigger:hover { background: var(--bo-toggle-hover-bg); border-color: var(--bo-toggle-hover-border); }
+  .bo-site #search-trigger { margin-left: auto; }
   .bo-site #sidebar-trigger.d-none,.bo-site #search-trigger.d-none,.bo-site #topbar-title.d-none { display: none !important; }
-  .bo-site #topbar-title { display: block; text-align: center; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bo-site #topbar-title { position: absolute; left: 96px; right: 96px; top: 0; display: block; width: auto; text-align: center; font-size: clamp(14px,4vw,17px); line-height: 56px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
   .bo-site main { padding-top: 24px !important; }
   .bo-site #search { display: none; flex: 1; width: auto; min-width: 0; border: 1px solid var(--bo-mobile-search-border); border-radius: 10px; padding: 0 10px; height: 34px; gap: 6px; }
   .bo-site #search:focus-within { width: auto; }
-  .bo-site .bo-theme-toggle { flex-basis: 40px; width: 40px; height: 40px; margin-left: 2px; }
+  .bo-site .bo-theme-toggle { flex-basis: 40px; width: 40px; height: 40px; margin-left: 0; }
   .bo-site #topbar .bo-theme-toggle { order: 5; }
   .bo-site #search-cancel { order: 6; }
   .bo-site #search-input { font-size: 16px; }
@@ -182,9 +188,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-site #archives ul li { position: relative; min-height: 50px; padding-left: 104px; white-space: normal; overflow: visible; line-height: 1.65; }
   .bo-site #archives ul li::before { position: absolute; float: none; left: 77px; top: 0; height: 100%; }
   .bo-site #archives ul:last-child li:last-child::before { height: 25px; }
-  .bo-site #archives .date { position: absolute; top: 10px; right: auto; line-height: 29px; }
-  .bo-site #archives .date.day { left: 0; }
-  .bo-site #archives .date.month { left: 27px; }
+  .bo-site #archives .bo-archive-date { position: absolute; top: 12px; left: 0; line-height: 24px; }
   .bo-site #archives a { display: block; position: static; margin-left: 0; padding: 10px 0; overflow-wrap: anywhere; }
   .bo-site #archives a::before { position: absolute; float: none; left: 75px; top: 21px; }
   .bo-site #related-posts.bo-related { padding: 24px 22px 0; }
