@@ -1,0 +1,117 @@
+[
+  {
+    "viewport": 1440,
+    "pages": [
+      {
+        "path": "home",
+        "left": 196,
+        "width": 1048,
+        "overflow": false
+      },
+      {
+        "path": "categories/",
+        "left": 196,
+        "width": 1048,
+        "overflow": false
+      },
+      {
+        "path": "archives/",
+        "left": 196,
+        "width": 1048,
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "viewport": 1024,
+    "pages": [
+      {
+        "path": "home",
+        "left": 28,
+        "width": 968,
+        "overflow": false
+      },
+      {
+        "path": "categories/",
+        "left": 28,
+        "width": 968,
+        "overflow": false
+      },
+      {
+        "path": "archives/",
+        "left": 28,
+        "width": 968,
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "viewport": 768,
+    "pages": [
+      {
+        "path": "home",
+        "left": 12,
+        "width": 744,
+        "overflow": false
+      },
+      {
+        "path": "categories/",
+        "left": 12,
+        "width": 744,
+        "overflow": false
+      },
+      {
+        "path": "archives/",
+        "left": 12,
+        "width": 744,
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "viewport": 390,
+    "pages": [
+      {
+        "path": "home",
+        "left": 16,
+        "width": 358,
+        "overflow": false
+      },
+      {
+        "path": "categories/",
+        "left": 16,
+        "width": 358,
+        "overflow": false
+      },
+      {
+        "path": "archives/",
+        "left": 16,
+        "width": 358,
+        "overflow": false
+      }
+    ]
+  },
+  {
+    "viewport": 320,
+    "pages": [
+      {
+        "path": "home",
+        "left": 16,
+        "width": 288,
+        "overflow": false
+      },
+      {
+        "path": "categories/",
+        "left": 16,
+        "width": 288,
+        "overflow": false
+      },
+      {
+        "path": "archives/",
+        "left": 16,
+        "width": 288,
+        "overflow": false
+      }
+    ]
+  }
+]

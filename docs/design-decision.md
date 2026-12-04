@@ -51,3 +51,13 @@
 - 底部关闭按钮使用红色圆环和红色叉号，保留 44px 点击区域。明暗模式均有对应配色，横屏下关闭按钮完整可见。
 
 查看 [专题留白对比](design-review/topics-width-comparison.html)、[手机导航前后对比](design-review/mobile-rail-comparison.html)、[头像与订阅配色](design-review/avatar-gradient-comparison.html) 和 [关闭按钮对比](design-review/red-close-comparison.html)。截图保留各轮调整时的状态，实际实现以当前代码为准。
+
+### 同日最终调整：三个入口同宽、关闭按钮还原
+
+用户确认以首页欢迎区为基准，让首页、专题、归档三个入口的正文区域同宽，并授权提交、推送。
+
+- 三页共用 1048px 内容最大宽度，居中显示，页脚边界同时对齐。专题与归档的标题间距统一。
+- 手机端也共用相同内容边界，保留首页原有留白。1440、1024、768、390、320px 五种视口实测均同宽且无横向溢出。
+- 手机导航底部关闭按钮恢复最初的灰色叉号，去掉红圈，不添加可见文字，保留 44px 点击区域。头像渐变、粉色订阅和其余图标配色沿用已确认方案。
+
+本次确认覆盖上一节中的专题 800px 宽度和红圈关闭按钮方案。查看 [三页同宽预览及前后对比](design-review/unified-width-preview.html)，精确尺寸见 [测量记录](design-review/unified-width-metrics.json)。

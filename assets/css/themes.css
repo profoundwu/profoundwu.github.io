@@ -197,8 +197,6 @@
 /* Colors for the compact mobile navigation rail. */
 :root,:root[data-bs-theme="light"] {
   --bo-rail-bg: #f7f9ff;
-  --bo-rail-close-color: #d83f49;
-  --bo-rail-close-hover: #ffebee;
   --bo-rail-avatar-ring: #fff;
   --bo-rail-avatar-gradient: linear-gradient(135deg,#245cce 8%,#77a6ef 55%,#d4e8ff 100%);
   --bo-rail-rss-icon: linear-gradient(150deg,#ef84b5,#ce3b80);
@@ -209,8 +207,6 @@
 }
 :root[data-bs-theme="dark"] {
   --bo-rail-bg: #151d2b;
-  --bo-rail-close-color: #ff7882;
-  --bo-rail-close-hover: #392633;
   --bo-rail-avatar-ring: #23324a;
   --bo-rail-avatar-gradient: linear-gradient(135deg,#456bd0 8%,#83b1f2 55%,#cce5ff 100%);
   --bo-rail-rss-icon: linear-gradient(150deg,#ffabd2,#ee71ac);

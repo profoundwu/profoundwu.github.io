@@ -1,5 +1,6 @@
 /* Current page layout and responsive geometry. Palette: themes.css; reading: light-air.css. */
 .bo-site {
+  --bo-index-width: 1048px;
   background: var(--main-bg);
   color: var(--bo-body-color);
 }
@@ -8,17 +9,17 @@
 .bo-site #main-wrapper > .container { max-width: 1200px; padding: 0 28px !important; }
 .bo-site main { width: 100%; min-width: 0; padding: 32px 0 0 !important; }
 .bo-site .bo-content-row,.bo-site .bo-footer-row { margin: 0; --bs-gutter-x: 0; }
-.bo-home main { max-width: 1048px; margin: 0 auto; padding-top: 36px !important; }
+.bo-site:is(.bo-home,.bo-categories,.bo-archives) :is(.bo-content-row,.bo-footer-row) { width: 100%; max-width: var(--bo-index-width); align-self: center; }
+.bo-home main { max-width: var(--bo-index-width); margin: 0 auto; padding-top: 36px !important; }
 .bo-site #panel-wrapper { display: none; }
 .bo-site #panel-wrapper .panel-heading { font-size: 14px; font-weight: 650; margin-bottom: 18px; }
 .bo-site #panel-wrapper .access { border-left: 0; padding-left: 12px; }
 .bo-site #tail-wrapper { width: 100%; min-width: 0; margin-top: 38px; }
 .bo-site #sidebar { border-right: 1px solid var(--sidebar-border-color); box-shadow: 4px 0 25px #20243802; }
 /* Narrow mobile rail: image identity, colored symbols and generous hit areas. */
-.bo-sidebar-close { position: relative; flex-shrink: 0; margin: 0 auto max(12px,env(safe-area-inset-bottom)); display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--bo-rail-close-color); }
-.bo-sidebar-close::before { content: ''; position: absolute; inset: 6px; border: 1.8px solid currentColor; border-radius: 50%; pointer-events: none; }
-.bo-sidebar-close:hover { background: var(--bo-rail-close-hover); }
-.bo-sidebar-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.bo-sidebar-close { position: static; flex-shrink: 0; margin: 0 auto max(12px,env(safe-area-inset-bottom)); display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--bo-summary-color); }
+.bo-sidebar-close:hover { background: var(--sidebar-hover-bg); }
+.bo-sidebar-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .bo-site #sidebar .profile-wrapper { width: 100%; padding: 0; margin: max(20px,env(safe-area-inset-top)) 0 28px; text-align: center; }
 .bo-site #sidebar #avatar { display: block; width: 44px !important; height: 44px !important; margin-inline: auto; position: relative; overflow: visible; border: 2px solid var(--bo-rail-avatar-ring); outline: none; box-shadow: none; }
 .bo-site #sidebar #avatar::after { content: ''; position: absolute; inset: -7px; border: 3px solid transparent; border-radius: 50%; background: var(--bo-rail-avatar-gradient) border-box; -webkit-mask: linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0); mask: linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
@@ -139,6 +140,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 :root .bo-site #archives ul li:nth-child(odd) { background-color: var(--bo-archive-row-bg); background-image: none; }
 
 @media(min-width:992px) {
+  .bo-site:is(.bo-home,.bo-categories,.bo-archives) main { padding-top: 36px !important; }
   .bo-post-link { padding-inline: 32px; }
   .bo-site #sidebar { display: none !important; }
   /* Remove Chirpy's wide-screen sidebar inset so both page rules align. */
@@ -186,7 +188,8 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 }
 @media(max-width:767px) {
   .bo-home { background: var(--bo-home-mobile-bg); }
-  .bo-home main { padding: 20px 4px 0 !important; }
+  .bo-site:is(.bo-home,.bo-categories,.bo-archives) :is(.bo-content-row,.bo-footer-row) { width: calc(100% - 8px); }
+  .bo-home main { padding: 20px 0 0 !important; }
   .bo-home .bo-hero { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); height: 178px; min-height: 178px; padding: 22px; border: 1px solid var(--bo-surface-border); border-radius: 16px; margin-bottom: 26px; box-shadow: none; }
   .bo-home .bo-eyebrow { grid-area: 1/1; font-size: 9px; letter-spacing: 1.2px; line-height: 1.5; margin-bottom: 16px; }
   .bo-home .bo-hero h1 { grid-area: 2/1; align-self: center; font-size: clamp(21px,6.4vw,25px) !important; line-height: 1.6; max-width: 100%; }
@@ -202,7 +205,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-meta { font-size: 12px; gap: 10px; flex-wrap: wrap; }
   .bo-meta > span::before { padding-right: 10px; }
   .bo-post-link:active { background: var(--bo-active-bg); }
-  .bo-home #tail-wrapper { padding-left: 4px; padding-right: 4px; }
+  .bo-home #tail-wrapper { padding-left: 0; padding-right: 0; }
   .bo-site #tail-wrapper footer { background: transparent; }
   /* Give titles their own line instead of competing with publication dates. */
   .bo-site :is(#page-category,#page-tag) ul > li { display: grid !important; grid-template-columns: 5px minmax(0,1fr); column-gap: 10px; row-gap: 5px; padding-block: 12px; }
@@ -235,8 +238,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 .bo-search-reset { min-height: 44px; padding: 8px 16px; border: 1px solid var(--bo-rule-color); border-radius: 8px; background: var(--card-bg); color: var(--bo-accent-color); }
 .bo-search-reset:hover { background: var(--bo-hover-bg); }
 /* Compact native disclosures reveal articles in the document flow. */
-.bo-categories .bo-content-row,.bo-categories .bo-footer-row { width: 100%; max-width: 800px; align-self: center; }
-.bo-categories .dynamic-title { margin: 0 0 24px; }
+.bo-site:is(.bo-categories,.bo-archives) .dynamic-title { margin: 0 0 24px; }
 .bo-topics { display: grid; gap: 12px; }
 .bo-topic { min-width: 0; }
 .bo-topic-header { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 14px 20px; border: 1px solid var(--bo-surface-border); border-radius: 8px; background: var(--card-header-bg); cursor: pointer; list-style: none; }
