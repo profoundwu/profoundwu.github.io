@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>归档列表局部方案</title>
+<style>
+  :root { color-scheme: light; --ink: #303139; --meta: #687181; --link: #4d689a; --rule: #dfe2e9; --hover: #f5f7fc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","Microsoft YaHei",sans-serif; }
+  ::selection { background: #dce7fb; color: #273650; }
+  main { margin: 40px 30px 0; }
+  h1 { display: flex; align-items: center; gap: 24px; margin: 0 24px 32px; font-size: 48px; line-height: 1.4; font-weight: 400; }
+  h1::after { content: ""; width: 56px; height: 1px; background: var(--rule); }
+  ul { padding: 0; margin: 0; list-style: none; }
+  .entry { display: grid; grid-template-columns: 80px 16px minmax(0,1fr); gap: 32px; align-items: start; padding: 28px 24px; color: var(--link); text-decoration: none; transition: background-color 180ms ease-out; }
+  .entry time { color: var(--meta); font-size: 26px; font-weight: 500; line-height: 44px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .marker { position: relative; height: 44px; }
+  .marker::before { content: ""; position: absolute; top: 20px; left: 50%; width: 5px; height: 5px; border-radius: 4px; transform: translateX(-50%); background: #bdc5d1; transition: width 180ms cubic-bezier(.16,1,.3,1), height 180ms ease-out, background-color 180ms ease-out; }
+  .title { font-size: 34px; line-height: 44px; overflow-wrap: anywhere; }
+  li:nth-child(odd) { background: #f7f8fb; }
+  .entry:is(:hover,:focus-visible), .entry.is-hover { background: var(--hover); }
+  .entry:is(:hover,:focus-visible) .marker::before, .entry.is-hover .marker::before { width: 16px; height: 3px; top: 21px; background: var(--link); }
+  .entry:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .caption { margin: 32px 24px; color: var(--meta); font-size: 16px; line-height: 1.6; }
+  @media(max-width:600px) {
+    main { margin: 24px 12px 0; }
+    h1 { margin: 0 12px 24px; font-size: 30px; gap: 16px; }
+    h1::after { width: 32px; }
+    .entry { grid-template-columns: 44px 12px minmax(0,1fr); gap: 12px; padding: 16px 12px; }
+    .entry time { font-size: 14px; line-height: 27px; }
+    .title { font-size: 17px; line-height: 27px; }
+    .marker { height: 27px; }
+    .marker::before { top: 11px; width: 4px; height: 4px; }
+    .entry:is(:hover,:focus-visible) .marker::before, .entry.is-hover .marker::before { top: 12px; width: 12px; }
+    .caption { margin: 24px 12px; font-size: 13px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .entry, .marker::before { transition: none; } }
+</style>
+<main>
+  <h1><time datetime="2026">2026</time></h1>
+  <ul aria-label="2026 年文章归档">
+    <li><a class="entry is-hover" href="../../_posts/" onclick="event.preventDefault()"><time datetime="2026-10-26">10/26</time><span class="marker" aria-hidden="true"></span><span class="title">像给实习生布置任务一样写提示词</span></a></li>
+    <li><a class="entry" href="../../_posts/" onclick="event.preventDefault()"><time datetime="2026-10-24">10/24</time><span class="marker" aria-hidden="true"></span><span class="title">让 Claude Code 做得更好、更快、更省：四个工作习惯</span></a></li>
+  </ul>
+  <p class="caption">局部设计预览 · 第一行展示悬停状态，第二行展示默认状态</p>
+</main>
+<script>
+  document.querySelectorAll('.entry').forEach(entry => entry.addEventListener('pointerenter', () => document.querySelector('.is-hover')?.classList.remove('is-hover')));
+</script>
+</html>
