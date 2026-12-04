@@ -1,0 +1,6429 @@
+{
+  "testedAt": "2026-12-04T22:02:07.297Z",
+  "browser": "148.0.7778.97",
+  "baseline": "Snapshot immediately before deferred code-body rendering. longArticle is a 12-code-block fixture using the existing article shell; not a published post.",
+  "conditions": {
+    "viewport": "390x844",
+    "runs": 5,
+    "downloadMbps": 1.6,
+    "uploadMbps": 0.75,
+    "latencyMs": 150,
+    "cpuSlowdown": 4,
+    "compression": "gzip level 6 for HTML, CSS, JS, JSON, SVG",
+    "cache": "new context per run, disabled HTTP cache",
+    "settleAfterLoadMs": 1200,
+    "order": "alternate before/after; one warmup per version/page excluded",
+    "server": "local HTTP/1.1; same host and port; path prefixes; no production CDN"
+  },
+  "summary": [
+    {
+      "page": "longArticle",
+      "variant": "before",
+      "n": 5,
+      "metrics": {
+        "fcp": {
+          "median": 3032,
+          "min": 1820,
+          "max": 3492
+        },
+        "lcp": {
+          "median": 3032,
+          "min": 2196,
+          "max": 3492
+        },
+        "dcl": {
+          "median": 3094.2000002861023,
+          "min": 1867.4000000953674,
+          "max": 3652.699999809265
+        },
+        "load": {
+          "median": 3105.800000190735,
+          "min": 2587.5999999046326,
+          "max": 3663.5
+        },
+        "ttfb": {
+          "median": 5.5,
+          "min": 3.1000003814697266,
+          "max": 6.699999809265137
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scriptMs": {
+          "median": 51.372,
+          "min": 43.281,
+          "max": 88.36099999999999
+        },
+        "taskMs": {
+          "median": 2751.755,
+          "min": 2310.12,
+          "max": 3545.3540000000003
+        },
+        "layoutMs": {
+          "median": 1153.067,
+          "min": 854.7660000000001,
+          "max": 1959.8020000000001
+        },
+        "styleMs": {
+          "median": 669.085,
+          "min": 382.87100000000004,
+          "max": 738.048
+        },
+        "layoutCount": {
+          "median": 5,
+          "min": 4,
+          "max": 5
+        },
+        "styleCount": {
+          "median": 5,
+          "min": 4,
+          "max": 5
+        }
+      },
+      "requests": 8,
+      "subresourceEncodedBytes": 52633,
+      "subresourceDecodedBytes": 203717
+    },
+    {
+      "page": "longArticle",
+      "variant": "after",
+      "n": 5,
+      "metrics": {
+        "fcp": {
+          "median": 2508,
+          "min": 1060,
+          "max": 3292
+        },
+        "lcp": {
+          "median": 2508,
+          "min": 2140,
+          "max": 3292
+        },
+        "dcl": {
+          "median": 3306.2000002861023,
+          "min": 2417,
+          "max": 4545.700000286102
+        },
+        "load": {
+          "median": 3339.2000002861023,
+          "min": 2425.5,
+          "max": 4561.800000190735
+        },
+        "ttfb": {
+          "median": 5.099999904632568,
+          "min": 3.6999998092651367,
+          "max": 6.299999713897705
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scriptMs": {
+          "median": 263.774,
+          "min": 53.842,
+          "max": 326.521
+        },
+        "taskMs": {
+          "median": 3390.855,
+          "min": 2116.542,
+          "max": 4286.608
+        },
+        "layoutMs": {
+          "median": 1162.7050000000002,
+          "min": 928.001,
+          "max": 1685.675
+        },
+        "styleMs": {
+          "median": 593.447,
+          "min": 363.336,
+          "max": 1122.608
+        },
+        "layoutCount": {
+          "median": 4,
+          "min": 4,
+          "max": 5
+        },
+        "styleCount": {
+          "median": 4,
+          "min": 4,
+          "max": 5
+        }
+      },
+      "requests": 8,
+      "subresourceEncodedBytes": 52734,
+      "subresourceDecodedBytes": 204193
+    }
+  ],
+  "samples": [
+    {
+      "variant": "before",
+      "page": "longArticle",
+      "round": 0,
+      "lcp": 2196,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 172.40000009536743,
+          "duration": 116
+        },
+        {
+          "start": 641.5,
+          "duration": 252
+        },
+        {
+          "start": 922.6999998092651,
+          "duration": 1249
+        },
+        {
+          "start": 2235.5,
+          "duration": 347
+        }
+      ],
+      "lcpElement": "PRE:",
+      "codeBodies": 12,
+      "fcp": 2196,
+      "dcl": 2632.800000190735,
+      "load": 2648.4000000953674,
+      "ttfb": 5.5,
+      "htmlBytes": 6601,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 305.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 243.2999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 175.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 182.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 419.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 473.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 613.8000001907349
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 545.2000002861023
+        }
+      ],
+      "observationEnd": 3882.5999999046326,
+      "scriptMs": 76.643,
+      "taskMs": 2310.12,
+      "layoutMs": 1153.067,
+      "styleMs": 382.87100000000004,
+      "layoutCount": 5,
+      "styleCount": 5,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "longArticle",
+      "round": 0,
+      "lcp": 3268,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 284.5,
+          "duration": 247
+        },
+        {
+          "start": 953.7999997138977,
+          "duration": 568
+        },
+        {
+          "start": 1560.4000000953674,
+          "duration": 1686
+        },
+        {
+          "start": 3295.4000000953674,
+          "duration": 571
+        },
+        {
+          "start": 3881.0999999046326,
+          "duration": 177
+        },
+        {
+          "start": 4075,
+          "duration": 70
+        }
+      ],
+      "lcpElement": "PRE:",
+      "codeBodies": 12,
+      "fcp": 3268,
+      "dcl": 4127.699999809265,
+      "load": 4142,
+      "ttfb": 3.6999998092651367,
+      "htmlBytes": 6600,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 304
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6423,
+          "decoded": 35628,
+          "transfer": 6723,
+          "duration": 240.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 171.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 175.10000038146973
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 520.9000000953674
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 533.1999998092651
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 681.1999998092651
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 612.4000000953674
+        }
+      ],
+      "observationEnd": 5521.400000095367,
+      "scriptMs": 285.676,
+      "taskMs": 4286.608,
+      "layoutMs": 1685.675,
+      "styleMs": 860.128,
+      "layoutCount": 5,
+      "styleCount": 5,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "longArticle",
+      "round": 1,
+      "lcp": 2472,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 174,
+          "duration": 471
+        },
+        {
+          "start": 822.8000001907349,
+          "duration": 69
+        },
+        {
+          "start": 912.7000002861023,
+          "duration": 1531
+        },
+        {
+          "start": 2515.7000002861023,
+          "duration": 358
+        },
+        {
+          "start": 3072.9000000953674,
+          "duration": 272
+        }
+      ],
+      "lcpElement": "PRE:",
+      "codeBodies": 12,
+      "fcp": 2472,
+      "dcl": 3306.2000002861023,
+      "load": 3339.2000002861023,
+      "ttfb": 5.900000095367432,
+      "htmlBytes": 6600,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 301.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6423,
+          "decoded": 35628,
+          "transfer": 6723,
+          "duration": 242.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 172.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 177
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 431.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 473.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 734.9000000953674
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 586.5999999046326
+        }
+      ],
+      "observationEnd": 4622.900000095367,
+      "scriptMs": 326.521,
+      "taskMs": 3390.855,
+      "layoutMs": 1162.7050000000002,
+      "styleMs": 375.288,
+      "layoutCount": 4,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "longArticle",
+      "round": 1,
+      "lcp": 3032,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 235.30000019073486,
+          "duration": 134
+        },
+        {
+          "start": 864.8000001907349,
+          "duration": 438
+        },
+        {
+          "start": 1466.3000001907349,
+          "duration": 55
+        },
+        {
+          "start": 1569.1000003814697,
+          "duration": 1442
+        },
+        {
+          "start": 3055.5,
+          "duration": 52
+        }
+      ],
+      "lcpElement": "PRE:",
+      "codeBodies": 12,
+      "fcp": 3032,
+      "dcl": 3094.2000002861023,
+      "load": 3105.800000190735,
+      "ttfb": 3.1000003814697266,
+      "htmlBytes": 6601,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 302.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 239.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 165.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 177.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 446.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 497.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 744.8999996185303
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 685.4000000953674
+        }
+      ],
+      "observationEnd": 4332.700000286102,
+      "scriptMs": 88.36099999999999,
+      "taskMs": 2751.755,
+      "layoutMs": 1052.926,
+      "styleMs": 723.345,
+      "layoutCount": 5,
+      "styleCount": 5,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "longArticle",
+      "round": 2,
+      "lcp": 2700,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 253.2999997138977,
+          "duration": 258
+        },
+        {
+          "start": 842,
+          "duration": 305
+        },
+        {
+          "start": 1283.5,
+          "duration": 525
+        },
+        {
+          "start": 1846.2999997138977,
+          "duration": 747
+        },
+        {
+          "start": 2601.2999997138977,
+          "duration": 82
+        }
+      ],
+      "lcpElement": "PRE:",
+      "codeBodies": 12,
+      "fcp": 1820,
+      "dcl": 1867.4000000953674,
+      "load": 2587.5999999046326,
+      "ttfb": 6,
+      "htmlBytes": 6601,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 301.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 238.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 172.7000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 177.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 424.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 460
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 594.5999999046326
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 526.4000000953674
+        }
+      ],
+      "observationEnd": 3834.2999997138977,
+      "scriptMs": 44.163000000000004,
+      "taskMs": 2364.276,
+      "layoutMs": 854.7660000000001,
+      "styleMs": 637.295,
+      "layoutCount": 5,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "longArticle",
+      "round": 2,
+      "lcp": 2140,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 179.5,
+          "duration": 134
+        },
+        {
+          "start": 678.2999997138977,
+          "duration": 375
+        },
+        {
+          "start": 1080,
+          "duration": 1041
+        },
+        {
+          "start": 2140.5999999046326,
+          "duration": 212
+        }
+      ],
+      "lcpElement": "PRE:",
+      "codeBodies": 12,
+      "fcp": 1060,
+      "dcl": 2417,
+      "load": 2425.5,
+      "ttfb": 5.099999904632568,
+      "htmlBytes": 6600,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 308.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6423,
+          "decoded": 35628,
+          "transfer": 6723,
+          "duration": 244.2999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 176.10000038146973
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 181.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 412.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 463.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 618.4000000953674
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 550.6999998092651
+        }
+      ],
+      "observationEnd": 3660.9000000953674,
+      "scriptMs": 263.774,
+      "taskMs": 2116.542,
+      "layoutMs": 955.8299999999999,
+      "styleMs": 363.336,
+      "layoutCount": 4,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "longArticle",
+      "round": 3,
+      "lcp": 2508,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 168.90000009536743,
+          "duration": 90
+        },
+        {
+          "start": 604.0999999046326,
+          "duration": 281
+        },
+        {
+          "start": 984.1999998092651,
+          "duration": 1500
+        }
+      ],
+      "lcpElement": "PRE:",
+      "codeBodies": 12,
+      "fcp": 2508,
+      "dcl": 2559,
+      "load": 2569.9000000953674,
+      "ttfb": 6.299999713897705,
+      "htmlBytes": 6600,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 302.2999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6423,
+          "decoded": 35628,
+          "transfer": 6723,
+          "duration": 239.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 172.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 179.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 410.3999996185303
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 463.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 589.1000003814697
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 521.9000000953674
+        }
+      ],
+      "observationEnd": 3795.4000000953674,
+      "scriptMs": 53.842,
+      "taskMs": 2209.5099999999998,
+      "layoutMs": 928.001,
+      "styleMs": 593.447,
+      "layoutCount": 4,
+      "styleCount": 5,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "longArticle",
+      "round": 3,
+      "lcp": 3492,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 179.7999997138977,
+          "duration": 280
+        },
+        {
+          "start": 769.7999997138977,
+          "duration": 168
+        },
+        {
+          "start": 974.0999999046326,
+          "duration": 2499
+        }
+      ],
+      "lcpElement": "PRE:",
+      "codeBodies": 12,
+      "fcp": 3492,
+      "dcl": 3520.3999996185303,
+      "load": 3528,
+      "ttfb": 4.799999713897705,
+      "htmlBytes": 6601,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 305.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 229.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 173.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 171.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 373.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 380.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 537.7000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 460.90000009536743
+        }
+      ],
+      "observationEnd": 4750.89999961853,
+      "scriptMs": 51.372,
+      "taskMs": 3459.45,
+      "layoutMs": 1959.8020000000001,
+      "styleMs": 669.085,
+      "layoutCount": 4,
+      "styleCount": 5,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "longArticle",
+      "round": 4,
+      "lcp": 3216,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 221.09999990463257,
+          "duration": 282
+        },
+        {
+          "start": 983.7999997138977,
+          "duration": 783
+        },
+        {
+          "start": 1840.4000000953674,
+          "duration": 1352
+        },
+        {
+          "start": 3321.0999999046326,
+          "duration": 285
+        }
+      ],
+      "lcpElement": "PRE:",
+      "codeBodies": 12,
+      "fcp": 3216,
+      "dcl": 3652.699999809265,
+      "load": 3663.5,
+      "ttfb": 6.699999809265137,
+      "htmlBytes": 6601,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 308
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 245.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 179.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 186.7000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 417.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 459.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 733.4000000953674
+        },
+        {
+          "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 663.8000001907349
+        }
+      ],
+      "observationEnd": 4962.599999904633,
+      "scriptMs": 43.281,
+      "taskMs": 3545.3540000000003,
+      "layoutMs": 1420.287,
+      "styleMs": 738.048,
+      "layoutCount": 5,
+      "styleCount": 5,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "longArticle",
+      "round": 4,
+      "lcp": 3292,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 189.40000009536743,
+          "duration": 333
+        },
+        {
+          "start": 832.7000002861023,
+          "duration": 2424
+        },
+        {
+          "start": 3627.1000003814697,
+          "duration": 832
+        },
+        {
+          "start": 4505.300000190735,
+          "duration": 76
+        }
+      ],
+      "lcpElement": "PRE:",
+      "codeBodies": 12,
+      "fcp": 3292,
+      "dcl": 4545.700000286102,
+      "load": 4561.800000190735,
+      "ttfb": 4,
+      "htmlBytes": 6600,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 308.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6423,
+          "decoded": 35628,
+          "transfer": 6723,
+          "duration": 237.7999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 167.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 177.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 382.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 427.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 559.0999999046326
+        },
+        {
+          "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 487.90000009536743
+        }
+      ],
+      "observationEnd": 5790.200000286102,
+      "scriptMs": 68.731,
+      "taskMs": 4129.083,
+      "layoutMs": 1637.421,
+      "styleMs": 1122.608,
+      "layoutCount": 5,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    }
+  ],
+  "serverErrors": [],
+  "visual": {
+    "geometryDifferences": [],
+    "pixelDifferences": [
+      {
+        "file": "before-1280-light-first.png",
+        "metric": "2650 (0.00230035)"
+      }
+    ],
+    "imagePairs": 18
+  },
+  "discardedSecondBlockCandidateWithObserver": {
+    "testedAt": "2026-12-04T21:52:18.027Z",
+    "browser": "148.0.7778.97",
+    "baseline": "Snapshot immediately before deferred code-body rendering. longArticle is a 12-code-block fixture using the existing article shell; not a published post.",
+    "conditions": {
+      "viewport": "390x844",
+      "runs": 5,
+      "downloadMbps": 1.6,
+      "uploadMbps": 0.75,
+      "latencyMs": 150,
+      "cpuSlowdown": 4,
+      "compression": "gzip level 6 for HTML, CSS, JS, JSON, SVG",
+      "cache": "new context per run, disabled HTTP cache",
+      "settleAfterLoadMs": 1200,
+      "order": "alternate before/after; one warmup per version/page excluded",
+      "server": "local HTTP/1.1; same host and port; path prefixes; no production CDN"
+    },
+    "summary": [
+      {
+        "page": "article",
+        "variant": "before",
+        "n": 5,
+        "metrics": {
+          "fcp": {
+            "median": 2000,
+            "min": 1888,
+            "max": 3184
+          },
+          "lcp": {
+            "median": 2000,
+            "min": 1888,
+            "max": 3308
+          },
+          "dcl": {
+            "median": 2305.2999997138977,
+            "min": 2025,
+            "max": 4019.7999997138977
+          },
+          "load": {
+            "median": 2316.3999996185303,
+            "min": 2043.2000002861023,
+            "max": 4067.5999999046326
+          },
+          "ttfb": {
+            "median": 3.700000286102295,
+            "min": 3,
+            "max": 14
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "scriptMs": {
+            "median": 115.866,
+            "min": 43.641,
+            "max": 239.394
+          },
+          "taskMs": {
+            "median": 1990.243,
+            "min": 1773.327,
+            "max": 3814.101
+          },
+          "layoutMs": {
+            "median": 751.389,
+            "min": 544.574,
+            "max": 1523.048
+          },
+          "styleMs": {
+            "median": 415.875,
+            "min": 180.068,
+            "max": 752.8580000000001
+          },
+          "layoutCount": {
+            "median": 4,
+            "min": 4,
+            "max": 5
+          },
+          "styleCount": {
+            "median": 4,
+            "min": 3,
+            "max": 5
+          }
+        },
+        "requests": 8,
+        "subresourceEncodedBytes": 52633,
+        "subresourceDecodedBytes": 203717
+      },
+      {
+        "page": "article",
+        "variant": "after",
+        "n": 5,
+        "metrics": {
+          "fcp": {
+            "median": 1812,
+            "min": 892,
+            "max": 3100
+          },
+          "lcp": {
+            "median": 2032,
+            "min": 1812,
+            "max": 3100
+          },
+          "dcl": {
+            "median": 2405.5999999046326,
+            "min": 2050.5999999046326,
+            "max": 3150.699999809265
+          },
+          "load": {
+            "median": 2416.300000190735,
+            "min": 2058.2000002861023,
+            "max": 3163.5
+          },
+          "ttfb": {
+            "median": 4.299999713897705,
+            "min": 3.0999999046325684,
+            "max": 4.699999809265137
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "scriptMs": {
+            "median": 67.596,
+            "min": 56.984,
+            "max": 175.299
+          },
+          "taskMs": {
+            "median": 2124.905,
+            "min": 1810.212,
+            "max": 3060.232
+          },
+          "layoutMs": {
+            "median": 883.0799999999999,
+            "min": 569.7719999999999,
+            "max": 1226.61
+          },
+          "styleMs": {
+            "median": 318.543,
+            "min": 185.585,
+            "max": 828.836
+          },
+          "layoutCount": {
+            "median": 6,
+            "min": 5,
+            "max": 6
+          },
+          "styleCount": {
+            "median": 5,
+            "min": 5,
+            "max": 6
+          }
+        },
+        "requests": 8,
+        "subresourceEncodedBytes": 52735,
+        "subresourceDecodedBytes": 204149
+      },
+      {
+        "page": "longArticle",
+        "variant": "before",
+        "n": 5,
+        "metrics": {
+          "fcp": {
+            "median": 1872,
+            "min": 1140,
+            "max": 2336
+          },
+          "lcp": {
+            "median": 2216,
+            "min": 1872,
+            "max": 2468
+          },
+          "dcl": {
+            "median": 2526.300000190735,
+            "min": 2406.4000000953674,
+            "max": 2929.7999997138977
+          },
+          "load": {
+            "median": 2560.300000190735,
+            "min": 2419.5999999046326,
+            "max": 2941.0999999046326
+          },
+          "ttfb": {
+            "median": 4.699999809265137,
+            "min": 3.9000000953674316,
+            "max": 9.5
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "scriptMs": {
+            "median": 82.33500000000001,
+            "min": 53.028,
+            "max": 88.685
+          },
+          "taskMs": {
+            "median": 2451.9030000000002,
+            "min": 1967.146,
+            "max": 2562.131
+          },
+          "layoutMs": {
+            "median": 837.327,
+            "min": 638.113,
+            "max": 1027.8
+          },
+          "styleMs": {
+            "median": 492.913,
+            "min": 460.67,
+            "max": 617.88
+          },
+          "layoutCount": {
+            "median": 5,
+            "min": 5,
+            "max": 6
+          },
+          "styleCount": {
+            "median": 5,
+            "min": 4,
+            "max": 6
+          }
+        },
+        "requests": 8,
+        "subresourceEncodedBytes": 52633,
+        "subresourceDecodedBytes": 203717
+      },
+      {
+        "page": "longArticle",
+        "variant": "after",
+        "n": 5,
+        "metrics": {
+          "fcp": {
+            "median": 2376,
+            "min": 1016,
+            "max": 2912
+          },
+          "lcp": {
+            "median": 2376,
+            "min": 2144,
+            "max": 2912
+          },
+          "dcl": {
+            "median": 2674.5,
+            "min": 2474.5,
+            "max": 3808.4000000953674
+          },
+          "load": {
+            "median": 2691.0999999046326,
+            "min": 2486.800000190735,
+            "max": 3934.2999997138977
+          },
+          "ttfb": {
+            "median": 3.8000001907348633,
+            "min": 3.3000001907348633,
+            "max": 17.40000009536743
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "scriptMs": {
+            "median": 203.413,
+            "min": 75.59299999999999,
+            "max": 243.814
+          },
+          "taskMs": {
+            "median": 2463.151,
+            "min": 2166.9109999999996,
+            "max": 3658.747
+          },
+          "layoutMs": {
+            "median": 1095.47,
+            "min": 745.3570000000001,
+            "max": 1182.611
+          },
+          "styleMs": {
+            "median": 609.0600000000001,
+            "min": 391.797,
+            "max": 813.585
+          },
+          "layoutCount": {
+            "median": 6,
+            "min": 6,
+            "max": 7
+          },
+          "styleCount": {
+            "median": 6,
+            "min": 6,
+            "max": 7
+          }
+        },
+        "requests": 8,
+        "subresourceEncodedBytes": 52735,
+        "subresourceDecodedBytes": 204149
+      }
+    ],
+    "samples": [
+      {
+        "variant": "before",
+        "page": "article",
+        "round": 0,
+        "lcp": 3308,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 188.09999990463257,
+            "duration": 421
+          },
+          {
+            "start": 971.6999998092651,
+            "duration": 124
+          },
+          {
+            "start": 1118.8999996185303,
+            "duration": 1266
+          },
+          {
+            "start": 2485.7999997138977,
+            "duration": 781
+          },
+          {
+            "start": 3332.199999809265,
+            "duration": 551
+          },
+          {
+            "start": 3926.0999999046326,
+            "duration": 154
+          }
+        ],
+        "lcpElement": "P:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 2,
+        "fcp": 2408,
+        "dcl": 4019.7999997138977,
+        "load": 4067.5999999046326,
+        "ttfb": 13.899999618530273,
+        "htmlBytes": 7273,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 306.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 241.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 174.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 180.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 401.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 451.2000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 758.2999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 686.9000000953674
+          }
+        ],
+        "observationEnd": 5306.89999961853,
+        "scriptMs": 239.394,
+        "taskMs": 3814.101,
+        "layoutMs": 1523.048,
+        "styleMs": 752.8580000000001,
+        "layoutCount": 5,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "article",
+        "round": 0,
+        "lcp": 1812,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 198.40000009536743,
+            "duration": 85
+          },
+          {
+            "start": 617.6999998092651,
+            "duration": 226
+          },
+          {
+            "start": 899.9000000953674,
+            "duration": 889
+          },
+          {
+            "start": 2080.9000000953674,
+            "duration": 275
+          },
+          {
+            "start": 2387.300000190735,
+            "duration": 84
+          }
+        ],
+        "lcpElement": "P:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 2,
+        "fcp": 1812,
+        "dcl": 2425,
+        "load": 2459.5999999046326,
+        "ttfb": 3.0999999046325684,
+        "htmlBytes": 7269,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 299.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 236.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 169
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 182.7000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 426.6000003814697
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 471.3999996185303
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 589.1000003814697
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 520.0999999046326
+          }
+        ],
+        "observationEnd": 3691.800000190735,
+        "scriptMs": 59.053000000000004,
+        "taskMs": 2181.177,
+        "layoutMs": 895.054,
+        "styleMs": 322.529,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "longArticle",
+        "round": 0,
+        "lcp": 1872,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 169,
+            "duration": 148
+          },
+          {
+            "start": 670.1999998092651,
+            "duration": 173
+          },
+          {
+            "start": 873.8999996185303,
+            "duration": 978
+          },
+          {
+            "start": 1897.1999998092651,
+            "duration": 436
+          },
+          {
+            "start": 2369.2999997138977,
+            "duration": 77
+          }
+        ],
+        "lcpElement": "PRE:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 12,
+        "fcp": 1872,
+        "dcl": 2413.5,
+        "load": 2433.5999999046326,
+        "ttfb": 9.5,
+        "htmlBytes": 6601,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 306.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 239.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 170.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 175.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 467
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 472.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 616.0999999046326
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 548.2000002861023
+          }
+        ],
+        "observationEnd": 3818.7999997138977,
+        "scriptMs": 87.461,
+        "taskMs": 2451.9030000000002,
+        "layoutMs": 864.632,
+        "styleMs": 461.814,
+        "layoutCount": 5,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "longArticle",
+        "round": 0,
+        "lcp": 2144,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 183.7000002861023,
+            "duration": 195
+          },
+          {
+            "start": 696.7000002861023,
+            "duration": 973
+          },
+          {
+            "start": 1774.1000003814697,
+            "duration": 353
+          },
+          {
+            "start": 2152.800000190735,
+            "duration": 154
+          },
+          {
+            "start": 2336.6000003814697,
+            "duration": 233
+          }
+        ],
+        "lcpElement": "PRE:",
+        "skippedCodeBodies": 10,
+        "codeBodies": 12,
+        "fcp": 1684,
+        "dcl": 2522,
+        "load": 2558.6000003814697,
+        "ttfb": 17.40000009536743,
+        "htmlBytes": 6600,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 302.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 236.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 168
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 182.7000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 402.7999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 461.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 580.7000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 509.09999990463257
+          }
+        ],
+        "observationEnd": 3783.1000003814697,
+        "scriptMs": 203.413,
+        "taskMs": 2166.9109999999996,
+        "layoutMs": 745.3570000000001,
+        "styleMs": 609.0600000000001,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "article",
+        "round": 1,
+        "lcp": 1948,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 173.80000019073486,
+            "duration": 132
+          },
+          {
+            "start": 685,
+            "duration": 395
+          },
+          {
+            "start": 1140.5999999046326,
+            "duration": 780
+          },
+          {
+            "start": 1945.5,
+            "duration": 171
+          },
+          {
+            "start": 2259.199999809265,
+            "duration": 121
+          }
+        ],
+        "lcpElement": "P:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 2,
+        "fcp": 1948,
+        "dcl": 2405.5999999046326,
+        "load": 2416.300000190735,
+        "ttfb": 4.699999809265137,
+        "htmlBytes": 7269,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 304.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 237.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 169.2999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 174.7000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 465.2999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 525
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 641.1999998092651
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 570.4000000953674
+          }
+        ],
+        "observationEnd": 3762.4000000953674,
+        "scriptMs": 162.39999999999998,
+        "taskMs": 2124.905,
+        "layoutMs": 883.0799999999999,
+        "styleMs": 318.543,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "article",
+        "round": 1,
+        "lcp": 1888,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 175,
+            "duration": 145
+          },
+          {
+            "start": 675.6999998092651,
+            "duration": 1182
+          },
+          {
+            "start": 1885.3999996185303,
+            "duration": 269
+          },
+          {
+            "start": 2190.699999809265,
+            "duration": 63
+          },
+          {
+            "start": 2270.199999809265,
+            "duration": 50
+          }
+        ],
+        "lcpElement": "P:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 2,
+        "fcp": 1888,
+        "dcl": 2305.2999997138977,
+        "load": 2316.3999996185303,
+        "ttfb": 14,
+        "htmlBytes": 7273,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 299.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 236.60000038146973
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 168.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 175.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 406.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 457.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 614.1999998092651
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 545.7000002861023
+          }
+        ],
+        "observationEnd": 3579.199999809265,
+        "scriptMs": 123.38499999999999,
+        "taskMs": 1990.243,
+        "layoutMs": 608.726,
+        "styleMs": 415.875,
+        "layoutCount": 4,
+        "styleCount": 4,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "longArticle",
+        "round": 1,
+        "lcp": 2368,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 170.09999990463257,
+            "duration": 52
+          },
+          {
+            "start": 574.4000000953674,
+            "duration": 438
+          },
+          {
+            "start": 1073.8000001907349,
+            "duration": 1274
+          },
+          {
+            "start": 2440.4000000953674,
+            "duration": 50
+          }
+        ],
+        "lcpElement": "PRE:",
+        "skippedCodeBodies": 10,
+        "codeBodies": 12,
+        "fcp": 1016,
+        "dcl": 2474.5,
+        "load": 2486.800000190735,
+        "ttfb": 3.8000001907348633,
+        "htmlBytes": 6600,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 303.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 241.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 172.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 178.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 418.7999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 469.7000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 611.1999998092651
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 543.4000000953674
+          }
+        ],
+        "observationEnd": 3726.800000190735,
+        "scriptMs": 75.59299999999999,
+        "taskMs": 2463.151,
+        "layoutMs": 1095.47,
+        "styleMs": 396.414,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "longArticle",
+        "round": 1,
+        "lcp": 1972,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 201.40000009536743,
+            "duration": 112
+          },
+          {
+            "start": 642.5999999046326,
+            "duration": 1306
+          },
+          {
+            "start": 2120,
+            "duration": 257
+          },
+          {
+            "start": 2410,
+            "duration": 245
+          }
+        ],
+        "lcpElement": "PRE:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 12,
+        "fcp": 1972,
+        "dcl": 2528.800000190735,
+        "load": 2584.9000000953674,
+        "ttfb": 4.200000286102295,
+        "htmlBytes": 6601,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 305.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 242.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 174.2000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 180.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 411.6000003814697
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 471.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 583.8999996185303
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 515.5
+          }
+        ],
+        "observationEnd": 3895.0999999046326,
+        "scriptMs": 82.33500000000001,
+        "taskMs": 2295.6020000000003,
+        "layoutMs": 837.327,
+        "styleMs": 492.913,
+        "layoutCount": 5,
+        "styleCount": 4,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "article",
+        "round": 2,
+        "lcp": 2000,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 170.2000002861023,
+            "duration": 395
+          },
+          {
+            "start": 810.8000001907349,
+            "duration": 123
+          },
+          {
+            "start": 948.0999999046326,
+            "duration": 1026
+          }
+        ],
+        "lcpElement": "P:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 2,
+        "fcp": 2000,
+        "dcl": 2025,
+        "load": 2043.2000002861023,
+        "ttfb": 3.700000286102295,
+        "htmlBytes": 7273,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 369.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 228.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 168.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 180.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 370.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 384.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 503.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 434.2000002861023
+          }
+        ],
+        "observationEnd": 3277.5999999046326,
+        "scriptMs": 43.641,
+        "taskMs": 1773.327,
+        "layoutMs": 544.574,
+        "styleMs": 251.118,
+        "layoutCount": 5,
+        "styleCount": 4,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "article",
+        "round": 2,
+        "lcp": 3100,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 169.89999961853027,
+            "duration": 117
+          },
+          {
+            "start": 583.0999999046326,
+            "duration": 133
+          },
+          {
+            "start": 741.5,
+            "duration": 579
+          },
+          {
+            "start": 1379.0999999046326,
+            "duration": 1697
+          }
+        ],
+        "lcpElement": "P:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 2,
+        "fcp": 3100,
+        "dcl": 3150.699999809265,
+        "load": 3163.5,
+        "ttfb": 4.399999618530273,
+        "htmlBytes": 7269,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 306.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 237.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 168.2999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 177.60000038146973
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 398.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 449.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 710.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 640.5999999046326
+          }
+        ],
+        "observationEnd": 4382.5,
+        "scriptMs": 175.299,
+        "taskMs": 3060.232,
+        "layoutMs": 1226.61,
+        "styleMs": 828.836,
+        "layoutCount": 5,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "longArticle",
+        "round": 2,
+        "lcp": 2468,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 173.09999990463257,
+            "duration": 84
+          },
+          {
+            "start": 582.0999999046326,
+            "duration": 552
+          },
+          {
+            "start": 1255.0999999046326,
+            "duration": 464
+          },
+          {
+            "start": 1780.0999999046326,
+            "duration": 670
+          },
+          {
+            "start": 2486.0999999046326,
+            "duration": 389
+          }
+        ],
+        "lcpElement": "PRE:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 12,
+        "fcp": 1140,
+        "dcl": 2929.7999997138977,
+        "load": 2941.0999999046326,
+        "ttfb": 4.699999809265137,
+        "htmlBytes": 6601,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 301.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 236.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 174
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 180.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 411.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 456.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 582.4000000953674
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 513.6999998092651
+          }
+        ],
+        "observationEnd": 4163,
+        "scriptMs": 55.86,
+        "taskMs": 2562.131,
+        "layoutMs": 1027.8,
+        "styleMs": 606.0029999999999,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "longArticle",
+        "round": 2,
+        "lcp": 2376,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 178.59999990463257,
+            "duration": 139
+          },
+          {
+            "start": 708.6999998092651,
+            "duration": 67
+          },
+          {
+            "start": 804.1999998092651,
+            "duration": 262
+          },
+          {
+            "start": 1094.3000001907349,
+            "duration": 1262
+          },
+          {
+            "start": 2388.9000000953674,
+            "duration": 178
+          }
+        ],
+        "lcpElement": "PRE:",
+        "skippedCodeBodies": 10,
+        "codeBodies": 12,
+        "fcp": 2376,
+        "dcl": 2674.5,
+        "load": 2691.0999999046326,
+        "ttfb": 3.3000001907348633,
+        "htmlBytes": 6600,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 307.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 242.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 172.7000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 180.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 411.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 469.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 686
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 617.9000000953674
+          }
+        ],
+        "observationEnd": 3974.199999809265,
+        "scriptMs": 243.814,
+        "taskMs": 2411.181,
+        "layoutMs": 1061.303,
+        "styleMs": 391.797,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "article",
+        "round": 3,
+        "lcp": 2032,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 168.7000002861023,
+            "duration": 88
+          },
+          {
+            "start": 599.5999999046326,
+            "duration": 288
+          },
+          {
+            "start": 1050.9000000953674,
+            "duration": 957
+          }
+        ],
+        "lcpElement": "P:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 2,
+        "fcp": 892,
+        "dcl": 2050.5999999046326,
+        "load": 2058.2000002861023,
+        "ttfb": 3.700000286102295,
+        "htmlBytes": 7269,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 303.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 239.39999961853027
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 170.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 175.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 407.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 456.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 597.8000001907349
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 528.4000000953674
+          }
+        ],
+        "observationEnd": 3332.7000002861023,
+        "scriptMs": 56.984,
+        "taskMs": 1810.212,
+        "layoutMs": 823.418,
+        "styleMs": 293.733,
+        "layoutCount": 5,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "article",
+        "round": 3,
+        "lcp": 1920,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 213.7000002861023,
+            "duration": 157
+          },
+          {
+            "start": 695,
+            "duration": 1195
+          }
+        ],
+        "lcpElement": "P:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 2,
+        "fcp": 1920,
+        "dcl": 2107.4000000953674,
+        "load": 2119.1000003814697,
+        "ttfb": 3.6000003814697266,
+        "htmlBytes": 7273,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 306.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 237.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 172.7999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 178.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 401.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 453.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 578.1999998092651
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 509.09999990463257
+          }
+        ],
+        "observationEnd": 3359.2000002861023,
+        "scriptMs": 110.35300000000001,
+        "taskMs": 1829.082,
+        "layoutMs": 751.389,
+        "styleMs": 180.068,
+        "layoutCount": 4,
+        "styleCount": 4,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "longArticle",
+        "round": 3,
+        "lcp": 2912,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 171.59999990463257,
+            "duration": 58
+          },
+          {
+            "start": 684.1999998092651,
+            "duration": 461
+          },
+          {
+            "start": 1192,
+            "duration": 1695
+          },
+          {
+            "start": 3072.3999996185303,
+            "duration": 159
+          },
+          {
+            "start": 3405.0999999046326,
+            "duration": 160
+          },
+          {
+            "start": 3568.0999999046326,
+            "duration": 65
+          }
+        ],
+        "lcpElement": "PRE:",
+        "skippedCodeBodies": 10,
+        "codeBodies": 12,
+        "fcp": 2912,
+        "dcl": 3622,
+        "load": 3630.699999809265,
+        "ttfb": 3.5999999046325684,
+        "htmlBytes": 6600,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 301.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 237.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 169.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 176.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 407.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 534.8999996185303
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 660.5999999046326
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 592.7000002861023
+          }
+        ],
+        "observationEnd": 4882.199999809265,
+        "scriptMs": 227.707,
+        "taskMs": 3359.6279999999997,
+        "layoutMs": 1165.737,
+        "styleMs": 813.585,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "longArticle",
+        "round": 3,
+        "lcp": 2216,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 173.30000019073486,
+            "duration": 81
+          },
+          {
+            "start": 608.5,
+            "duration": 303
+          },
+          {
+            "start": 1016.7000002861023,
+            "duration": 176
+          },
+          {
+            "start": 1264.5999999046326,
+            "duration": 942
+          }
+        ],
+        "lcpElement": "PRE:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 12,
+        "fcp": 1200,
+        "dcl": 2406.4000000953674,
+        "load": 2419.5999999046326,
+        "ttfb": 3.9000000953674316,
+        "htmlBytes": 6601,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 307.2000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 241.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 171.89999961853027
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 178.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 397.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 451.3999996185303
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 620.9000000953674
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 548.4000000953674
+          }
+        ],
+        "observationEnd": 3643.4000000953674,
+        "scriptMs": 53.028,
+        "taskMs": 1967.146,
+        "layoutMs": 717.444,
+        "styleMs": 460.67,
+        "layoutCount": 5,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "article",
+        "round": 4,
+        "lcp": 3184,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 174.40000009536743,
+            "duration": 399
+          },
+          {
+            "start": 898.8000001907349,
+            "duration": 2254
+          },
+          {
+            "start": 3232.9000000953674,
+            "duration": 135
+          }
+        ],
+        "lcpElement": "P:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 2,
+        "fcp": 3184,
+        "dcl": 3323.800000190735,
+        "load": 3365.5,
+        "ttfb": 3,
+        "htmlBytes": 7273,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 307.2000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 242.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 173.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 181.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 476.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 481.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 592.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 520.5
+          }
+        ],
+        "observationEnd": 4599.099999904633,
+        "scriptMs": 115.866,
+        "taskMs": 3253.9880000000003,
+        "layoutMs": 1446.295,
+        "styleMs": 652.167,
+        "layoutCount": 4,
+        "styleCount": 3,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "article",
+        "round": 4,
+        "lcp": 2200,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 212.40000009536743,
+            "duration": 130
+          },
+          {
+            "start": 730.5999999046326,
+            "duration": 637
+          },
+          {
+            "start": 1594.0999999046326,
+            "duration": 581
+          },
+          {
+            "start": 2217.2999997138977,
+            "duration": 90
+          }
+        ],
+        "lcpElement": "P:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 2,
+        "fcp": 1368,
+        "dcl": 2251.0999999046326,
+        "load": 2288.699999809265,
+        "ttfb": 4.299999713897705,
+        "htmlBytes": 7269,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 305
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 241.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 172.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 177.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 407.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 474.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 644.9000000953674
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 577.7999997138977
+          }
+        ],
+        "observationEnd": 3512.9000000953674,
+        "scriptMs": 67.596,
+        "taskMs": 1942.945,
+        "layoutMs": 569.7719999999999,
+        "styleMs": 185.585,
+        "layoutCount": 6,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "longArticle",
+        "round": 4,
+        "lcp": 2336,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 162.5,
+            "duration": 211
+          },
+          {
+            "start": 773.4000000953674,
+            "duration": 162
+          },
+          {
+            "start": 979.0999999046326,
+            "duration": 1381
+          },
+          {
+            "start": 2481.2000002861023,
+            "duration": 82
+          }
+        ],
+        "lcpElement": "PRE:",
+        "skippedCodeBodies": 0,
+        "codeBodies": 12,
+        "fcp": 2336,
+        "dcl": 2526.300000190735,
+        "load": 2560.300000190735,
+        "ttfb": 6.599999904632568,
+        "htmlBytes": 6601,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 303.2000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 240.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 173
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 180
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 409.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 530.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 657.8999996185303
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 587.5999999046326
+          }
+        ],
+        "observationEnd": 3850.4000000953674,
+        "scriptMs": 88.685,
+        "taskMs": 2513.8579999999997,
+        "layoutMs": 638.113,
+        "styleMs": 617.88,
+        "layoutCount": 5,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "longArticle",
+        "round": 4,
+        "lcp": 2820,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 178.2999997138977,
+            "duration": 278
+          },
+          {
+            "start": 950.5,
+            "duration": 124
+          },
+          {
+            "start": 1096.9000000953674,
+            "duration": 1703
+          },
+          {
+            "start": 2905.699999809265,
+            "duration": 438
+          },
+          {
+            "start": 3443.4000000953674,
+            "duration": 256
+          },
+          {
+            "start": 3707.5,
+            "duration": 57
+          },
+          {
+            "start": 3765.4000000953674,
+            "duration": 177
+          }
+        ],
+        "lcpElement": "PRE:",
+        "skippedCodeBodies": 10,
+        "codeBodies": 12,
+        "fcp": 2820,
+        "dcl": 3808.4000000953674,
+        "load": 3934.2999997138977,
+        "ttfb": 4.299999713897705,
+        "htmlBytes": 6600,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 301
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 237.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 180.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 178.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 506.3999996185303
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 544.6999998092651
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 653.6999998092651
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 585.1999998092651
+          }
+        ],
+        "observationEnd": 5165.400000095367,
+        "scriptMs": 123.893,
+        "taskMs": 3658.747,
+        "layoutMs": 1182.611,
+        "styleMs": 795.8420000000001,
+        "layoutCount": 7,
+        "styleCount": 7,
+        "errors": [],
+        "external": [],
+        "bad": []
+      }
+    ],
+    "serverErrors": []
+  },
+  "discardedSecondBlockCandidateWithoutObserver": {
+    "testedAt": "2026-12-04T21:55:54.967Z",
+    "browser": "148.0.7778.97",
+    "baseline": "Snapshot immediately before deferred code-body rendering. longArticle is a 12-code-block fixture using the existing article shell; not a published post.",
+    "conditions": {
+      "viewport": "390x844",
+      "runs": 5,
+      "downloadMbps": 1.6,
+      "uploadMbps": 0.75,
+      "latencyMs": 150,
+      "cpuSlowdown": 4,
+      "compression": "gzip level 6 for HTML, CSS, JS, JSON, SVG",
+      "cache": "new context per run, disabled HTTP cache",
+      "settleAfterLoadMs": 1200,
+      "order": "alternate before/after; one warmup per version/page excluded",
+      "server": "local HTTP/1.1; same host and port; path prefixes; no production CDN"
+    },
+    "summary": [
+      {
+        "page": "article",
+        "variant": "before",
+        "n": 5,
+        "metrics": {
+          "fcp": {
+            "median": 1736,
+            "min": 1208,
+            "max": 2136
+          },
+          "lcp": {
+            "median": 2196,
+            "min": 1768,
+            "max": 3472
+          },
+          "dcl": {
+            "median": 2239.5,
+            "min": 1831.1000003814697,
+            "max": 3737.2999997138977
+          },
+          "load": {
+            "median": 2249.199999809265,
+            "min": 1851.2000002861023,
+            "max": 3767.2999997138977
+          },
+          "ttfb": {
+            "median": 5.800000190734863,
+            "min": 3.4000000953674316,
+            "max": 12.800000190734863
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0.0006132513668283305
+          },
+          "scriptMs": {
+            "median": 89.056,
+            "min": 50.624,
+            "max": 228.103
+          },
+          "taskMs": {
+            "median": 2120.781,
+            "min": 1847.015,
+            "max": 3509.819
+          },
+          "layoutMs": {
+            "median": 804.689,
+            "min": 602.972,
+            "max": 1405.0849999999998
+          },
+          "styleMs": {
+            "median": 387.256,
+            "min": 229.619,
+            "max": 625.2180000000001
+          },
+          "layoutCount": {
+            "median": 4,
+            "min": 4,
+            "max": 6
+          },
+          "styleCount": {
+            "median": 4,
+            "min": 4,
+            "max": 6
+          }
+        },
+        "requests": 8,
+        "subresourceEncodedBytes": 52633,
+        "subresourceDecodedBytes": 203717
+      },
+      {
+        "page": "article",
+        "variant": "after",
+        "n": 5,
+        "metrics": {
+          "fcp": {
+            "median": 2044,
+            "min": 1468,
+            "max": 3188
+          },
+          "lcp": {
+            "median": 2968,
+            "min": 1468,
+            "max": 3308
+          },
+          "dcl": {
+            "median": 3239.800000190735,
+            "min": 1937.6000003814697,
+            "max": 3510.9000000953674
+          },
+          "load": {
+            "median": 3264.5,
+            "min": 1946.4000000953674,
+            "max": 3529.5999999046326
+          },
+          "ttfb": {
+            "median": 4.200000286102295,
+            "min": 3.6999998092651367,
+            "max": 6.700000286102295
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "scriptMs": {
+            "median": 65.008,
+            "min": 43.626,
+            "max": 286.45300000000003
+          },
+          "taskMs": {
+            "median": 3075.4320000000002,
+            "min": 1763.906,
+            "max": 3206.504
+          },
+          "layoutMs": {
+            "median": 1147.349,
+            "min": 801.163,
+            "max": 1507.7240000000002
+          },
+          "styleMs": {
+            "median": 521.183,
+            "min": 244.29899999999998,
+            "max": 885.261
+          },
+          "layoutCount": {
+            "median": 6,
+            "min": 5,
+            "max": 7
+          },
+          "styleCount": {
+            "median": 6,
+            "min": 5,
+            "max": 6
+          }
+        },
+        "requests": 8,
+        "subresourceEncodedBytes": 52735,
+        "subresourceDecodedBytes": 204149
+      },
+      {
+        "page": "longArticle",
+        "variant": "before",
+        "n": 5,
+        "metrics": {
+          "fcp": {
+            "median": 1652,
+            "min": 1356,
+            "max": 2500
+          },
+          "lcp": {
+            "median": 2500,
+            "min": 1652,
+            "max": 2848
+          },
+          "dcl": {
+            "median": 2879.300000190735,
+            "min": 2039.3000001907349,
+            "max": 3191.2000002861023
+          },
+          "load": {
+            "median": 2891.5999999046326,
+            "min": 2047.4000000953674,
+            "max": 3203.0999999046326
+          },
+          "ttfb": {
+            "median": 4.099999904632568,
+            "min": 3.5,
+            "max": 8.699999809265137
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "scriptMs": {
+            "median": 70.837,
+            "min": 40.89,
+            "max": 150.67
+          },
+          "taskMs": {
+            "median": 2655.518,
+            "min": 1652.288,
+            "max": 2760.946
+          },
+          "layoutMs": {
+            "median": 1074.959,
+            "min": 765.912,
+            "max": 1341.123
+          },
+          "styleMs": {
+            "median": 610.974,
+            "min": 285.62399999999997,
+            "max": 884.869
+          },
+          "layoutCount": {
+            "median": 5,
+            "min": 4,
+            "max": 5
+          },
+          "styleCount": {
+            "median": 5,
+            "min": 4,
+            "max": 5
+          }
+        },
+        "requests": 8,
+        "subresourceEncodedBytes": 52633,
+        "subresourceDecodedBytes": 203717
+      },
+      {
+        "page": "longArticle",
+        "variant": "after",
+        "n": 5,
+        "metrics": {
+          "fcp": {
+            "median": 2476,
+            "min": 1600,
+            "max": 3080
+          },
+          "lcp": {
+            "median": 2476,
+            "min": 2224,
+            "max": 3080
+          },
+          "dcl": {
+            "median": 2743.300000190735,
+            "min": 2287,
+            "max": 3129.7000002861023
+          },
+          "load": {
+            "median": 2768.9000000953674,
+            "min": 2314,
+            "max": 3224.4000000953674
+          },
+          "ttfb": {
+            "median": 8,
+            "min": 3.3000001907348633,
+            "max": 10.300000190734863
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "scriptMs": {
+            "median": 101.434,
+            "min": 64.485,
+            "max": 263.381
+          },
+          "taskMs": {
+            "median": 2500.6020000000003,
+            "min": 2372.263,
+            "max": 3162.517
+          },
+          "layoutMs": {
+            "median": 986.417,
+            "min": 681.1120000000001,
+            "max": 1265.967
+          },
+          "styleMs": {
+            "median": 582.971,
+            "min": 348.894,
+            "max": 635.258
+          },
+          "layoutCount": {
+            "median": 6,
+            "min": 6,
+            "max": 7
+          },
+          "styleCount": {
+            "median": 6,
+            "min": 6,
+            "max": 7
+          }
+        },
+        "requests": 8,
+        "subresourceEncodedBytes": 52735,
+        "subresourceDecodedBytes": 204149
+      }
+    ],
+    "samples": [
+      {
+        "variant": "before",
+        "page": "article",
+        "round": 0,
+        "lcp": 1948,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 162.30000019073486,
+            "duration": 140
+          },
+          {
+            "start": 618.5,
+            "duration": 334
+          },
+          {
+            "start": 979.9000000953674,
+            "duration": 946
+          },
+          {
+            "start": 1974.9000000953674,
+            "duration": 113
+          },
+          {
+            "start": 2095,
+            "duration": 142
+          },
+          {
+            "start": 2258.300000190735,
+            "duration": 68
+          }
+        ],
+        "lcpElement": "P:",
+        "codeBodies": 2,
+        "fcp": 1948,
+        "dcl": 2215.1000003814697,
+        "load": 2235.300000190735,
+        "ttfb": 3.4000000953674316,
+        "htmlBytes": 7273,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 305.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 235.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 173.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 178.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 397.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 441.6000003814697
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 567.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 499.09999990463257
+          }
+        ],
+        "observationEnd": 3455.9000000953674,
+        "scriptMs": 228.103,
+        "taskMs": 2053.056,
+        "layoutMs": 602.972,
+        "styleMs": 438.556,
+        "layoutCount": 4,
+        "styleCount": 4,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "article",
+        "round": 0,
+        "lcp": 3188,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 165,
+            "duration": 100
+          },
+          {
+            "start": 587.5999999046326,
+            "duration": 359
+          },
+          {
+            "start": 1127.4000000953674,
+            "duration": 2043
+          },
+          {
+            "start": 3356.199999809265,
+            "duration": 180
+          }
+        ],
+        "lcpElement": "P:",
+        "codeBodies": 2,
+        "fcp": 3188,
+        "dcl": 3510.9000000953674,
+        "load": 3529.5999999046326,
+        "ttfb": 4.099999904632568,
+        "htmlBytes": 7269,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 303.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 239.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 170.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 180
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 403.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 462.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 578.0999999046326
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 510.1000003814697
+          }
+        ],
+        "observationEnd": 4745.199999809265,
+        "scriptMs": 184.878,
+        "taskMs": 3089.992,
+        "layoutMs": 1507.7240000000002,
+        "styleMs": 422.119,
+        "layoutCount": 6,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "longArticle",
+        "round": 0,
+        "lcp": 1652,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 224.2000002861023,
+            "duration": 173
+          },
+          {
+            "start": 721.7000002861023,
+            "duration": 156
+          },
+          {
+            "start": 959.5,
+            "duration": 671
+          },
+          {
+            "start": 1680.3000001907349,
+            "duration": 325
+          }
+        ],
+        "lcpElement": "PRE:",
+        "codeBodies": 12,
+        "fcp": 1652,
+        "dcl": 2039.3000001907349,
+        "load": 2047.4000000953674,
+        "ttfb": 4.099999904632568,
+        "htmlBytes": 6601,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 305.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 239.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 170.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 176.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 406.7999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 456.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 582.9000000953674
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 512.7999997138977
+          }
+        ],
+        "observationEnd": 3277.5,
+        "scriptMs": 40.89,
+        "taskMs": 1652.288,
+        "layoutMs": 765.912,
+        "styleMs": 285.62399999999997,
+        "layoutCount": 5,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "longArticle",
+        "round": 0,
+        "lcp": 2448,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 280.59999990463257,
+            "duration": 170
+          },
+          {
+            "start": 790.3000001907349,
+            "duration": 408
+          },
+          {
+            "start": 1267.9000000953674,
+            "duration": 322
+          },
+          {
+            "start": 1638.2000002861023,
+            "duration": 791
+          },
+          {
+            "start": 2504.5999999046326,
+            "duration": 72
+          }
+        ],
+        "lcpElement": "PRE:",
+        "codeBodies": 12,
+        "fcp": 1600,
+        "dcl": 2556.5,
+        "load": 2573,
+        "ttfb": 10.300000190734863,
+        "htmlBytes": 6600,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 298.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 239.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 173.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 180.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 402.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 440.2999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 602.7999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 533.0999999046326
+          }
+        ],
+        "observationEnd": 3799.2000002861023,
+        "scriptMs": 101.434,
+        "taskMs": 2372.263,
+        "layoutMs": 681.1120000000001,
+        "styleMs": 583.0840000000001,
+        "layoutCount": 7,
+        "styleCount": 7,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "article",
+        "round": 1,
+        "lcp": 2968,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 235.5,
+            "duration": 154
+          },
+          {
+            "start": 710.2000002861023,
+            "duration": 349
+          },
+          {
+            "start": 1115.0999999046326,
+            "duration": 299
+          },
+          {
+            "start": 1441.2000002861023,
+            "duration": 1491
+          },
+          {
+            "start": 2954.9000000953674,
+            "duration": 73
+          },
+          {
+            "start": 3045.0999999046326,
+            "duration": 232
+          }
+        ],
+        "lcpElement": "P:",
+        "codeBodies": 2,
+        "fcp": 2968,
+        "dcl": 3239.800000190735,
+        "load": 3264.5,
+        "ttfb": 6.700000286102295,
+        "htmlBytes": 7269,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 301.2000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 239.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 174.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 183.10000038146973
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 444.7000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 459.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 583.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 513.2000002861023
+          }
+        ],
+        "observationEnd": 4496.400000095367,
+        "scriptMs": 286.45300000000003,
+        "taskMs": 3075.4320000000002,
+        "layoutMs": 1122.731,
+        "styleMs": 885.261,
+        "layoutCount": 7,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "article",
+        "round": 1,
+        "lcp": 3068,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 249.7000002861023,
+            "duration": 223
+          },
+          {
+            "start": 813.5999999046326,
+            "duration": 344
+          },
+          {
+            "start": 1268,
+            "duration": 861
+          },
+          {
+            "start": 2202.7000002861023,
+            "duration": 841
+          },
+          {
+            "start": 3120.800000190735,
+            "duration": 70
+          }
+        ],
+        "lcpElement": "P:",
+        "codeBodies": 2,
+        "fcp": 2136,
+        "dcl": 3163.800000190735,
+        "load": 3183.2000002861023,
+        "ttfb": 12.800000190734863,
+        "htmlBytes": 7273,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 299.6000003814697
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 241.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 173.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 177.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 407.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 452.3999996185303
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 600.7000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 530.9000000953674
+          }
+        ],
+        "observationEnd": 4413.300000190735,
+        "scriptMs": 89.056,
+        "taskMs": 2865.776,
+        "layoutMs": 1133.237,
+        "styleMs": 625.2180000000001,
+        "layoutCount": 5,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "longArticle",
+        "round": 1,
+        "lcp": 3080,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 173.40000009536743,
+            "duration": 316
+          },
+          {
+            "start": 857,
+            "duration": 205
+          },
+          {
+            "start": 1104.9000000953674,
+            "duration": 1953
+          },
+          {
+            "start": 3088,
+            "duration": 73
+          },
+          {
+            "start": 3169.5999999046326,
+            "duration": 101
+          }
+        ],
+        "lcpElement": "PRE:",
+        "codeBodies": 12,
+        "fcp": 3080,
+        "dcl": 3129.7000002861023,
+        "load": 3147.7000002861023,
+        "ttfb": 3.9000000953674316,
+        "htmlBytes": 6600,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 435.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 242.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 173.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 166.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 371.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 495
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 622.6000003814697
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 554.5
+          }
+        ],
+        "observationEnd": 4456.400000095367,
+        "scriptMs": 64.485,
+        "taskMs": 3162.517,
+        "layoutMs": 1143.568,
+        "styleMs": 635.258,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "longArticle",
+        "round": 1,
+        "lcp": 2848,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 203,
+            "duration": 67
+          },
+          {
+            "start": 746.5,
+            "duration": 56
+          },
+          {
+            "start": 839.1999998092651,
+            "duration": 508
+          },
+          {
+            "start": 1394.6999998092651,
+            "duration": 1430
+          },
+          {
+            "start": 2878.300000190735,
+            "duration": 85
+          }
+        ],
+        "lcpElement": "PRE:",
+        "codeBodies": 12,
+        "fcp": 1356,
+        "dcl": 2931.4000000953674,
+        "load": 2958.800000190735,
+        "ttfb": 8.699999809265137,
+        "htmlBytes": 6601,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 299.6000003814697
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 235.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 174.7999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 181.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 404.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 454.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 813
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 751.7000002861023
+          }
+        ],
+        "observationEnd": 4214.099999904633,
+        "scriptMs": 125.18599999999999,
+        "taskMs": 2655.518,
+        "layoutMs": 1198.808,
+        "styleMs": 610.974,
+        "layoutCount": 4,
+        "styleCount": 4,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "article",
+        "round": 2,
+        "lcp": 2196,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 242.90000009536743,
+            "duration": 266
+          },
+          {
+            "start": 760.6999998092651,
+            "duration": 962
+          },
+          {
+            "start": 1796.5999999046326,
+            "duration": 381
+          }
+        ],
+        "lcpElement": "P:",
+        "codeBodies": 2,
+        "fcp": 1736,
+        "dcl": 2239.5,
+        "load": 2249.199999809265,
+        "ttfb": 5.800000190734863,
+        "htmlBytes": 7273,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 301.2000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 242.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 169.10000038146973
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 179.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 399.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 316.7000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 511
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 442.90000009536743
+          }
+        ],
+        "observationEnd": 3491.300000190735,
+        "scriptMs": 50.624,
+        "taskMs": 2120.781,
+        "layoutMs": 804.689,
+        "styleMs": 387.256,
+        "layoutCount": 4,
+        "styleCount": 4,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "article",
+        "round": 2,
+        "lcp": 1468,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 168.60000038146973,
+            "duration": 127
+          },
+          {
+            "start": 621.4000000953674,
+            "duration": 819
+          },
+          {
+            "start": 1536.7000002861023,
+            "duration": 354
+          }
+        ],
+        "lcpElement": "P:",
+        "codeBodies": 2,
+        "fcp": 1468,
+        "dcl": 1937.6000003814697,
+        "load": 1946.4000000953674,
+        "ttfb": 4.200000286102295,
+        "htmlBytes": 7269,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 304.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 241.89999961853027
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 172.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 175
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 418.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 462.2999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 585.5999999046326
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 516.8000001907349
+          }
+        ],
+        "observationEnd": 3168.4000000953674,
+        "scriptMs": 43.659000000000006,
+        "taskMs": 1763.906,
+        "layoutMs": 801.163,
+        "styleMs": 244.29899999999998,
+        "layoutCount": 5,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "longArticle",
+        "round": 2,
+        "lcp": 2640,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 167.90000009536743,
+            "duration": 58
+          },
+          {
+            "start": 551.0999999046326,
+            "duration": 931
+          },
+          {
+            "start": 1544.5999999046326,
+            "duration": 1075
+          },
+          {
+            "start": 2658,
+            "duration": 103
+          }
+        ],
+        "lcpElement": "PRE:",
+        "codeBodies": 12,
+        "fcp": 1500,
+        "dcl": 2713.800000190735,
+        "load": 2746.199999809265,
+        "ttfb": 6.400000095367432,
+        "htmlBytes": 6601,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 307.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 242.7000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 173.2999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 177
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 404.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 456.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 583.3000001907349
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 515
+          }
+        ],
+        "observationEnd": 3978.800000190735,
+        "scriptMs": 70.837,
+        "taskMs": 2478.8830000000003,
+        "layoutMs": 1341.123,
+        "styleMs": 557.308,
+        "layoutCount": 4,
+        "styleCount": 4,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "longArticle",
+        "round": 2,
+        "lcp": 2952,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 185.90000009536743,
+            "duration": 306
+          },
+          {
+            "start": 955.1000003814697,
+            "duration": 166
+          },
+          {
+            "start": 1150,
+            "duration": 1782
+          },
+          {
+            "start": 2990.1000003814697,
+            "duration": 245
+          }
+        ],
+        "lcpElement": "PRE:",
+        "codeBodies": 12,
+        "fcp": 2952,
+        "dcl": 3068.1000003814697,
+        "load": 3224.4000000953674,
+        "ttfb": 8,
+        "htmlBytes": 6600,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 324.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 239.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 170.60000038146973
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 176.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 413.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 557.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 704.8000001907349
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 650.8999996185303
+          }
+        ],
+        "observationEnd": 4460.5,
+        "scriptMs": 93.619,
+        "taskMs": 3000.6349999999998,
+        "layoutMs": 1265.967,
+        "styleMs": 494.848,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "article",
+        "round": 3,
+        "lcp": 2044,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 208.59999990463257,
+            "duration": 62
+          },
+          {
+            "start": 606.1999998092651,
+            "duration": 508
+          },
+          {
+            "start": 1159.5999999046326,
+            "duration": 852
+          },
+          {
+            "start": 2080.5,
+            "duration": 555
+          }
+        ],
+        "lcpElement": "P:",
+        "codeBodies": 2,
+        "fcp": 2044,
+        "dcl": 2676.7999997138977,
+        "load": 2685.5999999046326,
+        "ttfb": 3.6999998092651367,
+        "htmlBytes": 7269,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 304.2999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 242.60000038146973
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 172.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 178.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 410.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 463.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 589.0999999046326
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 521.1999998092651
+          }
+        ],
+        "observationEnd": 3911.199999809265,
+        "scriptMs": 43.626,
+        "taskMs": 2239.6349999999998,
+        "layoutMs": 1147.349,
+        "styleMs": 521.183,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "article",
+        "round": 3,
+        "lcp": 1768,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 161.40000009536743,
+            "duration": 225
+          },
+          {
+            "start": 767.9000000953674,
+            "duration": 420
+          },
+          {
+            "start": 1215,
+            "duration": 533
+          },
+          {
+            "start": 1777.6000003814697,
+            "duration": 79
+          }
+        ],
+        "lcpElement": "P:",
+        "codeBodies": 2,
+        "fcp": 1208,
+        "dcl": 1831.1000003814697,
+        "load": 1851.2000002861023,
+        "ttfb": 6.200000286102295,
+        "htmlBytes": 7273,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 302
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 239.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 169.60000038146973
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 175.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 412.7000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 478.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 642.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 574.1999998092651
+          }
+        ],
+        "observationEnd": 3070.1000003814697,
+        "scriptMs": 87.517,
+        "taskMs": 1847.015,
+        "layoutMs": 626.429,
+        "styleMs": 229.619,
+        "layoutCount": 4,
+        "styleCount": 4,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "longArticle",
+        "round": 3,
+        "lcp": 2224,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 173.7000002861023,
+            "duration": 162
+          },
+          {
+            "start": 357.7000002861023,
+            "duration": 129
+          },
+          {
+            "start": 722.4000000953674,
+            "duration": 239
+          },
+          {
+            "start": 1005.8000001907349,
+            "duration": 1194
+          },
+          {
+            "start": 2241.1000003814697,
+            "duration": 76
+          }
+        ],
+        "lcpElement": "PRE:",
+        "codeBodies": 12,
+        "fcp": 2224,
+        "dcl": 2287,
+        "load": 2314,
+        "ttfb": 9.900000095367432,
+        "htmlBytes": 6600,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 304.8999996185303
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 238.2000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 168
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 180.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 477.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 499.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 665.8000001907349
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 580.4000000953674
+          }
+        ],
+        "observationEnd": 3612.300000190735,
+        "scriptMs": 228.38,
+        "taskMs": 2387.21,
+        "layoutMs": 986.417,
+        "styleMs": 348.894,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "longArticle",
+        "round": 3,
+        "lcp": 2500,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 246.40000009536743,
+            "duration": 97
+          },
+          {
+            "start": 687.3000001907349,
+            "duration": 56
+          },
+          {
+            "start": 754.7000002861023,
+            "duration": 288
+          },
+          {
+            "start": 1070,
+            "duration": 1407
+          },
+          {
+            "start": 2520.7000002861023,
+            "duration": 569
+          },
+          {
+            "start": 3097.800000190735,
+            "duration": 67
+          }
+        ],
+        "lcpElement": "PRE:",
+        "codeBodies": 12,
+        "fcp": 2500,
+        "dcl": 3191.2000002861023,
+        "load": 3203.0999999046326,
+        "ttfb": 3.5,
+        "htmlBytes": 6601,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 302.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 239.19999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 171.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 177.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 415.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 460.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 676.4000000953674
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 608.8000001907349
+          }
+        ],
+        "observationEnd": 4430,
+        "scriptMs": 150.67,
+        "taskMs": 2760.946,
+        "layoutMs": 1074.959,
+        "styleMs": 884.869,
+        "layoutCount": 5,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "article",
+        "round": 4,
+        "lcp": 3472,
+        "cls": 0.0006132513668283305,
+        "longTasks": [
+          {
+            "start": 169.59999990463257,
+            "duration": 356
+          },
+          {
+            "start": 891,
+            "duration": 161
+          },
+          {
+            "start": 1088.0999999046326,
+            "duration": 109
+          },
+          {
+            "start": 1341,
+            "duration": 271
+          },
+          {
+            "start": 1674.6999998092651,
+            "duration": 1773
+          },
+          {
+            "start": 3578.699999809265,
+            "duration": 195
+          }
+        ],
+        "lcpElement": "P:",
+        "codeBodies": 2,
+        "fcp": 1616,
+        "dcl": 3737.2999997138977,
+        "load": 3767.2999997138977,
+        "ttfb": 3.9000000953674316,
+        "htmlBytes": 7273,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 303.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 236.30000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 174
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 179
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 432.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 454.7999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 624.1000003814697
+          },
+          {
+            "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 555.2999997138977
+          }
+        ],
+        "observationEnd": 5154.099999904633,
+        "scriptMs": 219.393,
+        "taskMs": 3509.819,
+        "layoutMs": 1405.0849999999998,
+        "styleMs": 368.017,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "article",
+        "round": 4,
+        "lcp": 3308,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 166.30000019073486,
+            "duration": 337
+          },
+          {
+            "start": 907.8000001907349,
+            "duration": 446
+          },
+          {
+            "start": 1396.0999999046326,
+            "duration": 506
+          },
+          {
+            "start": 1952,
+            "duration": 1324
+          }
+        ],
+        "lcpElement": "P:",
+        "codeBodies": 2,
+        "fcp": 1908,
+        "dcl": 3325,
+        "load": 3332.800000190735,
+        "ttfb": 6.199999809265137,
+        "htmlBytes": 7269,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 307.2000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 242.7999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 174
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 179.7000002861023
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 423.7999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 458.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 652.5999999046326
+          },
+          {
+            "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 584.5
+          }
+        ],
+        "observationEnd": 4733.699999809265,
+        "scriptMs": 65.008,
+        "taskMs": 3206.504,
+        "layoutMs": 1160.8419999999999,
+        "styleMs": 643.754,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "before",
+        "page": "longArticle",
+        "round": 4,
+        "lcp": 2292,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 174.69999980926514,
+            "duration": 96
+          },
+          {
+            "start": 608.1999998092651,
+            "duration": 259
+          },
+          {
+            "start": 890.4000000953674,
+            "duration": 1403
+          },
+          {
+            "start": 2418.4000000953674,
+            "duration": 397
+          }
+        ],
+        "lcpElement": "PRE:",
+        "codeBodies": 12,
+        "fcp": 2292,
+        "dcl": 2879.300000190735,
+        "load": 2891.5999999046326,
+        "ttfb": 4,
+        "htmlBytes": 6601,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 301.2999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6322,
+            "decoded": 35152,
+            "transfer": 6622,
+            "duration": 235.80000019073486
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 174.40000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 179.39999961853027
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 410.09999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 454
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 600.4000000953674
+          },
+          {
+            "url": "http://127.0.0.1:4184/before-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 530
+          }
+        ],
+        "observationEnd": 4234.400000095367,
+        "scriptMs": 58.416000000000004,
+        "taskMs": 2760.1059999999998,
+        "layoutMs": 1065.496,
+        "styleMs": 677.558,
+        "layoutCount": 5,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      },
+      {
+        "variant": "after",
+        "page": "longArticle",
+        "round": 4,
+        "lcp": 2476,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 167,
+            "duration": 63
+          },
+          {
+            "start": 594.5999999046326,
+            "duration": 496
+          },
+          {
+            "start": 1136.1999998092651,
+            "duration": 1319
+          },
+          {
+            "start": 2512.699999809265,
+            "duration": 267
+          }
+        ],
+        "lcpElement": "PRE:",
+        "codeBodies": 12,
+        "fcp": 2476,
+        "dcl": 2743.300000190735,
+        "load": 2768.9000000953674,
+        "ttfb": 3.3000001907348633,
+        "htmlBytes": 6600,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 304.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6424,
+            "decoded": 35584,
+            "transfer": 6724,
+            "duration": 240.89999961853027
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 173.60000038146973
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 179.69999980926514
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 417.8999996185303
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 462.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 617.6999998092651
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 549.6000003814697
+          }
+        ],
+        "observationEnd": 4002.199999809265,
+        "scriptMs": 263.381,
+        "taskMs": 2500.6020000000003,
+        "layoutMs": 911.934,
+        "styleMs": 582.971,
+        "layoutCount": 6,
+        "styleCount": 6,
+        "errors": [],
+        "external": [],
+        "bad": []
+      }
+    ],
+    "serverErrors": []
+  },
+  "fixture": "12 copies of the first real Markdown code block within the real article shell, with unique section headings; synthetic local test, not a published post.",
+  "artifactSha256": {
+    "before": {
+      "assets/css/runtime/common.min.css": "53b5038212c9a1cce225bfa759dcc32a09b8165b3c7a84c1d5a30e9924e5f089",
+      "assets/css/runtime/article.min.css": "8213bc68b547b350a359dc5dd99601e88d1cda3bad56e72a6696f5a9f3419b08",
+      "assets/js/runtime/common.min.js": "d60c60736a158356c55f183744ca9eb3a42581ad5158de93828d63c4dc475963",
+      "assets/js/runtime/article.min.js": "e04bc63cab62fee0ba73aa5ea089414699ce43bb1c1865f5cec0d677b01e1270"
+    },
+    "after": {
+      "assets/css/runtime/common.min.css": "53b5038212c9a1cce225bfa759dcc32a09b8165b3c7a84c1d5a30e9924e5f089",
+      "assets/css/runtime/article.min.css": "37d527fa8b292143689f0232b09b4f64578d5d73e2336238ede5bfb0387c08af",
+      "assets/js/runtime/common.min.js": "d60c60736a158356c55f183744ca9eb3a42581ad5158de93828d63c4dc475963",
+      "assets/js/runtime/article.min.js": "e04bc63cab62fee0ba73aa5ea089414699ce43bb1c1865f5cec0d677b01e1270"
+    }
+  },
+  "separateStateVerification": {
+    "purpose": "Skipped-state verification only; excluded from timing comparison",
+    "samples": [
+      {
+        "variant": "after",
+        "page": "longArticle",
+        "round": 0,
+        "lcp": 1940,
+        "cls": 0,
+        "longTasks": [
+          {
+            "start": 183.7000002861023,
+            "duration": 68
+          },
+          {
+            "start": 617.0999999046326,
+            "duration": 1268
+          },
+          {
+            "start": 2094.800000190735,
+            "duration": 334
+          },
+          {
+            "start": 2598.300000190735,
+            "duration": 71
+          },
+          {
+            "start": 2697,
+            "duration": 62
+          },
+          {
+            "start": 2759.0999999046326,
+            "duration": 119
+          }
+        ],
+        "lcpElement": "PRE:",
+        "skippedCodeBodies": 10,
+        "codeBodies": 12,
+        "fcp": 1940,
+        "dcl": 2862.0999999046326,
+        "load": 2873.9000000953674,
+        "ttfb": 30.700000286102295,
+        "htmlBytes": 6600,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/common.min.css",
+            "type": "link",
+            "encoded": 18604,
+            "decoded": 97865,
+            "transfer": 18904,
+            "duration": 307.59999990463257
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/css/runtime/article.min.css",
+            "type": "link",
+            "encoded": 6423,
+            "decoded": 35628,
+            "transfer": 6723,
+            "duration": 242.60000038146973
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.css",
+            "type": "link",
+            "encoded": 531,
+            "decoded": 918,
+            "transfer": 831,
+            "duration": 174.7999997138977
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/dist/theme.min.js",
+            "type": "script",
+            "encoded": 1119,
+            "decoded": 2456,
+            "transfer": 1419,
+            "duration": 180.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/lib/tocbot/tocbot.min.js",
+            "type": "script",
+            "encoded": 4234,
+            "decoded": 12240,
+            "transfer": 4534,
+            "duration": 411.8999996185303
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/common.min.js",
+            "type": "script",
+            "encoded": 1419,
+            "decoded": 3692,
+            "transfer": 1719,
+            "duration": 477.90000009536743
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/js/runtime/article.min.js",
+            "type": "script",
+            "encoded": 16964,
+            "decoded": 47954,
+            "transfer": 17264,
+            "duration": 631.5
+          },
+          {
+            "url": "http://127.0.0.1:4184/after-heavy/assets/img/avatar-96.webp",
+            "type": "img",
+            "encoded": 3440,
+            "decoded": 3440,
+            "transfer": 3740,
+            "duration": 561.5
+          }
+        ],
+        "observationEnd": 4123.599999904633,
+        "scriptMs": 135.064,
+        "taskMs": 2603.753,
+        "layoutMs": 1003.631,
+        "styleMs": 506.91299999999995,
+        "layoutCount": 5,
+        "styleCount": 5,
+        "errors": [],
+        "external": [],
+        "bad": []
+      }
+    ],
+    "serverErrors": []
+  }
+}
