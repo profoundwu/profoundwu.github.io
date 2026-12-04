@@ -77,11 +77,11 @@ post:
       succeed: 链接已复制！
 
 # Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
+# Dates and tooltip text are generated during the Jekyll build.
 df:
   post:
     strftime: "%Y/%m/%d"
-    dayjs: "YYYY/MM/DD"
+    tooltip: "%Y/%m/%d %H:%M %:z"
 
 # categories page
 categories:

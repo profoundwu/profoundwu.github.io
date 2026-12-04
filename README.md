@@ -103,7 +103,9 @@ PR 和正式部署前均执行同一套检查，失败会阻止发布。失败�
 - `_includes/topbar.html`：顶部导航与搜索。
 - `assets/css/icons.css`：轻量 SVG 图标，保留 Chirpy 的图标类名以兼容交互。
 - `_includes/head.html`、`_includes/js-selector.html`：基于 Chirpy 7.6 的资源入口覆写；主题升级时对照上游检查。图片灯箱只在含图片的页面加载。
+- `_includes/datetime.html`：按站点时区在构建时生成日期、完整时间提示和 `datetime` 属性。格式在 `_data/locales/zh-CN.yml` 中配置；页面不再请求 Day.js 或在初始化时改写日期。
 - `_javascript/common.js`、`_javascript/article.js`：公共页面与文章的脚本入口，只导入实际使用的行为；Bootstrap 仅保留文章提示所需的 Tooltip，不再加载继承主题的整页脚本。
+- `_javascript/clipboard.js`：代码和分享链接共用原生剪贴板写入；不可用或失败时尝试选区复制，随后恢复焦点与选区，失败则提示手动复制。页面不再请求 Clipboard.js。
 - “返回顶部”用 50px 位置标记和 IntersectionObserver 更新，不在初始化及每次滚动时同步读取布局。手机目录首次打开时生成，桌面目录在首帧后生成；日期与分享提示使用委托事件，复制提示首次使用时创建。
 - `assets/js/runtime/`：已生成并纳入版本库的精简脚本，Ruby 本地预览和 Docker 可直接使用。修改入口或相关脚本后，运行 `npm ci`、`npm run build:js`，并一并提交生成文件；CI 用 `npm run check:js` 检查源码与产物一致。
 - `_includes/search-loader.html`：首次聚焦搜索时读取索引，包含加载、失败重试和无结果反馈。

@@ -47,19 +47,6 @@ import '../assets/js/sidebar-navigation.js';
   });
 })();
 
-// Dates retain the theme's formatting and tooltip text without its page bundle.
-if (typeof dayjs === 'function' && window.dayjs_plugin_localizedFormat) {
-  dayjs.locale(document.documentElement.lang.slice(0, 2));
-  dayjs.extend(window.dayjs_plugin_localizedFormat);
-  document.querySelectorAll('[data-ts]').forEach(element => {
-    const date = dayjs.unix(Number(element.dataset.ts));
-    element.textContent = date.format(element.dataset.df);
-    if (element.dataset.bsToggle === 'tooltip') element.dataset.bsTitle = date.format('llll');
-    element.removeAttribute('data-ts');
-    element.removeAttribute('data-df');
-  });
-}
-
 const backToTop = document.getElementById('back-to-top');
 const scrollSentinel = document.getElementById('scroll-top-sentinel');
 if (backToTop && scrollSentinel) {

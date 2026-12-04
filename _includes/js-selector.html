@@ -6,35 +6,14 @@
 
 {% if page.layout == 'post' or page.layout == 'page' or page.layout == 'home' %}
   {% unless page.layout == 'home' %}
-    <!-- Keep clipboard on article pages; load the lightbox only for images. -->
+    <!-- Load the lightbox only for pages containing images. -->
     {% if page.image or content contains '<img' %}
     {% assign urls = urls
       | append: ','
       | append: site.data.origin[type].glightbox.js
     %}
     {% endif %}
-    {% if content contains 'class="highlight"' %}
-      {% assign urls = urls | append: ',' | append: site.data.origin[type].clipboard.js %}
-    {% endif %}
   {% endunless %}
-{% endif %}
-
-{% if page.layout == 'home'
-  or page.layout == 'post'
-  or page.layout == 'category'
-  or page.layout == 'tag'
-%}
-  {% assign locale = include.lang | split: '-' | first %}
-
-  {% assign urls = urls
-    | append: ','
-    | append: site.data.origin[type].dayjs.js.common
-    | append: ','
-    | append: site.data.origin[type].dayjs.js.locale
-    | replace: ':LOCALE', locale
-    | append: ','
-    | append: site.data.origin[type].dayjs.js.localizedFormat
-  %}
 {% endif %}
 
 {% if site.toc and page.toc %}

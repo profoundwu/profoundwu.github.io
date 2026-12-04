@@ -8,7 +8,7 @@ const test = base.extend({
     const legacyStyles = [];
     page.on('pageerror', error => errors.push(error.stack || error.message));
     page.on('request', request => {
-      if (/\/assets\/js\/dist\/(home|post|page|misc|commons|categories)\.min\.js/.test(request.url())) {
+      if (/\/assets\/js\/dist\/(home|post|page|misc|commons|categories)\.min\.js|\/assets\/lib\/(dayjs|clipboard)\//.test(request.url())) {
         legacyScripts.push(request.url());
       }
       if (/\/assets\/css\/(jekyll-theme-chirpy|icons|themes|light-air|journal)\.css(?:[?#]|$)/.test(request.url())) {
@@ -34,6 +34,24 @@ test('首页完成初始化并显示文章入口', async ({ page }) => {
   await expect(page.locator('.bo-post-link').first()).toBeVisible();
   await expect(page.getByRole('button', { name: '切换为黑暗模式' })).toBeVisible();
   await expect(page.locator('#mode-toggle')).toHaveCount(0);
+});
+
+test('日期在禁用脚本和不同时区时保持构建结果', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, timezoneId: 'Pacific/Honolulu' });
+  const page = await context.newPage();
+  try {
+    await page.goto('./');
+    await expect(page.locator('.bo-meta time').first()).toHaveText(/^\d{4}\/\d{2}\/\d{2}$/);
+    await page.goto('./posts/write-prompts-like-assigning-tasks-to-an-intern/');
+    const date = page.locator('.bo-post-details time').first();
+    await expect(date).toHaveText('2026/10/26');
+    await expect(date).toHaveAttribute('datetime', '2026-10-26T16:49:00+08:00');
+    await expect(date).toHaveAttribute('data-bs-title', '2026/10/26 16:49 +08:00');
+    await expect(page.locator('[data-ts], [data-df]')).toHaveCount(0);
+    expect(await page.locator('script[src*="dayjs"]').count()).toBe(0);
+  } finally {
+    await context.close();
+  }
 });
 
 test('手机导航管理隐藏状态、焦点、关闭和桌面切换', async ({ page, isMobile }) => {
@@ -487,6 +505,7 @@ test('代码复制写入剪贴板并显示成功图标', async ({ page, context 
   const expected = (await code.innerText()).trim();
   await header.getByRole('button', { name: 'copy', exact: true }).click();
   await expect(header.locator('i.fa-check')).toBeVisible();
+  await expect(page.getByRole('tooltip')).toHaveText('已复制！');
   await expect.poll(() => page.evaluate(async () => (await navigator.clipboard.readText()).trim())).toBe(expected);
   await expect(header.locator('i.fa-clipboard')).toBeVisible();
 });
@@ -505,6 +524,51 @@ test('文章日期提示和分享链接复制正常', async ({ page, context }) 
   await copy.click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
   await expect(page.getByRole('tooltip')).toHaveText(await copy.getAttribute('data-title-succeed'));
+});
+
+for (const mode of ['unavailable', 'rejected']) {
+  test(`原生写入 ${mode} 时回退复制代码与链接并恢复焦点`, async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.addInitScript(mode => {
+      window.readTestClipboard = navigator.clipboard.readText.bind(navigator.clipboard);
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: mode === 'unavailable' ? undefined : {
+          writeText: () => Promise.reject(new Error('Native write rejected'))
+        }
+      });
+    }, mode);
+    await openArticle(page);
+    const header = page.locator('article .code-header').first();
+    const code = header.locator('xpath=following-sibling::*').locator('.rouge-code').first();
+    const text = '\tconst 消息 = "你好 <世界>";\n\n  console.log(消息);\n';
+    await code.evaluate((element, value) => { element.textContent = value; }, text);
+    const button = header.getByRole('button', { name: 'copy', exact: true });
+    await button.click();
+    await expect(header.locator('i.fa-check')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.readTestClipboard())).toBe(text);
+    await expect(button).toBeFocused();
+    await expect(page.locator('textarea[aria-hidden="true"]')).toHaveCount(0);
+
+    const share = page.getByRole('button', { name: 'Copy link', exact: true });
+    await share.click();
+    await expect.poll(() => page.evaluate(() => window.readTestClipboard())).toBe(page.url());
+    await expect(share).toBeFocused();
+    await expect(page.locator('textarea[aria-hidden="true"]')).toHaveCount(0);
+  });
+}
+
+test('两种复制方式均失败时显示提示并清理临时输入框', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+    document.execCommand = () => false;
+  });
+  await openArticle(page);
+  const header = page.locator('article .code-header').first();
+  await header.getByRole('button', { name: 'copy', exact: true }).click();
+  await expect(page.getByRole('tooltip')).toHaveText('复制失败，请手动复制');
+  await expect(header.locator('i.fa-check')).toHaveCount(0);
+  await expect(page.locator('textarea[aria-hidden="true"]')).toHaveCount(0);
 });
 
 

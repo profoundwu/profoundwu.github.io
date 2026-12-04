@@ -1,0 +1,11 @@
+{% assign date_format = site.data.locales[include.lang].df.post.strftime | default: '%Y/%m/%d' %}
+{% assign tooltip_format = site.data.locales[include.lang].df.post.tooltip | default: '%Y/%m/%d %H:%M %:z' %}
+{% assign date_value = include.date | date_to_xmlschema %}
+<time
+  datetime="{{ date_value }}"
+  {% if include.class %}class="{{ include.class }}"{% endif %}
+  {% if include.tooltip %}
+    data-bs-toggle="tooltip" data-bs-placement="bottom"
+    data-bs-title="{{ date_value | date: tooltip_format | escape }}"
+  {% endif %}
+>{{ date_value | date: date_format }}</time>
