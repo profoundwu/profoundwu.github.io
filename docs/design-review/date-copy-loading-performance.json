@@ -1,0 +1,3376 @@
+{
+  "testedAt": "2026-12-04T14:40:38.576Z",
+  "browser": "148.0.7778.97",
+  "baselineCommit": "49a7d61",
+  "baseline": "Includes runtime splitting, page CSS and article initialization optimizations; before removal of Day.js and Clipboard.js.",
+  "conditions": {
+    "viewport": "390x844",
+    "runs": 7,
+    "downloadMbps": 1.6,
+    "uploadMbps": 0.75,
+    "latencyMs": 150,
+    "cpuSlowdown": 4,
+    "compression": "gzip level 6 for HTML, CSS, JS, JSON, SVG",
+    "cache": "new context per run, disabled HTTP cache",
+    "settleAfterLoadMs": 1200,
+    "order": "alternate before/after; one warmup per version/page excluded",
+    "server": "local HTTP/1.1; same host and port; path prefixes; no production CDN"
+  },
+  "summary": [
+    {
+      "page": "home",
+      "variant": "before",
+      "n": 7,
+      "metrics": {
+        "fcp": {
+          "median": 1620,
+          "min": 1028,
+          "max": 1844
+        },
+        "lcp": {
+          "median": 1620,
+          "min": 1028,
+          "max": 2216
+        },
+        "dcl": {
+          "median": 1699,
+          "min": 1042.5,
+          "max": 2225.5
+        },
+        "load": {
+          "median": 1724,
+          "min": 1060,
+          "max": 2233.7999997138977
+        },
+        "ttfb": {
+          "median": 4.099999904632568,
+          "min": 3.1999998092651367,
+          "max": 5.300000190734863
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scriptMs": {
+          "median": 51.7,
+          "min": 32.614,
+          "max": 135.463
+        },
+        "taskMs": {
+          "median": 1391.608,
+          "min": 713.855,
+          "max": 2035.568
+        },
+        "layoutMs": {
+          "median": 450.041,
+          "min": 224.762,
+          "max": 762.3950000000001
+        },
+        "styleMs": {
+          "median": 263.255,
+          "min": 125.953,
+          "max": 418.755
+        },
+        "layoutCount": {
+          "median": 5,
+          "min": 5,
+          "max": 6
+        },
+        "styleCount": {
+          "median": 4,
+          "min": 4,
+          "max": 6
+        }
+      },
+      "requests": 8,
+      "subresourceEncodedBytes": 31416,
+      "subresourceDecodedBytes": 126926
+    },
+    {
+      "page": "home",
+      "variant": "after",
+      "n": 7,
+      "metrics": {
+        "fcp": {
+          "median": 1432,
+          "min": 1092,
+          "max": 1640
+        },
+        "lcp": {
+          "median": 1776,
+          "min": 1432,
+          "max": 1880
+        },
+        "dcl": {
+          "median": 1826.2999997138977,
+          "min": 1437.0999999046326,
+          "max": 1879.5999999046326
+        },
+        "load": {
+          "median": 1847.6999998092651,
+          "min": 1448.7999997138977,
+          "max": 1889.5
+        },
+        "ttfb": {
+          "median": 4.799999713897705,
+          "min": 3.299999713897705,
+          "max": 8.399999618530273
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scriptMs": {
+          "median": 28.688000000000002,
+          "min": 21.858,
+          "max": 68.25399999999999
+        },
+        "taskMs": {
+          "median": 1702.483,
+          "min": 1229.398,
+          "max": 1793.974
+        },
+        "layoutMs": {
+          "median": 620.441,
+          "min": 386.308,
+          "max": 740.8019999999999
+        },
+        "styleMs": {
+          "median": 297.009,
+          "min": 157.778,
+          "max": 446.113
+        },
+        "layoutCount": {
+          "median": 4,
+          "min": 4,
+          "max": 4
+        },
+        "styleCount": {
+          "median": 4,
+          "min": 3,
+          "max": 4
+        }
+      },
+      "requests": 5,
+      "subresourceEncodedBytes": 27389,
+      "subresourceDecodedBytes": 117986
+    },
+    {
+      "page": "article",
+      "variant": "before",
+      "n": 7,
+      "metrics": {
+        "fcp": {
+          "median": 1116,
+          "min": 892,
+          "max": 2424
+        },
+        "lcp": {
+          "median": 2104,
+          "min": 1600,
+          "max": 2676
+        },
+        "dcl": {
+          "median": 2268.4000000953674,
+          "min": 2179,
+          "max": 2769
+        },
+        "load": {
+          "median": 2285.8999996185303,
+          "min": 2199,
+          "max": 2780.5
+        },
+        "ttfb": {
+          "median": 4.199999809265137,
+          "min": 3,
+          "max": 20.09999990463257
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scriptMs": {
+          "median": 85.017,
+          "min": 71.97399999999999,
+          "max": 158.849
+        },
+        "taskMs": {
+          "median": 2262.5350000000003,
+          "min": 1784.2279999999998,
+          "max": 2547.408
+        },
+        "layoutMs": {
+          "median": 809.0840000000001,
+          "min": 649.225,
+          "max": 1071.601
+        },
+        "styleMs": {
+          "median": 303.593,
+          "min": 259.21,
+          "max": 602.909
+        },
+        "layoutCount": {
+          "median": 5,
+          "min": 5,
+          "max": 7
+        },
+        "styleCount": {
+          "median": 4,
+          "min": 4,
+          "max": 5
+        }
+      },
+      "requests": 12,
+      "subresourceEncodedBytes": 59658,
+      "subresourceDecodedBytes": 221301
+    },
+    {
+      "page": "article",
+      "variant": "after",
+      "n": 7,
+      "metrics": {
+        "fcp": {
+          "median": 1964,
+          "min": 1328,
+          "max": 3076
+        },
+        "lcp": {
+          "median": 1984,
+          "min": 1584,
+          "max": 3076
+        },
+        "dcl": {
+          "median": 2254.800000190735,
+          "min": 1740.9000000953674,
+          "max": 3158.199999809265
+        },
+        "load": {
+          "median": 2265.1000003814697,
+          "min": 1886.2999997138977,
+          "max": 3170.2999997138977
+        },
+        "ttfb": {
+          "median": 4,
+          "min": 3.4000000953674316,
+          "max": 10.099999904632568
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "scriptMs": {
+          "median": 65.4,
+          "min": 43.191,
+          "max": 150.377
+        },
+        "taskMs": {
+          "median": 1957.08,
+          "min": 1666.5529999999999,
+          "max": 2867.6059999999998
+        },
+        "layoutMs": {
+          "median": 738.158,
+          "min": 444.34000000000003,
+          "max": 1364.965
+        },
+        "styleMs": {
+          "median": 415.703,
+          "min": 343.567,
+          "max": 700.148
+        },
+        "layoutCount": {
+          "median": 4,
+          "min": 4,
+          "max": 5
+        },
+        "styleCount": {
+          "median": 4,
+          "min": 3,
+          "max": 6
+        }
+      },
+      "requests": 8,
+      "subresourceEncodedBytes": 52633,
+      "subresourceDecodedBytes": 203717
+    }
+  ],
+  "samples": [
+    {
+      "variant": "before",
+      "page": "home",
+      "round": 0,
+      "lcp": 1104,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 173,
+          "duration": 116
+        },
+        {
+          "start": 595.1999998092651,
+          "duration": 145
+        },
+        {
+          "start": 758.1999998092651,
+          "duration": 319
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1104,
+      "dcl": 1169.3000001907349,
+      "load": 1208.0999999046326,
+      "ttfb": 5.300000190734863,
+      "htmlBytes": 5814,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 282.7000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 203.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 172.2000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 371.2999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 430.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 465
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 485.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 499
+        }
+      ],
+      "observationEnd": 2424.300000190735,
+      "scriptMs": 51.7,
+      "taskMs": 903.891,
+      "layoutMs": 224.762,
+      "styleMs": 125.953,
+      "layoutCount": 5,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "home",
+      "round": 0,
+      "lcp": 1432,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 178.7999997138977,
+          "duration": 222
+        },
+        {
+          "start": 762.7999997138977,
+          "duration": 88
+        },
+        {
+          "start": 872,
+          "duration": 537
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1432,
+      "dcl": 1437.0999999046326,
+      "load": 1448.7999997138977,
+      "ttfb": 5.099999904632568,
+      "htmlBytes": 5772,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 279.2999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 202.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 170.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 364.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 454.40000009536743
+        }
+      ],
+      "observationEnd": 2676.199999809265,
+      "scriptMs": 46.339999999999996,
+      "taskMs": 1229.398,
+      "layoutMs": 386.308,
+      "styleMs": 157.778,
+      "layoutCount": 4,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "article",
+      "round": 0,
+      "lcp": 2028,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 199,
+          "duration": 121
+        },
+        {
+          "start": 620.7999997138977,
+          "duration": 294
+        },
+        {
+          "start": 1072.5,
+          "duration": 929
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 924,
+      "dcl": 2237.199999809265,
+      "load": 2247.7999997138977,
+      "ttfb": 20.09999990463257,
+      "htmlBytes": 7330,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 315.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 240.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 169.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 182.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/clipboard/clipboard.min.js",
+          "type": "script",
+          "encoded": 3209,
+          "decoded": 9160,
+          "transfer": 3509,
+          "duration": 472.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 515.3000001907349
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 482
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 488.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 525.6000003814697
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 514.0999999046326
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16753,
+          "decoded": 47438,
+          "transfer": 17053,
+          "duration": 713.8999996185303
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 661.4000000953674
+        }
+      ],
+      "observationEnd": 3482,
+      "scriptMs": 79.218,
+      "taskMs": 1936.089,
+      "layoutMs": 649.225,
+      "styleMs": 311.858,
+      "layoutCount": 5,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "article",
+      "round": 0,
+      "lcp": 1584,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 166.2999997138977,
+          "duration": 77
+        },
+        {
+          "start": 642.4000000953674,
+          "duration": 903
+        },
+        {
+          "start": 1571.1999998092651,
+          "duration": 101
+        },
+        {
+          "start": 1703.9000000953674,
+          "duration": 191
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1584,
+      "dcl": 1740.9000000953674,
+      "load": 1886.2999997138977,
+      "ttfb": 4,
+      "htmlBytes": 7269,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 306.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 242.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 173.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 179.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 409
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 468.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 656.0999999046326
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 587.0999999046326
+        }
+      ],
+      "observationEnd": 3105.0999999046326,
+      "scriptMs": 65.4,
+      "taskMs": 1666.5529999999999,
+      "layoutMs": 462.028,
+      "styleMs": 415.703,
+      "layoutCount": 4,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "home",
+      "round": 1,
+      "lcp": 1832,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 218.5,
+          "duration": 89
+        },
+        {
+          "start": 615.3999996185303,
+          "duration": 468
+        },
+        {
+          "start": 1113.2999997138977,
+          "duration": 696
+        },
+        {
+          "start": 1813.5,
+          "duration": 66
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1092,
+      "dcl": 1826.2999997138977,
+      "load": 1864.3999996185303,
+      "ttfb": 8.399999618530273,
+      "htmlBytes": 5772,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 282
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 205.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 173.2999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 394.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 443.90000009536743
+        }
+      ],
+      "observationEnd": 3099.699999809265,
+      "scriptMs": 21.858,
+      "taskMs": 1676.041,
+      "layoutMs": 579.014,
+      "styleMs": 446.113,
+      "layoutCount": 4,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "home",
+      "round": 1,
+      "lcp": 2216,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 164.09999990463257,
+          "duration": 241
+        },
+        {
+          "start": 1004.5999999046326,
+          "duration": 231
+        },
+        {
+          "start": 1305.2999997138977,
+          "duration": 482
+        },
+        {
+          "start": 1816.5,
+          "duration": 378
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1792,
+      "dcl": 2225.5,
+      "load": 2233.7999997138977,
+      "ttfb": 4.099999904632568,
+      "htmlBytes": 5814,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 295.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 198.39999961853027
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 185.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 348.2999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 542
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 653.3000001907349
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 750.0999999046326
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 772.5
+        }
+      ],
+      "observationEnd": 3457.7999997138977,
+      "scriptMs": 70.237,
+      "taskMs": 2035.568,
+      "layoutMs": 762.3950000000001,
+      "styleMs": 263.255,
+      "layoutCount": 6,
+      "styleCount": 5,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "article",
+      "round": 1,
+      "lcp": 1984,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 169.40000009536743,
+          "duration": 53
+        },
+        {
+          "start": 531.2000002861023,
+          "duration": 114
+        },
+        {
+          "start": 699.2000002861023,
+          "duration": 190
+        },
+        {
+          "start": 927.3000001907349,
+          "duration": 1033
+        },
+        {
+          "start": 1987.4000000953674,
+          "duration": 212
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1984,
+      "dcl": 2254.800000190735,
+      "load": 2265.1000003814697,
+      "ttfb": 4.200000286102295,
+      "htmlBytes": 7269,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 303.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 240.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 172.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 179.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 409.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 461.3999996185303
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 693.0999999046326
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 632
+        }
+      ],
+      "observationEnd": 3580.800000190735,
+      "scriptMs": 150.377,
+      "taskMs": 1963.952,
+      "layoutMs": 740.615,
+      "styleMs": 343.567,
+      "layoutCount": 5,
+      "styleCount": 6,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "article",
+      "round": 1,
+      "lcp": 2424,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 188.2999997138977,
+          "duration": 82
+        },
+        {
+          "start": 597.5999999046326,
+          "duration": 76
+        },
+        {
+          "start": 688.1999998092651,
+          "duration": 211
+        },
+        {
+          "start": 1014.6999998092651,
+          "duration": 1388
+        },
+        {
+          "start": 2444.5999999046326,
+          "duration": 77
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 2424,
+      "dcl": 2624.5999999046326,
+      "load": 2632.199999809265,
+      "ttfb": 4.199999809265137,
+      "htmlBytes": 7330,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 305.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 238.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 169.2000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 181.7999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/clipboard/clipboard.min.js",
+          "type": "script",
+          "encoded": 3209,
+          "decoded": 9160,
+          "transfer": 3509,
+          "duration": 404.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 464.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 494.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 498.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 535
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 526.3999996185303
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16753,
+          "decoded": 47438,
+          "transfer": 17053,
+          "duration": 657.5999999046326
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 647.1999998092651
+        }
+      ],
+      "observationEnd": 3856.9000000953674,
+      "scriptMs": 158.849,
+      "taskMs": 2262.5350000000003,
+      "layoutMs": 979.622,
+      "styleMs": 524.835,
+      "layoutCount": 5,
+      "styleCount": 5,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "home",
+      "round": 2,
+      "lcp": 1620,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 205.10000038146973,
+          "duration": 87
+        },
+        {
+          "start": 595,
+          "duration": 158
+        },
+        {
+          "start": 788.9000000953674,
+          "duration": 809
+        },
+        {
+          "start": 1661.5,
+          "duration": 66
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1620,
+      "dcl": 1699,
+      "load": 1724,
+      "ttfb": 5.200000286102295,
+      "htmlBytes": 5814,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 283.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 204.2000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 174
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 372.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 430.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 452.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 475.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 488.7000002861023
+        }
+      ],
+      "observationEnd": 2941,
+      "scriptMs": 49.866,
+      "taskMs": 1319.573,
+      "layoutMs": 715.667,
+      "styleMs": 170.16400000000002,
+      "layoutCount": 5,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "home",
+      "round": 2,
+      "lcp": 1640,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 169.19999980926514,
+          "duration": 181
+        },
+        {
+          "start": 655.4000000953674,
+          "duration": 965
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1640,
+      "dcl": 1835.6999998092651,
+      "load": 1847.6999998092651,
+      "ttfb": 4.400000095367432,
+      "htmlBytes": 5772,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 279.7999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 201.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 170.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 363.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 450.90000009536743
+        }
+      ],
+      "observationEnd": 3084.699999809265,
+      "scriptMs": 30.994,
+      "taskMs": 1702.483,
+      "layoutMs": 435.973,
+      "styleMs": 303.981,
+      "layoutCount": 4,
+      "styleCount": 3,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "article",
+      "round": 2,
+      "lcp": 2136,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 171.5,
+          "duration": 109
+        },
+        {
+          "start": 571.7999997138977,
+          "duration": 306
+        },
+        {
+          "start": 930.5,
+          "duration": 1180
+        },
+        {
+          "start": 2205,
+          "duration": 85
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 892,
+      "dcl": 2264.3999996185303,
+      "load": 2285.8999996185303,
+      "ttfb": 4.299999713897705,
+      "htmlBytes": 7330,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 303.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 242.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 170.2000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 181.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/clipboard/clipboard.min.js",
+          "type": "script",
+          "encoded": 3209,
+          "decoded": 9160,
+          "transfer": 3509,
+          "duration": 400.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 458.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 466.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 473.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 507.7000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 499
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16753,
+          "decoded": 47438,
+          "transfer": 17053,
+          "duration": 651.2000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 635.3000001907349
+        }
+      ],
+      "observationEnd": 3547.3999996185303,
+      "scriptMs": 121.376,
+      "taskMs": 2311.4150000000004,
+      "layoutMs": 1034.206,
+      "styleMs": 270.068,
+      "layoutCount": 5,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "article",
+      "round": 2,
+      "lcp": 3076,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 170.2999997138977,
+          "duration": 233
+        },
+        {
+          "start": 800.6999998092651,
+          "duration": 428
+        },
+        {
+          "start": 1260.0999999046326,
+          "duration": 1790
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 3076,
+      "dcl": 3158.199999809265,
+      "load": 3170.2999997138977,
+      "ttfb": 3.4000000953674316,
+      "htmlBytes": 7269,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 302
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 238.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 168.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 181.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 493.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 515.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 655.3000001907349
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 587.7999997138977
+        }
+      ],
+      "observationEnd": 4439.299999713898,
+      "scriptMs": 75.766,
+      "taskMs": 2867.6059999999998,
+      "layoutMs": 1364.965,
+      "styleMs": 522.436,
+      "layoutCount": 4,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "home",
+      "round": 3,
+      "lcp": 1880,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 174.19999980926514,
+          "duration": 131
+        },
+        {
+          "start": 757.5999999046326,
+          "duration": 821
+        },
+        {
+          "start": 1604.0999999046326,
+          "duration": 254
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1588,
+      "dcl": 1879.5999999046326,
+      "load": 1889.5,
+      "ttfb": 3.299999713897705,
+      "htmlBytes": 5772,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 280.7999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 197
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 170.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 360.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 441.59999990463257
+        }
+      ],
+      "observationEnd": 3108,
+      "scriptMs": 26.31,
+      "taskMs": 1745.996,
+      "layoutMs": 620.441,
+      "styleMs": 297.009,
+      "layoutCount": 4,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "home",
+      "round": 3,
+      "lcp": 1620,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 168.40000009536743,
+          "duration": 118
+        },
+        {
+          "start": 552.1999998092651,
+          "duration": 50
+        },
+        {
+          "start": 695.9000000953674,
+          "duration": 456
+        },
+        {
+          "start": 1330.5,
+          "duration": 266
+        },
+        {
+          "start": 1611.0999999046326,
+          "duration": 82
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1160,
+      "dcl": 1676.3000001907349,
+      "load": 1690.9000000953674,
+      "ttfb": 4.300000190734863,
+      "htmlBytes": 5814,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 280.7999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 202.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 171.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 358.2000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 403.3999996185303
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 506.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 528.8000001907349
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 541.2000002861023
+        }
+      ],
+      "observationEnd": 2927.9000000953674,
+      "scriptMs": 111.891,
+      "taskMs": 1391.608,
+      "layoutMs": 362.35200000000003,
+      "styleMs": 313.653,
+      "layoutCount": 6,
+      "styleCount": 6,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "article",
+      "round": 3,
+      "lcp": 1944,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 173.69999980926514,
+          "duration": 135
+        },
+        {
+          "start": 621.8000001907349,
+          "duration": 695
+        },
+        {
+          "start": 1347.6999998092651,
+          "duration": 582
+        },
+        {
+          "start": 2087.9000000953674,
+          "duration": 50
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1328,
+      "dcl": 2116.0999999046326,
+      "load": 2136.300000190735,
+      "ttfb": 5.099999904632568,
+      "htmlBytes": 7269,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 300.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 241.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 170.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 181.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 410.3999996185303
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 444.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 572.2000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 500.90000009536743
+        }
+      ],
+      "observationEnd": 3440.199999809265,
+      "scriptMs": 48.205,
+      "taskMs": 1836.3229999999999,
+      "layoutMs": 671.398,
+      "styleMs": 346.596,
+      "layoutCount": 4,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "article",
+      "round": 3,
+      "lcp": 1788,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 241.5,
+          "duration": 172
+        },
+        {
+          "start": 721.0999999046326,
+          "duration": 1040
+        },
+        {
+          "start": 1920,
+          "duration": 181
+        },
+        {
+          "start": 2140.5,
+          "duration": 59
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1788,
+      "dcl": 2179,
+      "load": 2199,
+      "ttfb": 3.5999999046325684,
+      "htmlBytes": 7330,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 299.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 235.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 166.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 180.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/clipboard/clipboard.min.js",
+          "type": "script",
+          "encoded": 3209,
+          "decoded": 9160,
+          "transfer": 3509,
+          "duration": 402.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 461.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 468.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 474.7000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 511.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 503.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16753,
+          "decoded": 47438,
+          "transfer": 17053,
+          "duration": 658.1999998092651
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 638.8000001907349
+        }
+      ],
+      "observationEnd": 3415,
+      "scriptMs": 71.97399999999999,
+      "taskMs": 1784.2279999999998,
+      "layoutMs": 800.9699999999999,
+      "styleMs": 303.593,
+      "layoutCount": 5,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "home",
+      "round": 4,
+      "lcp": 1028,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 166,
+          "duration": 62
+        },
+        {
+          "start": 533.7999997138977,
+          "duration": 131
+        },
+        {
+          "start": 682.5999999046326,
+          "duration": 319
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1028,
+      "dcl": 1042.5,
+      "load": 1060,
+      "ttfb": 3.1999998092651367,
+      "htmlBytes": 5814,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 276.6000003814697
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 200.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 169.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 371.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 430.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 460.6000003814697
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 481.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 495.90000009536743
+        }
+      ],
+      "observationEnd": 2286.0999999046326,
+      "scriptMs": 32.614,
+      "taskMs": 713.855,
+      "layoutMs": 261.808,
+      "styleMs": 142.68,
+      "layoutCount": 5,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "home",
+      "round": 4,
+      "lcp": 1652,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 162.39999961853027,
+          "duration": 86
+        },
+        {
+          "start": 635.0999999046326,
+          "duration": 580
+        },
+        {
+          "start": 1234.3999996185303,
+          "duration": 397
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1224,
+      "dcl": 1662.2999997138977,
+      "load": 1672.2999997138977,
+      "ttfb": 4.199999809265137,
+      "htmlBytes": 5772,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 282.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 201.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 170.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 363.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 450.59999990463257
+        }
+      ],
+      "observationEnd": 2909.5,
+      "scriptMs": 68.25399999999999,
+      "taskMs": 1431.233,
+      "layoutMs": 643.8660000000001,
+      "styleMs": 244.612,
+      "layoutCount": 4,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "article",
+      "round": 4,
+      "lcp": 1600,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 226.80000019073486,
+          "duration": 56
+        },
+        {
+          "start": 607.5,
+          "duration": 203
+        },
+        {
+          "start": 838.2000002861023,
+          "duration": 743
+        },
+        {
+          "start": 1760.2000002861023,
+          "duration": 762
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1600,
+      "dcl": 2608.7000002861023,
+      "load": 2621.5,
+      "ttfb": 3,
+      "htmlBytes": 7330,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 302.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 239.2000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 170.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 176.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/clipboard/clipboard.min.js",
+          "type": "script",
+          "encoded": 3209,
+          "decoded": 9160,
+          "transfer": 3509,
+          "duration": 415.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 473.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 481.30000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 490.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 526.3000001907349
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 517.7999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16753,
+          "decoded": 47438,
+          "transfer": 17053,
+          "duration": 675.4000000953674
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 665.5999999046326
+        }
+      ],
+      "observationEnd": 3843.5999999046326,
+      "scriptMs": 85.017,
+      "taskMs": 2266.0170000000003,
+      "layoutMs": 1071.601,
+      "styleMs": 259.21,
+      "layoutCount": 7,
+      "styleCount": 5,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "article",
+      "round": 4,
+      "lcp": 2260,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 196.19999980926514,
+          "duration": 308
+        },
+        {
+          "start": 881.4000000953674,
+          "duration": 1348
+        },
+        {
+          "start": 2415.9000000953674,
+          "duration": 58
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 2260,
+      "dcl": 2446.4000000953674,
+      "load": 2466.7999997138977,
+      "ttfb": 3.5999999046325684,
+      "htmlBytes": 7269,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 304
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 242.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 174.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 182
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 419.8999996185303
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 473.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 628.7000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 561.1999998092651
+        }
+      ],
+      "observationEnd": 3778.7999997138977,
+      "scriptMs": 50.919,
+      "taskMs": 2036.7259999999999,
+      "layoutMs": 803.766,
+      "styleMs": 380.179,
+      "layoutCount": 4,
+      "styleCount": 3,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "home",
+      "round": 5,
+      "lcp": 1860,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 171.2000002861023,
+          "duration": 159
+        },
+        {
+          "start": 688.9000000953674,
+          "duration": 573
+        },
+        {
+          "start": 1304.2000002861023,
+          "duration": 531
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1264,
+      "dcl": 1872,
+      "load": 1884.2000002861023,
+      "ttfb": 4.900000095367432,
+      "htmlBytes": 5772,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 287.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 201.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 172
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 363.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 497.40000009536743
+        }
+      ],
+      "observationEnd": 3107.9000000953674,
+      "scriptMs": 28.688000000000002,
+      "taskMs": 1793.974,
+      "layoutMs": 633.7629999999999,
+      "styleMs": 308.10900000000004,
+      "layoutCount": 4,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "home",
+      "round": 5,
+      "lcp": 1844,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 167.40000009536743,
+          "duration": 186
+        },
+        {
+          "start": 697.3000001907349,
+          "duration": 365
+        },
+        {
+          "start": 1109.2000002861023,
+          "duration": 718
+        },
+        {
+          "start": 1979.5999999046326,
+          "duration": 159
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1844,
+      "dcl": 2102.9000000953674,
+      "load": 2114.5999999046326,
+      "ttfb": 3.4000000953674316,
+      "htmlBytes": 5814,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 280.7999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 203.7000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 170.2999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 377.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 428.6000003814697
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 458
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 479.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 494.1000003814697
+        }
+      ],
+      "observationEnd": 3341.2000002861023,
+      "scriptMs": 135.463,
+      "taskMs": 1810.8580000000002,
+      "layoutMs": 521.1750000000001,
+      "styleMs": 418.755,
+      "layoutCount": 5,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "article",
+      "round": 5,
+      "lcp": 1964,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 175.7999997138977,
+          "duration": 148
+        },
+        {
+          "start": 693.1999998092651,
+          "duration": 81
+        },
+        {
+          "start": 791,
+          "duration": 1146
+        },
+        {
+          "start": 1969.9000000953674,
+          "duration": 114
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1964,
+      "dcl": 2121.0999999046326,
+      "load": 2130.4000000953674,
+      "ttfb": 3.799999713897705,
+      "htmlBytes": 7269,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 322.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 235.7999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 174.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 181.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 405.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 479.69999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 621.7000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 553.7000002861023
+        }
+      ],
+      "observationEnd": 3434.199999809265,
+      "scriptMs": 43.191,
+      "taskMs": 1843.148,
+      "layoutMs": 738.158,
+      "styleMs": 503.501,
+      "layoutCount": 5,
+      "styleCount": 5,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "article",
+      "round": 5,
+      "lcp": 2676,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 163.2999997138977,
+          "duration": 112
+        },
+        {
+          "start": 664.5999999046326,
+          "duration": 434
+        },
+        {
+          "start": 1178.2999997138977,
+          "duration": 1468
+        },
+        {
+          "start": 2683.9000000953674,
+          "duration": 52
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1116,
+      "dcl": 2769,
+      "load": 2780.5,
+      "ttfb": 4.5,
+      "htmlBytes": 7330,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 305.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 241.7999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 173.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 180
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/clipboard/clipboard.min.js",
+          "type": "script",
+          "encoded": 3209,
+          "decoded": 9160,
+          "transfer": 3509,
+          "duration": 529.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 566.9000000953674
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 550.2999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 556.6999998092651
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 602.8000001907349
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 592.8999996185303
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16753,
+          "decoded": 47438,
+          "transfer": 17053,
+          "duration": 787.0999999046326
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 738.8000001907349
+        }
+      ],
+      "observationEnd": 4058.5999999046326,
+      "scriptMs": 111.031,
+      "taskMs": 2547.408,
+      "layoutMs": 809.0840000000001,
+      "styleMs": 602.909,
+      "layoutCount": 5,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "home",
+      "round": 6,
+      "lcp": 1788,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 166.69999980926514,
+          "duration": 280
+        },
+        {
+          "start": 774.2999997138977,
+          "duration": 383
+        },
+        {
+          "start": 1219.2999997138977,
+          "duration": 540
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1788,
+      "dcl": 1837,
+      "load": 1847.6999998092651,
+      "ttfb": 3.6999998092651367,
+      "htmlBytes": 5814,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 283.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 206
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 176
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 377.1000003814697
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 444.09999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 480.90000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 502.7999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 516.9000000953674
+        }
+      ],
+      "observationEnd": 3138.5999999046326,
+      "scriptMs": 43.092999999999996,
+      "taskMs": 1601.244,
+      "layoutMs": 450.041,
+      "styleMs": 303.634,
+      "layoutCount": 5,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "home",
+      "round": 6,
+      "lcp": 1776,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 175.59999990463257,
+          "duration": 97
+        },
+        {
+          "start": 586.5999999046326,
+          "duration": 860
+        },
+        {
+          "start": 1474.1999998092651,
+          "duration": 280
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1460,
+      "dcl": 1789.3999996185303,
+      "load": 1800.0999999046326,
+      "ttfb": 4.799999713897705,
+      "htmlBytes": 5772,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 277.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/index.min.css",
+          "type": "link",
+          "encoded": 2807,
+          "decoded": 10533,
+          "transfer": 3107,
+          "duration": 199.89999961853027
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 170.89999961853027
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 418.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 433.40000009536743
+        }
+      ],
+      "observationEnd": 3023,
+      "scriptMs": 27.862000000000002,
+      "taskMs": 1783.862,
+      "layoutMs": 740.8019999999999,
+      "styleMs": 217.325,
+      "layoutCount": 4,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "before",
+      "page": "article",
+      "round": 6,
+      "lcp": 2104,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 223.40000009536743,
+          "duration": 255
+        },
+        {
+          "start": 654.5,
+          "duration": 403
+        },
+        {
+          "start": 1126.3000001907349,
+          "duration": 949
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1064,
+      "dcl": 2268.4000000953674,
+      "load": 2281.800000190735,
+      "ttfb": 3.8000001907348633,
+      "htmlBytes": 7330,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 302.7000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 236.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 168.7000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 177.2000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/clipboard/clipboard.min.js",
+          "type": "script",
+          "encoded": 3209,
+          "decoded": 9160,
+          "transfer": 3509,
+          "duration": 434.59999990463257
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/dayjs.min.js",
+          "type": "script",
+          "encoded": 3044,
+          "decoded": 7161,
+          "transfer": 3344,
+          "duration": 454.80000019073486
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/locale/en.js",
+          "type": "script",
+          "encoded": 362,
+          "decoded": 546,
+          "transfer": 662,
+          "duration": 461.5
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/dayjs/plugin/localizedFormat.js",
+          "type": "script",
+          "encoded": 458,
+          "decoded": 807,
+          "transfer": 758,
+          "duration": 468.2000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 504.1000003814697
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1582,
+          "decoded": 4118,
+          "transfer": 1882,
+          "duration": 369.2000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16753,
+          "decoded": 47438,
+          "transfer": 17053,
+          "duration": 561.4000000953674
+        },
+        {
+          "url": "http://127.0.0.1:4184/before/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 515.9000000953674
+        }
+      ],
+      "observationEnd": 3619.800000190735,
+      "scriptMs": 77.77000000000001,
+      "taskMs": 2006.9669999999999,
+      "layoutMs": 732.09,
+      "styleMs": 270.543,
+      "layoutCount": 5,
+      "styleCount": 4,
+      "errors": [],
+      "external": [],
+      "bad": []
+    },
+    {
+      "variant": "after",
+      "page": "article",
+      "round": 6,
+      "lcp": 2216,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 167.89999961853027,
+          "duration": 326
+        },
+        {
+          "start": 787.5,
+          "duration": 263
+        },
+        {
+          "start": 1152.2999997138977,
+          "duration": 231
+        },
+        {
+          "start": 1430.5999999046326,
+          "duration": 758
+        },
+        {
+          "start": 2241.199999809265,
+          "duration": 69
+        }
+      ],
+      "lcpElement": "P:",
+      "fcp": 1388,
+      "dcl": 2298.7999997138977,
+      "load": 2307.8999996185303,
+      "ttfb": 10.099999904632568,
+      "htmlBytes": 7269,
+      "resources": [
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/common.min.css",
+          "type": "link",
+          "encoded": 18604,
+          "decoded": 97865,
+          "transfer": 18904,
+          "duration": 301
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/css/runtime/article.min.css",
+          "type": "link",
+          "encoded": 6322,
+          "decoded": 35152,
+          "transfer": 6622,
+          "duration": 239.10000038146973
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.css",
+          "type": "link",
+          "encoded": 531,
+          "decoded": 918,
+          "transfer": 831,
+          "duration": 169.7000002861023
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/dist/theme.min.js",
+          "type": "script",
+          "encoded": 1119,
+          "decoded": 2456,
+          "transfer": 1419,
+          "duration": 177.7999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/lib/tocbot/tocbot.min.js",
+          "type": "script",
+          "encoded": 4234,
+          "decoded": 12240,
+          "transfer": 4534,
+          "duration": 410.19999980926514
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/common.min.js",
+          "type": "script",
+          "encoded": 1419,
+          "decoded": 3692,
+          "transfer": 1719,
+          "duration": 467.40000009536743
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/js/runtime/article.min.js",
+          "type": "script",
+          "encoded": 16964,
+          "decoded": 47954,
+          "transfer": 17264,
+          "duration": 609.2999997138977
+        },
+        {
+          "url": "http://127.0.0.1:4184/after/assets/img/avatar-96.webp",
+          "type": "img",
+          "encoded": 3440,
+          "decoded": 3440,
+          "transfer": 3740,
+          "duration": 540.7000002861023
+        }
+      ],
+      "observationEnd": 3529.5,
+      "scriptMs": 91.954,
+      "taskMs": 1957.08,
+      "layoutMs": 444.34000000000003,
+      "styleMs": 700.148,
+      "layoutCount": 5,
+      "styleCount": 5,
+      "errors": [],
+      "external": [],
+      "bad": []
+    }
+  ],
+  "serverErrors": [],
+  "pairedComparisons": {
+    "home": {
+      "fcp": {
+        "afterFasterPairs": 3,
+        "totalPairs": 7,
+        "medianChangePercent": -11.604938271604937
+      },
+      "lcp": {
+        "afterFasterPairs": 2,
+        "totalPairs": 7,
+        "medianChangePercent": 9.629629629629633
+      },
+      "load": {
+        "afterFasterPairs": 3,
+        "totalPairs": 7,
+        "medianChangePercent": 7.175174002857609
+      },
+      "scriptMs": {
+        "afterFasterPairs": 6,
+        "totalPairs": 7,
+        "medianChangePercent": -44.51063829787234
+      }
+    },
+    "article": {
+      "fcp": {
+        "afterFasterPairs": 2,
+        "totalPairs": 7,
+        "medianChangePercent": 75.98566308243728
+      },
+      "lcp": {
+        "afterFasterPairs": 3,
+        "totalPairs": 7,
+        "medianChangePercent": -5.703422053231943
+      },
+      "load": {
+        "afterFasterPairs": 5,
+        "totalPairs": 7,
+        "medianChangePercent": -0.9099260352828931
+      },
+      "scriptMs": {
+        "afterFasterPairs": 6,
+        "totalPairs": 7,
+        "medianChangePercent": -23.074208687674226
+      }
+    }
+  },
+  "artifactSha256": {
+    "before": {
+      "index.html": "fb85f892ed7712443521eb187153e7694f0c650278f47c8af7fb575ddb7d05af",
+      "posts/write-prompts-like-assigning-tasks-to-an-intern/index.html": "22a254cc530d409ae81c4f8e0786d2183b7249d73b54d6413f582c12f0a815d5",
+      "assets/js/runtime/common.min.js": "578bddde72ebc7fd3fc9deee3f3c1b1ce59ea39dac1e7543c8c8414749147aa3",
+      "assets/js/runtime/article.min.js": "cf986add9a2a273f384ac91dac8ae8bfee48327e566b2c7c5f145a1daf02fe33"
+    },
+    "after": {
+      "index.html": "d5f38ab67f0f51bf0572cf3c01843510cc6f33cfafaecbce3abab0815c08b3b3",
+      "posts/write-prompts-like-assigning-tasks-to-an-intern/index.html": "da7c83f64c8e1e26ab7ae6a1d0e4bbc0c66d2a385f75a00ab628d4b19786f6dc",
+      "assets/js/runtime/common.min.js": "d60c60736a158356c55f183744ca9eb3a42581ad5158de93828d63c4dc475963",
+      "assets/js/runtime/article.min.js": "e04bc63cab62fee0ba73aa5ea089414699ce43bb1c1865f5cec0d677b01e1270"
+    }
+  }
+}
