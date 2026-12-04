@@ -287,7 +287,7 @@ test('归档无需日期库且搜索和主题切换正常', async ({ page, isMob
   await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
 });
 
-test('目录链接定位章节并恢复正文滚动', async ({ page, isMobile }) => {
+test('目录链接定位章节并恢复正文滚动', async ({ page, isMobile, browserName }) => {
   await openArticle(page);
   if (isMobile) {
     const popup = page.locator('#toc-popup');
@@ -317,7 +317,9 @@ test('目录链接定位章节并恢复正文滚动', async ({ page, isMobile })
 
   const before = await page.evaluate(() => window.scrollY);
   expect(before).toBeGreaterThan(0);
-  await page.mouse.wheel(0, -200);
+  // Mobile WebKit has no wheel input; use a native key to verify scrolling unlocks.
+  if (isMobile && browserName === 'webkit') await page.keyboard.press('PageUp');
+  else await page.mouse.wheel(0, -200);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(before);
 
   if (isMobile) {
@@ -510,20 +512,60 @@ test('代码复制写入剪贴板并显示成功图标', async ({ page, context 
   await expect(header.locator('i.fa-clipboard')).toBeVisible();
 });
 
-test('远处代码延后排版且可查找、复制、横向滚动和打印', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  const needle = 'DEFERRED_CODE_FIND_TARGET';
-  await page.addInitScript(() => {
-    window.skippedCodeBody = false;
-    document.addEventListener('contentvisibilityautostatechange', event => {
-      if (event.skipped && event.target.parentElement.id === 'deferred-code-fixture') window.skippedCodeBody = true;
-    }, true);
+test('手机目录浮栏出现和隐藏时正文不跳动', async ({ page, isMobile }) => {
+  test.skip(!isMobile, '手机目录浮栏');
+  await openArticle(page);
+  await page.evaluate(() => document.fonts.ready);
+  const before = await page.evaluate(() => ({
+    height: document.documentElement.scrollHeight,
+    heading: document.querySelector('article > .content > h2').getBoundingClientRect().top + scrollY
+  }));
+  await page.evaluate(() => {
+    const trigger = document.getElementById('toc-solo-trigger');
+    window.scrollTo({ top: trigger.getBoundingClientRect().bottom + scrollY, behavior: 'instant' });
   });
+  await expect(page.locator('#toc-bar')).not.toHaveClass(/invisible/);
+  const after = await page.evaluate(() => ({
+    height: document.documentElement.scrollHeight,
+    heading: document.querySelector('article > .content > h2').getBoundingClientRect().top + scrollY
+  }));
+  expect(after).toEqual(before);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(page.locator('#toc-bar')).toHaveClass(/invisible/);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(before.height);
+});
+
+test('滑过屏外 Markdown 时文章高度保持稳定', async ({ page }) => {
   await page.route('**/posts/write-prompts-like-assigning-tasks-to-an-intern/', async route => {
     const response = await route.fetch();
     const html = await response.text();
     const snippet = html.match(/<div class="language-markdown highlighter-rouge">[\s\S]*?<\/code><\/div><\/div>/)[0];
-    const farSnippet = snippet.replace('language-markdown highlighter-rouge', 'language-javascript highlighter-rouge" id="deferred-code-fixture')
+    const fixture = `${snippet}${snippet}<div style="height:4000px" aria-hidden="true"></div>${snippet}<p id="after-code-fixture">代码块后的正文</p>`;
+    await route.fulfill({ response, body: html.replace('<div class="content">', `<div class="content">${fixture}`) });
+  });
+  await openArticle(page);
+  await page.evaluate(() => document.fonts.ready);
+  const heights = await page.evaluate(async () => {
+    const heights = [document.documentElement.scrollHeight];
+    const end = heights[0] - innerHeight;
+    for (let y = 0; y <= end; y += 240) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      heights.push(document.documentElement.scrollHeight);
+    }
+    return heights;
+  });
+  expect(Math.max(...heights) - Math.min(...heights), '滚动不应触发代码块占位高度替换').toBeLessThanOrEqual(1);
+});
+
+test('屏外代码立即排版且可查找、复制、横向滚动和打印', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const needle = 'DEFERRED_CODE_FIND_TARGET';
+  await page.route('**/posts/write-prompts-like-assigning-tasks-to-an-intern/', async route => {
+    const response = await route.fetch();
+    const html = await response.text();
+    const snippet = html.match(/<div class="language-markdown highlighter-rouge">[\s\S]*?<\/code><\/div><\/div>/)[0];
+    const farSnippet = snippet.replace('language-markdown highlighter-rouge', 'language-javascript highlighter-rouge')
       .replace('<td class="rouge-code"><pre>', `<td class="rouge-code"><pre>${needle}\n${'x'.repeat(500)}\n`);
     const fixture = `${snippet}${snippet}<div style="height:6000px" aria-hidden="true"></div>${farSnippet}`;
     await route.fulfill({ response, body: html.replace('<div class="content">', `<div class="content">${fixture}`) });
@@ -534,7 +576,7 @@ test('远处代码延后排版且可查找、复制、横向滚动和打印', as
   const far = blocks.nth(2).locator('.highlight');
   await expect(first).toHaveCSS('content-visibility', 'visible');
   await expect(blocks.nth(1).locator('.highlight')).toHaveCSS('content-visibility', 'visible');
-  await expect.poll(() => page.evaluate(() => window.skippedCodeBody)).toBe(true);
+  await expect(far).toHaveCSS('content-visibility', 'visible');
   expect(await page.evaluate(text => window.find(text), needle)).toBe(true);
   await expect.poll(() => page.evaluate(() => window.getSelection().toString())).toBe(needle);
   await expect(far.locator('.rouge-gutter')).toBeVisible();

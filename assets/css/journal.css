@@ -96,7 +96,8 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 .bo-post-taxonomy .post-tag { margin: 0; }
 .bo-post article[data-toc] > .content { border-top: 1px solid var(--bo-post-rule); border-bottom: 1px solid var(--bo-post-rule); margin-top: 22px; margin-bottom: 24px; padding-top: 8px; padding-bottom: 24px; }
 .bo-post article[data-toc] > .content > h2:first-child { margin-top: 24px; }
-.bo-post #toc-bar.invisible { display: none !important; }
+/* Keep the sticky bar's footprint unchanged when the trigger leaves the screen. */
+.bo-post #toc-bar { margin-bottom: -3rem; }
 .bo-post #toc-solo-trigger { margin-top: 16px; min-height: 44px; }
 .bo-post #toc-wrapper { top: 88px; }
 .bo-post #toc-wrapper .toc-link { color: var(--text-muted-color); }
