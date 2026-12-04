@@ -3,7 +3,9 @@
 <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
 <script defer src="{{ '/assets/js/theme-toggle.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/sidebar-navigation.js' | relative_url }}"></script>
-<link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
 {% if page.layout == 'post' %}
 <script defer src="{{ '/assets/js/toc-navigation.js' | relative_url }}"></script>
+{% endif %}
+{% if page.layout == 'categories' %}
+<script defer src="{{ '/assets/js/topics-toggle.js' | relative_url }}"></script>
 {% endif %}

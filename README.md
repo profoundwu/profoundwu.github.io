@@ -98,6 +98,11 @@ PR 和正式部署前均执行同一套检查，失败会阻止发布。失败�
 - `assets/css/journal.css`：页面容器、导航、首页、文章外框及其桌面与手机布局。
 - `_layouts/home.html`：首页横幅、空状态和文章列表，保留每页 5 篇的分页。
 - `_includes/topbar.html`：顶部导航与搜索。
+- `assets/css/icons.css`：轻量 SVG 图标，保留 Chirpy 的图标类名以兼容交互。
+- `_includes/head.html`、`_includes/js-selector.html`：基于 Chirpy 7.6 的资源入口覆写；主题升级时对照上游检查。图片灯箱只在含图片的页面加载。
+- `_includes/search-loader.html`：首次聚焦搜索时读取索引，包含加载、失败重试和无结果反馈。
+- `_layouts/categories.html`、`_data/topics.yml`：专题折叠列表与可选简介，点击整行展开全部文章；`assets/js/topics-toggle.js` 提供可中断动画，无脚本时保留原生展开功能。
+- `docs/design-review/index.html`：本轮同尺寸的修改前后截图与资源对比，不发布到正式站点。
 - `_includes/related-posts.html`：合并相关文章与相邻文章，去重后最多 5 条。
 - `_includes/sidebar.html`：侧栏。
 - `assets/js/toc-navigation.js`：统一目录弹窗的安全打开、章节跳转、滚动恢复和高亮清理。Chirpy 继续负责目录生成、关闭按钮、Escape 和断点切换；与主题内部状态的适配集中在该文件内。

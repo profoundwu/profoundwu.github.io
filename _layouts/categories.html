@@ -1,0 +1,27 @@
+---
+layout: page
+---
+{% assign sorted_categories = site.categories | sort %}
+<div class="bo-topics">
+  {% for category in sorted_categories %}
+    {% assign category_name = category | first %}
+    {% assign posts = category | last | where_exp: 'post', 'post.hidden != true' %}
+    {% if posts.size == 0 %}{% continue %}{% endif %}
+    <details class="bo-topic">
+      <summary class="bo-topic-header">
+        <i class="far fa-folder fa-fw" aria-hidden="true"></i>
+        <span class="bo-topic-name">{{ category_name | escape }}</span>
+        <span class="bo-topic-count">{{ posts.size }} 篇文章</span>
+        <svg class="bo-topic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </summary>
+      <div class="bo-topic-panel">
+        {% if site.data.topics[category_name] %}<p class="bo-topic-description">{{ site.data.topics[category_name] | escape }}</p>{% endif %}
+        <ul class="bo-topic-posts">
+          {% for post in posts %}
+            <li><a href="{{ post.url | relative_url }}"><span>{{ post.title | escape }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y/%m/%d' }}</time></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </details>
+  {% endfor %}
+</div>

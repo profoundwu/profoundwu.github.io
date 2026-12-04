@@ -19,29 +19,76 @@
 <script>
   {% comment %} Note: dependent library will be loaded in `js-selector.html` {% endcomment %}
   document.addEventListener('DOMContentLoaded', () => {
-    SimpleJekyllSearch({
-      searchInput: document.getElementById('search-input'),
-      resultsContainer: document.getElementById('search-results'),
-      json: '{{ '/assets/js/data/search.json' | relative_url }}',
-      searchResultTemplate: '{{ result_elem | strip_newlines }}',
-      noResultsText: '',
-      templateMiddleware: function(prop, value, template) {
-        if (prop === 'categories') {
-          if (value === '') {
-            return `${value}`;
-          } else {
-            return `<div class="me-sm-4"><i class="far fa-folder fa-fw"></i>${value}</div>`;
-          }
-        }
+    const input = document.getElementById('search-input');
+    const results = document.getElementById('search-results');
+    let pending;
+    let search;
+    let failed = false;
+    const status = message => {
+      if (input.value.trim()) results.innerHTML = `<p class="bo-search-status" role="status">${message}</p>`;
+    };
+    const showFailure = () => status('搜索暂时不可用。<button type="button" class="bo-search-reset" data-search-retry>重新加载</button>');
+    async function initialize() {
+      if (search) return;
+      if (pending) return pending;
+      failed = false;
+      results.setAttribute('aria-busy', 'true');
+      status('正在加载文章索引…');
+      pending = (async () => {
+        try {
+          const response = await fetch('{{ '/assets/js/data/search.json' | relative_url }}');
+          if (!response.ok) throw new Error('Search index unavailable');
+          const index = await response.json();
+          search = SimpleJekyllSearch({
+            searchInput: document.getElementById('search-input'),
+            resultsContainer: document.getElementById('search-results'),
+            json: index,
+            searchResultTemplate: {{ result_elem | strip_newlines | jsonify }},
+            noResultsText: '<div class="bo-search-status"><p role="status">没有找到相关文章，试试其他关键词。</p><button type="button" class="bo-search-reset" data-search-clear>清空搜索</button></div>',
+            templateMiddleware: function(prop, value, template) {
+              if (prop === 'categories') {
+                if (value === '') {
+                  return `${value}`;
+                } else {
+                  return `<div class="me-sm-4"><i class="far fa-folder fa-fw"></i>${value}</div>`;
+                }
+              }
 
-        if (prop === 'tags') {
-          if (value === '') {
-            return `${value}`;
-          } else {
-            return `<div><i class="fa fa-tag fa-fw"></i>${value}</div>`;
-          }
+              if (prop === 'tags') {
+                if (value === '') {
+                  return `${value}`;
+                } else {
+                  return `<div><i class="fa fa-tag fa-fw"></i>${value}</div>`;
+                }
+              }
+            }
+          });
+          results.innerHTML = '';
+          search.search(input.value);
+        } catch {
+          failed = true;
+          showFailure();
+        } finally {
+          results.setAttribute('aria-busy', 'false');
+          pending = null;
         }
+      })();
+      return pending;
+    }
+    input.addEventListener('focus', initialize);
+    input.addEventListener('input', () => {
+      if (!input.value.trim()) results.innerHTML = '';
+      else if (!search) {
+        if (failed) showFailure();
+        else { status('正在加载文章索引…'); initialize(); }
       }
+    });
+    results.addEventListener('click', event => {
+      if (event.target.closest('[data-search-clear]')) {
+        input.value = '';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.focus();
+      } else if (event.target.closest('[data-search-retry]')) initialize();
     });
   });
 </script>

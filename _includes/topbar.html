@@ -5,7 +5,14 @@
     id="topbar"
     class="d-flex align-items-center justify-content-between px-lg-3 h-100"
   >
-    <a class="bo-header-brand" href="{{ '/' | relative_url }}"><img src="{{ site.avatar | relative_url }}" width="48" height="48" alt=""><span>吴博的网络日志</span></a>
+    <a class="bo-header-brand" href="{{ '/' | relative_url }}">
+      <img src="{{ site.avatar | relative_url }}"
+        {% if site.avatar == '/assets/img/avatar-192.webp' %}
+          srcset="{{ '/assets/img/avatar-96.webp' | relative_url }} 96w, {{ '/assets/img/avatar-192.webp' | relative_url }} 192w" sizes="48px"
+        {% endif %}
+        width="48" height="48" alt="">
+      <span>吴博的网络日志</span>
+    </a>
     <nav class="bo-header-nav" aria-label="主导航">
       <a href="{{ '/' | relative_url }}" {% if page.layout == 'home' or page.layout == 'post' %}aria-current="page"{% endif %}>文章</a>
       <a href="{{ '/categories/' | relative_url }}" {% if page.layout == 'categories' or page.layout == 'category' %}aria-current="page"{% endif %}>专题</a>

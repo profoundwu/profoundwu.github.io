@@ -129,7 +129,9 @@ test('搜索文章后可以返回首页列表', async ({ page, isMobile }) => {
   await input.fill(title.slice(0, 8));
   await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
   await input.fill('不存在的测试条目xyz');
-  await expect(page.locator('#search-results')).toBeEmpty();
+  await expect(page.locator('#search-results')).toContainText('没有找到相关文章');
+  await page.getByRole('button', { name: '清空搜索', exact: true }).click();
+  await expect(input).toHaveValue('');
   await input.fill(title.slice(0, 8));
   await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
   if (isMobile) await page.locator('#search-cancel').click();
@@ -203,3 +205,74 @@ test('返回顶部按钮将长文章滚回开头', async ({ page }) => {
   await button.click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+
+test('首屏避免图标字体和搜索索引，搜索失败后可以重试', async ({ page, isMobile }) => {
+  const requested = [];
+  page.on('request', request => requested.push(new URL(request.url()).pathname));
+  let indexRequests = 0;
+  await page.route('**/assets/js/data/search.json', route => {
+    indexRequests++;
+    return indexRequests === 1
+      ? route.fulfill({ status: 503, body: 'Unavailable' })
+      : route.continue();
+  });
+  await page.goto('./');
+  expect(requested.some(path => /search\.json|\.woff2?$/.test(path))).toBe(false);
+  await expect(page.locator('meta[name="viewport"]')).not.toHaveAttribute('content', /user-scalable=no/);
+  const title = await page.locator('.bo-post-link h3').first().innerText();
+  if (isMobile) await page.getByRole('button', { name: '打开搜索' }).click();
+  await page.getByRole('searchbox', { name: '搜索文章' }).fill(title.slice(0, 8));
+  await page.getByRole('button', { name: '重新加载', exact: true }).click();
+  await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
+  expect(indexRequests).toBe(2);
+});
+
+
+test('代码复制写入剪贴板并显示成功图标', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await openArticle(page);
+  const header = page.locator('article[data-toc] .code-header').first();
+  const code = header.locator('xpath=following-sibling::*').locator('.rouge-code').first();
+  const expected = (await code.innerText()).trim();
+  await header.getByRole('button', { name: 'copy', exact: true }).click();
+  await expect(header.locator('i.fa-check')).toBeVisible();
+  await expect.poll(() => page.evaluate(async () => (await navigator.clipboard.readText()).trim())).toBe(expected);
+});
+
+
+for (const motion of ['reduce', 'no-preference']) {
+  test(`专题展开收起、键盘与连续点击，动画偏好 ${motion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.goto('categories/');
+    const topic = page.locator('.bo-topic').first();
+    const summary = topic.locator('summary');
+    const panel = topic.locator('.bo-topic-panel');
+    await expect(topic).not.toHaveAttribute('open');
+    await expect(panel.getByRole('link').first()).not.toBeVisible();
+    // Only the test DOM gets a second topic, to verify normal-flow displacement.
+    await topic.evaluate(element => element.after(element.cloneNode(true)));
+    const next = page.locator('.bo-topic').nth(1);
+    const before = await next.evaluate(element => element.getBoundingClientRect().top);
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(panel.getByRole('link').first()).toBeVisible();
+    await expect.poll(() => topic.evaluate(element => element.getAnimations().length)).toBe(0);
+    const after = await next.evaluate(element => element.getBoundingClientRect().top);
+    expect(after - before).toBeGreaterThan(50);
+    await expect(panel).not.toHaveAttribute('inert');
+    await page.keyboard.press('Space');
+    await expect(topic).not.toHaveAttribute('open');
+    await expect(panel).toHaveAttribute('inert', '');
+    expect(await next.evaluate(element => element.getBoundingClientRect().top)).toBeCloseTo(before, 0);
+    // Interrupted transitions must use the current height and settle on the last intent.
+    await summary.evaluate(element => { for (let i = 0; i < 5; i++) element.click(); });
+    await expect.poll(() => topic.evaluate(element => element.getAnimations().length)).toBe(0);
+    await expect(topic).toHaveAttribute('open', '');
+    await expect(panel.getByRole('link').first()).toBeVisible();
+    await summary.click();
+    await expect(topic).not.toHaveAttribute('open');
+    await page.reload();
+    await expect(page.locator('.bo-topic').first()).not.toHaveAttribute('open');
+  });
+}
