@@ -1,0 +1,91 @@
+{
+  "bytes": 742952,
+  "firstArticleTop": 534,
+  "heroHeight": 320,
+  "requests": [
+    {
+      "bytes": 108871,
+      "path": "/assets/css/jekyll-theme-chirpy.css"
+    },
+    {
+      "bytes": 1434,
+      "path": "/assets/lib/fonts/main.css"
+    },
+    {
+      "bytes": 75736,
+      "path": "/assets/lib/fontawesome-free/css/all.min.css"
+    },
+    {
+      "bytes": 409,
+      "path": "/assets/lib/loading-attribute-polyfill/loading-attribute-polyfill.min.css"
+    },
+    {
+      "bytes": 2456,
+      "path": "/assets/js/dist/theme.min.js"
+    },
+    {
+      "bytes": 4379,
+      "path": "/assets/lib/simple-jekyll-search/simple-jekyll-search.min.js"
+    },
+    {
+      "bytes": 3042,
+      "path": "/assets/lib/loading-attribute-polyfill/loading-attribute-polyfill.umd.min.js"
+    },
+    {
+      "bytes": 7161,
+      "path": "/assets/lib/dayjs/dayjs.min.js"
+    },
+    {
+      "bytes": 546,
+      "path": "/assets/lib/dayjs/locale/en.js"
+    },
+    {
+      "bytes": 1422,
+      "path": "/assets/lib/dayjs/plugin/relativeTime.js"
+    },
+    {
+      "bytes": 807,
+      "path": "/assets/lib/dayjs/plugin/localizedFormat.js"
+    },
+    {
+      "bytes": 59864,
+      "path": "/assets/js/dist/home.min.js"
+    },
+    {
+      "bytes": 6295,
+      "path": "/assets/css/themes.css"
+    },
+    {
+      "bytes": 3628,
+      "path": "/assets/css/light-air.css"
+    },
+    {
+      "bytes": 20560,
+      "path": "/assets/css/journal.css"
+    },
+    {
+      "bytes": 1378,
+      "path": "/assets/js/theme-toggle.js"
+    },
+    {
+      "bytes": 207516,
+      "path": "/assets/img/starship.jpg"
+    },
+    {
+      "bytes": 2435,
+      "path": "/assets/js/sidebar-navigation.js"
+    },
+    {
+      "bytes": 114740,
+      "path": "/assets/lib/fontawesome-free/webfonts/fa-solid-900.woff2"
+    },
+    {
+      "bytes": 110088,
+      "path": "/assets/lib/fontawesome-free/webfonts/fa-brands-400.woff2"
+    },
+    {
+      "bytes": 10185,
+      "path": "/assets/js/data/search.json"
+    }
+  ]
+}
