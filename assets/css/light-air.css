@@ -1,6 +1,7 @@
 /* Shared typography, reading and TOC styles. Page layout lives in journal.css. */
 :root{
  --bo-font-sans:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;
+ --bo-font-reading:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
  --bs-body-font-family:var(--bo-font-sans);
 }
 body{font-family:var(--bo-font-sans)}
@@ -30,11 +31,17 @@ article[data-toc]>header h1,article[data-toc] .content :is(h1,h2,h3,h4,h5,h6){co
 article[data-toc] .content a:not(.anchor):not(.img-link){color:var(--bo-post-link)}
 article[data-toc] .content a:not(.anchor):not(.img-link):hover{color:var(--bo-post-link-hover)!important;border-bottom-color:var(--bo-post-link)}
 
-/* System typography with larger article text, using the reader's installed fonts. */
-article[data-toc]>header h1{font-weight:650}
-article[data-toc]>.content{font-size:18px;font-weight:400;line-height:1.85}
-article[data-toc]>.content :is(h1,h2,h3,h4,h5,h6){font-weight:600;line-height:1.5}
-@media(max-width:575px){article[data-toc]>.content{font-size:17px;line-height:1.9}}
+/* Chinese reading measure and rhythm, using the reader's installed fonts. */
+article[data-toc]>header,article[data-toc]>.content{max-width:740px;margin-inline:auto}
+article[data-toc]>header h1{font-weight:600;letter-spacing:0;text-wrap:balance}
+article[data-toc]>.content{font-family:var(--bo-font-reading);font-size:18px;font-weight:400;line-height:1.85;letter-spacing:0;text-align:start;overflow-wrap:break-word}
+article[data-toc]>.content p{margin-block:0 1.1em;text-wrap:pretty}
+article[data-toc]>.content :is(h1,h2,h3,h4,h5,h6){font-weight:600;line-height:1.55;letter-spacing:0;text-wrap:pretty}
+article[data-toc]>.content h2{font-size:25px;margin-block:1.9em .75em}
+article[data-toc]>.content h3{font-size:20px;margin-block:1.5em .65em}
+article[data-toc]>.content strong{font-weight:600}
+article[data-toc]>.content blockquote{font-family:var(--bo-font-reading);line-height:1.85}
+@media(max-width:575px){article[data-toc]>.content{font-size:17px}article[data-toc]>.content h2{font-size:23px}article[data-toc]>.content h3{font-size:19px}}
 
 /* Round the table viewport while keeping wide tables horizontally scrollable. */
 article[data-toc] .content .table-wrapper{border:1px solid var(--main-border-color);border-radius:12px;overflow-x:auto}
