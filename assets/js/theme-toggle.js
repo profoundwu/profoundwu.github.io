@@ -1,3 +1,5 @@
+import { playThemeSound } from './theme-sound.js';
+
 /* Use Chirpy's theme state so syntax highlighting and theme-aware widgets stay in sync. */
 (() => {
   const button = document.getElementById('bo-theme-toggle');
@@ -31,7 +33,11 @@
     }
     sync();
   }
-  button.addEventListener('click', () => apply(root.dataset.bsTheme === 'dark' ? 'light' : 'dark'));
+  button.addEventListener('click', event => {
+    const mode = root.dataset.bsTheme === 'dark' ? 'light' : 'dark';
+    apply(mode);
+    if (event.isTrusted) playThemeSound(mode);
+  });
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-bs-theme'] });
   window.addEventListener('storage', event => {
     if (event.key === 'theme' && (event.newValue === 'light' || event.newValue === 'dark')) {
