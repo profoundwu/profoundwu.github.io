@@ -28,8 +28,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 article[data-toc]{--text-color:var(--bo-post-text);--heading-color:var(--bo-post-heading);--link-color:var(--bo-post-link);--link-underline-color:var(--bo-post-link-underline);--blockquote-text-color:var(--bo-post-quote)}
 article[data-toc] .content{color:var(--bo-post-text)}
 article[data-toc]>header h1,article[data-toc] .content :is(h1,h2,h3,h4,h5,h6){color:var(--bo-post-heading)}
-article[data-toc] .content a:not(.anchor):not(.img-link){color:var(--bo-post-link)}
-article[data-toc] .content a:not(.anchor):not(.img-link):hover{color:var(--bo-post-link-hover)!important;border-bottom-color:var(--bo-post-link)}
+article[data-toc] .content a[href]:not(.anchor):not(.img-link){color:inherit;border-bottom:0;text-decoration:underline solid var(--bo-post-link-underline) 2px;text-underline-offset:.2em;text-decoration-skip-ink:none}
+article[data-toc] .content a[href]:not(.anchor):not(.img-link):hover{color:inherit!important;border-bottom:0;text-decoration-color:transparent}
 
 /* Chinese reading measure and rhythm, using the reader's installed fonts. */
 article[data-toc]>header,article[data-toc]>.content{max-width:740px;margin-inline:auto}

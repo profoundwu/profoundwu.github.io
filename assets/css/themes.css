@@ -78,7 +78,7 @@
   --bo-post-description: #626575;
   --bo-post-link: #0066cc;
   --bo-post-link-hover: #0066cc;
-  --bo-post-link-underline: #0066cc33;
+  --bo-post-link-underline: #0ea5e9;
   --bo-post-quote: #1d1d1f;
   --bo-post-rule: #dcdce2;
   --bo-toc-hover-color: #526da5;
@@ -175,7 +175,7 @@
   --bo-post-description: var(--text-color);
   --bo-post-link: var(--link-color);
   --bo-post-link-hover: #c3d7ff;
-  --bo-post-link-underline: #5c7398;
+  --bo-post-link-underline: #38bdf8;
   --bo-post-quote: #b7c2d4;
   --bo-post-rule: var(--main-border-color);
   --bo-toc-hover-color: var(--link-color);
