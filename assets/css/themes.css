@@ -93,6 +93,10 @@
   --bo-toggle-hover-bg: #f1f4fa;
   --bo-toggle-hover-border: #a8b9d2;
   --bo-toggle-focus: #8eaddb;
+  --bo-sun-fill: #ffe6a3;
+  --bo-sun-stroke: #a57a2c;
+  --bo-moon-fill: #e7efff;
+  --bo-moon-stroke: #c8d7ed;
   --bo-art-document-bg: white;
   --bo-art-document-border: #dcdce8;
   --bo-art-document-lines: #d9d8e6;

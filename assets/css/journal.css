@@ -104,12 +104,17 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 .bo-post article[data-toc] div[class^=language-] .code-header > span { justify-self: center; margin-left: 0; }
 /* Theme button. Chirpy owns the state; only icon visibility varies by mode. */
 .bo-site .bo-theme-toggle { display: inline-grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; margin-left: -12px; border: 1px solid var(--bo-toggle-border); border-radius: 50%; background: var(--bo-toggle-bg); color: var(--bo-toggle-color); cursor: pointer; }
-.bo-theme-toggle svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.bo-theme-toggle .bo-theme-moon { display: none; }
+.bo-theme-toggle svg { grid-area: 1 / 1; width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform-origin: center; transition: transform .26s cubic-bezier(.16,1,.3,1), opacity .18s ease; }
+.bo-theme-toggle .bo-theme-sun { color: var(--bo-sun-stroke); opacity: 1; transform: rotate(0) scale(1); }
+.bo-theme-sun circle { fill: var(--bo-sun-fill); }
+.bo-theme-toggle .bo-theme-moon { color: var(--bo-moon-stroke); fill: var(--bo-moon-fill); opacity: 0; transform: rotate(-24deg) scale(.8); }
 .bo-theme-toggle:hover { background: var(--bo-toggle-hover-bg); border-color: var(--bo-toggle-hover-border); }
 .bo-theme-toggle:focus-visible { outline: 3px solid var(--bo-toggle-focus); outline-offset: 3px; }
-:root[data-bs-theme="dark"] .bo-theme-sun { display: none; }
-:root[data-bs-theme="dark"] .bo-theme-moon { display: block; }
+:root[data-bs-theme="dark"] .bo-theme-sun { opacity: 0; transform: rotate(24deg) scale(.8); }
+:root[data-bs-theme="dark"] .bo-theme-moon { opacity: 1; transform: rotate(0) scale(1); }
+@media(prefers-reduced-motion:reduce) {
+  .bo-theme-toggle svg { transform: none !important; transition: opacity .12s ease !important; }
+}
 .bo-hero-art .bo-art-document { fill: var(--bo-art-document-bg); stroke: var(--bo-art-document-border); }
 .bo-hero-art .bo-art-document-lines { stroke: var(--bo-art-document-lines); }
 .bo-hero-art #hero-dot-pattern circle { fill: var(--bo-art-dots); }
