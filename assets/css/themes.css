@@ -193,3 +193,29 @@
   --bo-art-document-lines: #9ba8c2;
   --bo-art-dots: #71809d;
 }
+
+/* Colors for the compact mobile navigation rail. */
+:root,:root[data-bs-theme="light"] {
+  --bo-rail-bg: #f7f9ff;
+  --bo-rail-close-color: #d83f49;
+  --bo-rail-close-hover: #ffebee;
+  --bo-rail-avatar-ring: #fff;
+  --bo-rail-avatar-gradient: linear-gradient(135deg,#245cce 8%,#77a6ef 55%,#d4e8ff 100%);
+  --bo-rail-rss-icon: linear-gradient(150deg,#ef84b5,#ce3b80);
+  --bo-rail-home-icon: linear-gradient(150deg,#61afff,#2563db);
+  --bo-rail-topics-icon: linear-gradient(150deg,#b399ff,#7546d4);
+  --bo-rail-archives-icon: linear-gradient(150deg,#ffbf52,#e07613);
+  --bo-rail-github-icon: linear-gradient(150deg,#687896,#35415b);
+}
+:root[data-bs-theme="dark"] {
+  --bo-rail-bg: #151d2b;
+  --bo-rail-close-color: #ff7882;
+  --bo-rail-close-hover: #392633;
+  --bo-rail-avatar-ring: #23324a;
+  --bo-rail-avatar-gradient: linear-gradient(135deg,#456bd0 8%,#83b1f2 55%,#cce5ff 100%);
+  --bo-rail-rss-icon: linear-gradient(150deg,#ffabd2,#ee71ac);
+  --bo-rail-home-icon: linear-gradient(150deg,#a0d4ff,#5f9eff);
+  --bo-rail-topics-icon: linear-gradient(150deg,#d6bfff,#ad8aff);
+  --bo-rail-archives-icon: linear-gradient(150deg,#ffe0a0,#ffad4c);
+  --bo-rail-github-icon: linear-gradient(150deg,#d7e1f4,#9eafd0);
+}

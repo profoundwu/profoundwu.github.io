@@ -14,7 +14,7 @@
       <span>吴博的网络日志</span>
     </a>
     <nav class="bo-header-nav" aria-label="主导航">
-      <a href="{{ '/' | relative_url }}" {% if page.layout == 'home' or page.layout == 'post' %}aria-current="page"{% endif %}>文章</a>
+      <a href="{{ '/' | relative_url }}" {% if page.layout == 'home' %}aria-current="page"{% endif %}>首页</a>
       <a href="{{ '/categories/' | relative_url }}" {% if page.layout == 'categories' or page.layout == 'category' %}aria-current="page"{% endif %}>专题</a>
       <a href="{{ '/archives/' | relative_url }}" {% if page.layout == 'archives' %}aria-current="page"{% endif %}>归档</a>
     </nav>

@@ -1,29 +1,24 @@
 <!-- The Side Bar -->
 
 <aside aria-label="主导航" id="sidebar" class="d-flex flex-column align-items-end" inert aria-hidden="true">
-  <button type="button" class="bo-sidebar-close" aria-label="关闭导航">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-  </button>
   <header class="profile-wrapper">
-    <a class="bo-brand" href="{{ '/' | relative_url }}">吴博的网络日志</a>
-    <a href="{{ '/' | relative_url }}" id="avatar" class="rounded-circle">
+    <a href="{{ '/' | relative_url }}" id="avatar" class="rounded-circle" aria-label="返回首页">
       {%- if site.avatar != empty and site.avatar -%}
         {%- capture avatar_url -%}
           {% include media-url.html src=site.avatar %}
         {%- endcapture -%}
-        <img src="{{- avatar_url -}}" width="112" height="112" alt="SpaceX 星舰" onerror="this.style.display='none'">
+        <img src="{{- avatar_url -}}" width="44" height="44" alt="" onerror="this.style.display='none'">
       {%- endif -%}
     </a>
 
-    <p class="site-subtitle mb-0">{{ site.tagline }}</p>
   </header>
   <!-- .profile-wrapper -->
 
   <nav class="flex-column flex-grow-1 w-100 ps-0">
     <ul class="nav">
-      <li class="nav-item{% if page.layout == 'home' or page.layout == 'post' %} active{% endif %}"><a href="{{ '/' | relative_url }}" class="nav-link"><i class="fa-fw fas fa-home" aria-hidden="true"></i><span>文章</span></a></li>
-      <li class="nav-item{% if page.layout == 'categories' or page.layout == 'category' %} active{% endif %}"><a href="{{ '/categories/' | relative_url }}" class="nav-link"><i class="fa-fw fas fa-stream" aria-hidden="true"></i><span>专题</span></a></li>
-      <li class="nav-item{% if page.layout == 'archives' %} active{% endif %}"><a href="{{ '/archives/' | relative_url }}" class="nav-link"><i class="fa-fw fas fa-archive" aria-hidden="true"></i><span>归档</span></a></li>
+      <li class="nav-item{% if page.layout == 'home' %} active{% endif %}"><a href="{{ '/' | relative_url }}" class="nav-link bo-nav-home" aria-label="首页" title="首页"><i class="fa-fw fas fa-home" aria-hidden="true"></i></a></li>
+      <li class="nav-item{% if page.layout == 'categories' or page.layout == 'category' %} active{% endif %}"><a href="{{ '/categories/' | relative_url }}" class="nav-link bo-nav-topics" aria-label="专题" title="专题"><i class="fa-fw fas fa-stream" aria-hidden="true"></i></a></li>
+      <li class="nav-item{% if page.layout == 'archives' %} active{% endif %}"><a href="{{ '/archives/' | relative_url }}" class="nav-link bo-nav-archives" aria-label="归档" title="归档"><i class="fa-fw fas fa-archive" aria-hidden="true"></i></a></li>
     </ul>
   </nav>
 
@@ -90,5 +85,8 @@
     {% endfor %}
   </div>
   <!-- .sidebar-bottom -->
+  <button type="button" class="bo-sidebar-close" aria-label="关闭导航">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
 </aside>
 <!-- #sidebar -->

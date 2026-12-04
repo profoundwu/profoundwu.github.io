@@ -37,6 +37,10 @@ test('手机导航管理隐藏状态、焦点、关闭和桌面切换', async ({
   await trigger.click();
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   await expect(close).toBeFocused();
+  await expect(sidebar).toHaveCSS('width', '80px');
+  await expect(sidebar.locator('.bo-brand,.site-subtitle')).toHaveCount(0);
+  await expect(sidebar.locator('#avatar')).toHaveCSS('width', '44px');
+  await expect(sidebar.getByRole('link', { name: '首页', exact: true })).toBeVisible();
   await page.keyboard.press('Shift+Tab');
   await expect(sidebar.getByRole('link', { name: 'rss', exact: true })).toBeFocused();
   await page.keyboard.press('Tab');
@@ -103,7 +107,7 @@ test('主题先跟随系统，手动选择后跨刷新和文章导航保留', as
 });
 
 for (const mode of ['light', 'dark']) {
-  test(`${mode} 模式的首页、手机签名和正文配色正确`, async ({ page, isMobile }) => {
+  test(`${mode} 模式的首页、手机导航和正文配色正确`, async ({ page, isMobile }) => {
     const dark = mode === 'dark';
     await page.emulateMedia({ colorScheme: mode });
     await page.goto('./');
@@ -111,7 +115,7 @@ for (const mode of ['light', 'dark']) {
     await expect(page.locator('.bo-hero h1')).toHaveCSS('color', dark ? 'rgb(240, 243, 248)' : 'rgb(48, 49, 57)');
     if (isMobile) {
       await page.getByRole('button', { name: '打开导航' }).click();
-      await expect(page.locator('#sidebar .site-subtitle')).toHaveCSS('color', dark ? 'rgb(163, 174, 192)' : 'rgb(98, 101, 117)');
+      await expect(page.locator('#sidebar')).toHaveCSS('background-color', dark ? 'rgb(21, 29, 43)' : 'rgb(247, 249, 255)');
     }
 
     await openArticle(page);
