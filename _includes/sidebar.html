@@ -7,7 +7,11 @@
         {%- capture avatar_url -%}
           {% include media-url.html src=site.avatar %}
         {%- endcapture -%}
-        <img src="{{- avatar_url -}}" width="44" height="44" alt="" onerror="this.style.display='none'">
+        <img src="{{- avatar_url -}}"
+          {% if site.avatar == '/assets/img/avatar-192.webp' %}
+            srcset="{{ '/assets/img/avatar-96.webp' | relative_url }} 96w, {{ '/assets/img/avatar-192.webp' | relative_url }} 192w" sizes="48px"
+          {% endif %}
+          width="44" height="44" alt="" onerror="this.style.display='none'">
       {%- endif -%}
     </a>
 

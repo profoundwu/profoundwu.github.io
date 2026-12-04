@@ -1,0 +1,18 @@
+{% if page.image or page.content contains '<img' or page.content contains '<iframe' %}
+  <script>
+    (() => {
+      const needsImages = {% if page.image or page.content contains '<img' %}true{% else %}false{% endif %}
+        && !('loading' in HTMLImageElement.prototype);
+      const needsFrames = {% if page.content contains '<iframe' %}true{% else %}false{% endif %}
+        && !('loading' in HTMLIFrameElement.prototype);
+      if (!needsImages && !needsFrames) return;
+      const stylesheet = document.createElement('link');
+      stylesheet.rel = 'stylesheet';
+      stylesheet.href = {{ site.data.origin[type]['lazy-polyfill'].css | relative_url | jsonify }};
+      document.head.append(stylesheet);
+      const script = document.createElement('script');
+      script.src = {{ site.data.origin[type]['lazy-polyfill'].js | relative_url | jsonify }};
+      document.head.append(script);
+    })();
+  </script>
+{% endif %}

@@ -17,13 +17,34 @@
 {% endcapture %}
 
 <script>
-  {% comment %} Note: dependent library will be loaded in `js-selector.html` {% endcomment %}
   document.addEventListener('DOMContentLoaded', () => {
     const input = document.getElementById('search-input');
     const results = document.getElementById('search-results');
     let pending;
     let search;
     let failed = false;
+    let library;
+    function loadLibrary() {
+      if (typeof SimpleJekyllSearch === 'function') return Promise.resolve(SimpleJekyllSearch);
+      if (library) return library;
+      library = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = {{ site.data.origin[type].search.js | relative_url | jsonify }};
+        script.onload = () => {
+          if (typeof SimpleJekyllSearch === 'function') resolve(SimpleJekyllSearch);
+          else script.onerror();
+        };
+        script.onerror = () => {
+          script.remove();
+          reject(new Error('Search library unavailable'));
+        };
+        document.head.append(script);
+      }).catch(error => {
+        library = null;
+        throw error;
+      });
+      return library;
+    }
     const status = message => {
       if (input.value.trim()) results.innerHTML = `<p class="bo-search-status" role="status">${message}</p>`;
     };
@@ -36,10 +57,13 @@
       status('正在加载文章索引…');
       pending = (async () => {
         try {
-          const response = await fetch('{{ '/assets/js/data/search.json' | relative_url }}');
+          const [createSearch, response] = await Promise.all([
+            loadLibrary(),
+            fetch('{{ '/assets/js/data/search.json' | relative_url }}')
+          ]);
           if (!response.ok) throw new Error('Search index unavailable');
           const index = await response.json();
-          search = SimpleJekyllSearch({
+          search = createSearch({
             searchInput: document.getElementById('search-input'),
             resultsContainer: document.getElementById('search-results'),
             json: index,

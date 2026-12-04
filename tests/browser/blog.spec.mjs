@@ -175,6 +175,52 @@ test('搜索文章后可以返回首页列表', async ({ page, isMobile }) => {
   await expect(page.locator('.bo-post-link').first()).toBeVisible();
 });
 
+test('搜索库失败可重试且加载期间使用最新查询', async ({ page, isMobile }) => {
+  let requests = 0;
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route('**/simple-jekyll-search.min.js', async route => {
+    requests++;
+    if (requests === 1) await route.fulfill({ status: 503, body: '' });
+    else {
+      await gate;
+      await route.continue();
+    }
+  });
+  await page.goto('./');
+  const title = await page.locator('.bo-post-link h3').first().innerText();
+  expect(requests).toBe(0);
+  if (isMobile) await page.getByRole('button', { name: '打开搜索' }).click();
+  const input = page.getByRole('searchbox', { name: '搜索文章' });
+  await input.fill(title.slice(0, 2));
+  await expect(page.getByRole('button', { name: '重新加载', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: '重新加载', exact: true }).click();
+  await input.fill('不存在的中间查询');
+  await input.fill(title);
+  await input.blur();
+  await input.focus();
+  await expect.poll(() => requests).toBe(2);
+  release();
+  await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
+  expect(requests).toBe(2);
+});
+
+test('归档无需日期库且搜索和主题切换正常', async ({ page, isMobile }) => {
+  const requested = [];
+  page.on('request', request => requested.push(request.url()));
+  await page.goto('archives/');
+  await expect(page.locator('#archives .bo-archive-date').first()).toBeVisible();
+  expect(requested.some(url => /dayjs|simple-jekyll-search|loading-attribute-polyfill|\/misc\.min\.js/.test(url))).toBe(false);
+  const date = await page.locator('#archives .bo-archive-date').first().innerText();
+  const title = await page.locator('#archives li a').first().innerText();
+  await page.getByRole('button', { name: '切换为黑暗模式' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
+  await expect(page.locator('#archives .bo-archive-date').first()).toHaveText(date);
+  if (isMobile) await page.getByRole('button', { name: '打开搜索' }).click();
+  await page.getByRole('searchbox', { name: '搜索文章' }).fill(title);
+  await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
+});
+
 test('目录链接定位章节并恢复正文滚动', async ({ page, isMobile }) => {
   await openArticle(page);
   if (isMobile) {
@@ -295,7 +341,7 @@ test('首屏避免图标字体和搜索索引，搜索失败后可以重试', as
       : route.continue();
   });
   await page.goto('./');
-  expect(requested.some(path => /search\.json|\.woff2?$/.test(path))).toBe(false);
+  expect(requested.some(path => /search\.json|simple-jekyll-search|loading-attribute-polyfill|relativeTime|\.woff2?$/.test(path))).toBe(false);
   await expect(page.locator('meta[name="viewport"]')).not.toHaveAttribute('content', /user-scalable=no/);
   const title = await page.locator('.bo-post-link h3').first().innerText();
   if (isMobile) await page.getByRole('button', { name: '打开搜索' }).click();

@@ -2,13 +2,11 @@
 
 <!-- commons -->
 
-{% assign urls = site.data.origin[type].search.js %}
+{% assign urls = '' %}
 
 <!-- layout specified -->
 
 {% if page.layout == 'post' or page.layout == 'page' or page.layout == 'home' %}
-  {% assign urls = urls | append: ',' | append: site.data.origin[type]['lazy-polyfill'].js %}
-
   {% unless page.layout == 'home' %}
     <!-- Keep clipboard on article pages; load the lightbox only for images. -->
     {% if page.image or page.content contains '<img' %}
@@ -23,7 +21,6 @@
 
 {% if page.layout == 'home'
   or page.layout == 'post'
-  or page.layout == 'archives'
   or page.layout == 'category'
   or page.layout == 'tag'
 %}
@@ -35,8 +32,6 @@
     | append: ','
     | append: site.data.origin[type].dayjs.js.locale
     | replace: ':LOCALE', locale
-    | append: ','
-    | append: site.data.origin[type].dayjs.js.relativeTime
     | append: ','
     | append: site.data.origin[type].dayjs.js.localizedFormat
   %}
@@ -50,12 +45,15 @@
   {% assign urls = urls | append: ',' | append: site.data.origin[type].mermaid.js %}
 {% endif %}
 
+{% assign urls = urls | remove_first: ',' %}
 {% include jsdelivr-combine.html urls=urls %}
 
 {% case page.layout %}
   {% when 'home', 'categories', 'post', 'page' %}
     {% assign js = page.layout %}
-  {% when 'archives', 'category', 'tag' %}
+  {% when 'archives' %}
+    {% assign js = 'commons' %}
+  {% when 'category', 'tag' %}
     {% assign js = 'misc' %}
   {% else %}
     {% assign js = 'commons' %}
