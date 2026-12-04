@@ -510,6 +510,43 @@ test('代码复制写入剪贴板并显示成功图标', async ({ page, context 
   await expect(header.locator('i.fa-clipboard')).toBeVisible();
 });
 
+test('远处代码延后排版且可查找、复制、横向滚动和打印', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const needle = 'DEFERRED_CODE_FIND_TARGET';
+  await page.addInitScript(() => {
+    window.skippedCodeBody = false;
+    document.addEventListener('contentvisibilityautostatechange', event => {
+      if (event.skipped && event.target.parentElement.id === 'deferred-code-fixture') window.skippedCodeBody = true;
+    }, true);
+  });
+  await page.route('**/posts/write-prompts-like-assigning-tasks-to-an-intern/', async route => {
+    const response = await route.fetch();
+    const html = await response.text();
+    const snippet = html.match(/<div class="language-markdown highlighter-rouge">[\s\S]*?<\/code><\/div><\/div>/)[0];
+    const farSnippet = snippet.replace('language-markdown highlighter-rouge', 'language-javascript highlighter-rouge" id="deferred-code-fixture')
+      .replace('<td class="rouge-code"><pre>', `<td class="rouge-code"><pre>${needle}\n${'x'.repeat(500)}\n`);
+    const fixture = `${snippet}${snippet}<div style="height:6000px" aria-hidden="true"></div>${farSnippet}`;
+    await route.fulfill({ response, body: html.replace('<div class="content">', `<div class="content">${fixture}`) });
+  });
+  await openArticle(page);
+  const blocks = page.locator('article > .content > .highlighter-rouge');
+  const first = blocks.nth(0).locator('.highlight');
+  const far = blocks.nth(2).locator('.highlight');
+  await expect(first).toHaveCSS('content-visibility', 'visible');
+  await expect(blocks.nth(1).locator('.highlight')).toHaveCSS('content-visibility', 'visible');
+  await expect.poll(() => page.evaluate(() => window.skippedCodeBody)).toBe(true);
+  expect(await page.evaluate(text => window.find(text), needle)).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.getSelection().toString())).toBe(needle);
+  await expect(far.locator('.rouge-gutter')).toBeVisible();
+  expect(await far.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const expected = await far.locator('.rouge-code').textContent();
+  await blocks.nth(2).getByRole('button', { name: 'copy', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(expected);
+  await page.emulateMedia({ media: 'print' });
+  await expect(far).toHaveCSS('content-visibility', 'visible');
+});
+
 test('文章日期提示和分享链接复制正常', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await openArticle(page);

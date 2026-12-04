@@ -44,3 +44,18 @@ article[data-toc] .content .table-wrapper tbody tr:last-child{border-bottom:0}
 /* Natural-language prompt examples should read without horizontal panning. */
 article[data-toc] .language-markdown .rouge-gutter{display:none}
 article[data-toc] .language-markdown .rouge-code pre{white-space:pre-wrap;overflow-wrap:anywhere;padding-inline:14px}
+
+/* Keep the first two snippets and all copy controls immediately available. Later
+   code bodies can skip off-screen layout while remaining searchable. */
+@supports (content-visibility:auto) and (contain-intrinsic-block-size:auto 24rem){
+ article[data-toc] .content>div.highlighter-rouge~div.highlighter-rouge~div.highlighter-rouge:not(.language-mermaid)>.highlight{
+  content-visibility:auto;
+  contain-intrinsic-block-size:auto 24rem;
+ }
+ @media print{
+  article[data-toc] .content>div.highlighter-rouge~div.highlighter-rouge~div.highlighter-rouge:not(.language-mermaid)>.highlight{
+   content-visibility:visible;
+   contain-intrinsic-block-size:none;
+  }
+ }
+}
