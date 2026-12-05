@@ -3,7 +3,7 @@ title: "《驾驭 AI 编程》读书笔记（一）：约束"
 date: "2026-12-05 09:48:00 +0800"
 description: "从任务准入判断和 CIVR 循环出发，整理如何通过隔离、拦截、恢复机制与项目规则，为 AI 编程代理划定工作边界。"
 categories: [AI 使用技巧]
-tags: [AI 编程, 读书笔记, Agent, AGENTS.md]
+tags: [AI 编程]
 toc: true
 ---
 
