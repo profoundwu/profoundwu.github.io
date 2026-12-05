@@ -175,7 +175,8 @@ for (const [name, route] of [
 
 async function openArticle(page) {
   await page.goto('./');
-  const link = page.locator('.bo-post-link').first();
+  // Media and code fixtures below target this article, regardless of publication order.
+  const link = page.locator('.bo-post-link[href$="/posts/write-prompts-like-assigning-tasks-to-an-intern/"]');
   const title = await link.locator('h3').innerText();
   await link.click();
   await expect(page.locator('article[data-toc] > header h1')).toHaveText(title);
