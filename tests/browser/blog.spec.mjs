@@ -276,6 +276,13 @@ test('归档无需日期库且搜索和主题切换正常', async ({ page, isMob
   page.on('request', request => requested.push(request.url()));
   await page.goto('archives/');
   await expect(page.locator('#archives .bo-archive-date').first()).toBeVisible();
+  for (const date of await page.locator('#archives .bo-archive-date').all()) {
+    await expect(date).toHaveText(/^\d{4}\/\d{2}\/\d{2}$/);
+    expect(await date.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+  }
+  const dateBox = await page.locator('#archives .bo-archive-date').first().boundingBox();
+  const titleBox = await page.locator('#archives li a').first().boundingBox();
+  expect(titleBox.x - dateBox.x - dateBox.width).toBeGreaterThanOrEqual(8);
   expect(requested.some(url => /dayjs|simple-jekyll-search|loading-attribute-polyfill|\/misc\.min\.js/.test(url))).toBe(false);
   const date = await page.locator('#archives .bo-archive-date').first().innerText();
   const title = await page.locator('#archives li a').first().innerText();

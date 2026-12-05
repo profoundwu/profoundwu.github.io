@@ -46,16 +46,16 @@
 .bo-site #sidebar .sidebar-bottom .fa-github { background: var(--bo-rail-github-icon); }
 .bo-site #sidebar .sidebar-bottom .fa-rss { background: var(--bo-rail-rss-icon); }
 .bo-site #topbar-wrapper { height: 88px; background: var(--bo-header-bg); border-bottom: 1px solid var(--bo-rule-color); }
-.bo-site #topbar { font-size: 12px; padding: 0 8px !important; gap: 32px; }
+.bo-site #topbar { font-size: 12px; padding: 0 8px !important; gap: 24px; }
 .bo-site #breadcrumb { display: none; }
 .bo-header-brand { display: flex; align-items: center; gap: 18px; font-size: 25px; font-weight: 650; white-space: nowrap; color: var(--bo-title-color); border: 0; }
 .bo-header-brand img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
-.bo-header-nav { display: flex; gap: 38px; margin-left: auto; align-items: center; }
+.bo-header-nav { display: flex; gap: 32px; margin-left: auto; align-items: center; }
 .bo-header-nav a { position: relative; isolation: isolate; font-size: 18px; line-height: 48px; color: var(--bo-title-color); border-bottom: 2px solid transparent; }
 .bo-header-nav a[aria-current] { color: var(--bo-nav-active-color); }
 .bo-header-nav a[aria-current]::before { content: ""; position: absolute; inset: 8px -12px; border-radius: 8px; background: var(--bo-nav-active-bg); z-index: -1; pointer-events: none; }
 .bo-header-nav a[aria-current]::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; border-radius: 3px; background: var(--bo-active-nav-border); pointer-events: none; }
-.bo-site #search { background: transparent; border: 0; border-left: 1px solid var(--bo-rule-color); border-radius: 0; width: 118px; padding: 0 0 0 24px; margin-left: 0 !important; gap: 9px; height: 28px; }
+.bo-site #search { background: transparent; border: 0; border-left: 1px solid var(--bo-soft-rule-color); border-radius: 0; width: 108px; max-width: none; padding: 0 0 0 20px; margin-left: 0 !important; margin-right: 0; gap: 8px; height: 24px; }
 .bo-site #search .fa-search { font-size: 18px; width: 20px; color: var(--bo-title-color); margin: 0; }
 .bo-site #search-input { padding: 0; font-size: 18px; color: var(--bo-title-color); min-width: 0; }
 .bo-site #search-input::placeholder { color: var(--bo-search-placeholder); }
@@ -124,7 +124,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 .bo-post article[data-toc] div[class^=language-] .code-header > button { width: 44px; height: 44px; margin: 0; }
 .bo-post article[data-toc] div[class^=language-] .code-header > button:focus-visible { outline: 2px solid var(--bo-focus-color); outline-offset: -4px; }
 /* Theme button. Chirpy owns the state; only icon visibility varies by mode. */
-.bo-site .bo-theme-toggle { display: inline-grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; margin-left: -12px; border: 1px solid var(--bo-toggle-border); border-radius: 50%; background: var(--bo-toggle-bg); color: var(--bo-toggle-color); cursor: pointer; }
+.bo-site .bo-theme-toggle { display: inline-grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; margin-left: 0; border: 1px solid var(--bo-toggle-border); border-radius: 50%; background: var(--bo-toggle-bg); color: var(--bo-toggle-color); cursor: pointer; }
 .bo-theme-toggle svg { grid-area: 1 / 1; width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform-origin: center; transition: transform .26s cubic-bezier(.16,1,.3,1), opacity .18s ease; }
 .bo-theme-toggle .bo-theme-sun { color: var(--bo-sun-stroke); opacity: 1; transform: rotate(0) scale(1); }
 .bo-theme-sun circle { fill: var(--bo-sun-fill); }
@@ -140,8 +140,11 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 .bo-hero-art .bo-art-document-lines { stroke: var(--bo-art-document-lines); }
 .bo-hero-art #hero-dot-pattern circle { fill: var(--bo-art-dots); }
 /* Anchor the year node to Chirpy's timeline, independent of year glyph widths. */
-.bo-site #archives .year::after { position: absolute; left: 75px; top: 18px; }
-.bo-site #archives .bo-archive-date { display: inline-block; width: 64px; color: var(--bo-meta-color); font-family: var(--bo-font-sans); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
+.bo-site #archives .year::after { position: absolute; left: 99px; top: 18px; }
+.bo-site #archives .year::before { left: 103px; }
+.bo-site #archives ul li::before { left: 101px; }
+.bo-site #archives a::before { left: 95px; }
+.bo-site #archives .bo-archive-date { display: inline-block; width: 88px; color: var(--bo-meta-color); font-family: var(--bo-font-sans); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
 :root .bo-site #archives ul li:nth-child(odd) { background-color: var(--bo-archive-row-bg); background-image: none; }
 
 @media(min-width:992px) {
@@ -240,12 +243,12 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-site :is(#page-category,#page-tag) ul > li > a { grid-column: 2; grid-row: 1; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.65; }
   .bo-site :is(#page-category,#page-tag) .dash { display: none; }
   .bo-site :is(#page-category,#page-tag) ul > li > time { grid-column: 2; grid-row: 2; }
-  .bo-site #archives ul li { position: relative; min-height: 50px; padding-left: 104px; white-space: normal; overflow: visible; line-height: 1.65; }
-  .bo-site #archives ul li::before { position: absolute; float: none; left: 77px; top: 0; height: 100%; }
+  .bo-site #archives ul li { position: relative; min-height: 50px; padding-left: 128px; white-space: normal; overflow: visible; line-height: 1.65; }
+  .bo-site #archives ul li::before { position: absolute; float: none; left: 101px; top: 0; height: 100%; }
   .bo-site #archives ul:last-child li:last-child::before { height: 25px; }
   .bo-site #archives .bo-archive-date { position: absolute; top: 12px; left: 0; line-height: 24px; }
   .bo-site #archives a { display: block; position: static; margin-left: 0; padding: 10px 0; overflow-wrap: anywhere; }
-  .bo-site #archives a::before { position: absolute; float: none; left: 75px; top: 21px; }
+  .bo-site #archives a::before { position: absolute; float: none; left: 99px; top: 21px; }
   .bo-site #related-posts.bo-related { padding: 24px 22px 0; }
   #related-posts .bo-post-link { padding-block: 20px; }
 }

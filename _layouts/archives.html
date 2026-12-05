@@ -1,6 +1,7 @@
 ---
 layout: page
 ---
+{% include lang.html %}
 
 <div id="archives" class="pl-xl-3">
   {% for post in site.posts %}
@@ -12,7 +13,7 @@ layout: page
       {% assign last_year = cur_year %}
     {% endif %}
     <li>
-      <time class="bo-archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m月%d日' }}</time>
+      {% include datetime.html date=post.date lang=lang class='bo-archive-date' %}
       <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
     </li>
     {% if forloop.last %}</ul>{% endif %}
