@@ -286,7 +286,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 .bo-topic-description { margin: 16px 0 0; color: var(--bo-summary-color); font-size: 15px; line-height: 1.8; }
 .bo-topic-posts { list-style: none; padding: 0; margin: 0; }
 .bo-topic-posts li + li { border-top: 1px solid var(--bo-soft-rule-color); }
-.bo-topics .bo-topic-posts a { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-block: 20px; border: 0; line-height: 1.7; }
+.bo-topics .bo-topic-posts a { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 20px 16px; border: 0; line-height: 1.7; }
 .bo-topic-posts a:hover { background: var(--bo-hover-bg); }
 .bo-topic-posts time { flex-shrink: 0; color: var(--bo-meta-color); font-size: 13px; font-variant-numeric: tabular-nums; }
 @media(max-width:575px) {
