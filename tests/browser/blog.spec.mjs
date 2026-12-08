@@ -204,6 +204,31 @@ test('主题先跟随系统，手动选择后跨刷新和文章导航保留', as
 });
 
 for (const mode of ['light', 'dark']) {
+  test(`${mode} 模式正文链接在鼠标和触摸交互后保留下划线`, async ({ page, isMobile }) => {
+    await page.emulateMedia({ colorScheme: mode });
+    await page.goto('./posts/claude-code-four-working-habits/');
+    const link = page.locator('article[data-toc] .content a[href]:not(.anchor):not(.img-link)').first();
+    const underline = mode === 'dark' ? 'rgb(56, 189, 248)' : 'rgb(14, 165, 233)';
+    const checkLink = async () => {
+      await expect(link).toHaveCSS('text-decoration-line', 'underline');
+      await expect(link).toHaveCSS('text-decoration-color', underline);
+      await expect(link).toHaveCSS('text-decoration-thickness', '2px');
+      await expect(link).toHaveCSS('border-bottom-width', '0px');
+      expect(await link.evaluate(a => getComputedStyle(a, '::after').display)).toBe('inline-block');
+    };
+    await checkLink();
+    await link.hover();
+    await checkLink();
+    if (isMobile) {
+      // Keep the real link in place while inspecting the touch hover state.
+      await link.evaluate(a => a.addEventListener('click', event => event.preventDefault()));
+      await link.tap();
+      await checkLink();
+    }
+    await link.focus();
+    await checkLink();
+  });
+
   test(`${mode} 模式的首页、手机导航和正文配色正确`, async ({ page, isMobile }) => {
     const dark = mode === 'dark';
     await page.emulateMedia({ colorScheme: mode });

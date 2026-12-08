@@ -29,7 +29,7 @@ article[data-toc]{--text-color:var(--bo-post-text);--heading-color:var(--bo-post
 article[data-toc] .content{color:var(--bo-post-text)}
 article[data-toc]>header h1,article[data-toc] .content :is(h1,h2,h3,h4,h5,h6){color:var(--bo-post-heading)}
 article[data-toc] .content a[href]:not(.anchor):not(.img-link){color:inherit;border-bottom:0;text-decoration:underline solid var(--bo-post-link-underline) 2px;text-underline-offset:.2em;text-decoration-skip-ink:none}
-article[data-toc] .content a[href]:not(.anchor):not(.img-link):hover{color:inherit!important;border-bottom:0;text-decoration-color:transparent}
+article[data-toc] .content a[href]:not(.anchor):not(.img-link):hover{color:inherit!important;border-bottom:0;text-decoration-color:var(--bo-post-link-underline)}
 article[data-toc] .content a[href]:not(.anchor):not(.img-link):not(.footnote):not(.reversefootnote)::after{--bo-link-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3h7v7m0-7L10 14M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6'/%3E%3C/svg%3E");content:"";display:inline-block;width:.78em;height:.78em;margin-inline-start:.22em;vertical-align:-.05em;background-color:currentColor;mask:var(--bo-link-icon) center/contain no-repeat;-webkit-mask:var(--bo-link-icon) center/contain no-repeat;pointer-events:none}
 
 /* Chinese reading measure and rhythm, using the reader's installed fonts. */
