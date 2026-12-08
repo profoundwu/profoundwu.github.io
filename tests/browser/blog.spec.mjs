@@ -1,4 +1,5 @@
 import { test as base, expect } from '@playwright/test';
+import postcss from 'postcss';
 
 // Capture failures across navigations, before the first page script runs.
 const test = base.extend({
@@ -107,18 +108,18 @@ test('首页保留手机、平板和桌面的布局间距', async ({ page }) => 
 
 test('索引和文章只加载各自需要的样式', async ({ page }) => {
   await page.goto('./');
-  await expect(page.locator('link[href$="/runtime/common.min.css"]')).toHaveCount(1);
-  await expect(page.locator('link[href$="/runtime/index.min.css"]')).toHaveCount(1);
-  await expect(page.locator('link[href$="/runtime/article.min.css"]')).toHaveCount(0);
+  await expect(page.locator('link[href*="/runtime/common.min.css?"]')).toHaveCount(1);
+  await expect(page.locator('link[href*="/runtime/index.min.css?"]')).toHaveCount(1);
+  await expect(page.locator('link[href*="/runtime/article.min.css?"]')).toHaveCount(0);
   await openArticle(page);
-  await expect(page.locator('link[href$="/runtime/common.min.css"]')).toHaveCount(1);
-  await expect(page.locator('link[href$="/runtime/index.min.css"]')).toHaveCount(0);
-  await expect(page.locator('link[href$="/runtime/article.min.css"]')).toHaveCount(1);
+  await expect(page.locator('link[href*="/runtime/common.min.css?"]')).toHaveCount(1);
+  await expect(page.locator('link[href*="/runtime/index.min.css?"]')).toHaveCount(0);
+  await expect(page.locator('link[href*="/runtime/article.min.css?"]')).toHaveCount(1);
 });
 
 test('普通页面的行内代码保留共享样式', async ({ page }) => {
   await page.goto('about/');
-  await expect(page.locator('link[href$="/runtime/article.min.css"]')).toHaveCount(0);
+  await expect(page.locator('link[href*="/runtime/article.min.css?"]')).toHaveCount(0);
   await page.locator('main .content').evaluate(content => {
     const code = document.createElement('code');
     code.className = 'language-plaintext highlighter-rouge';
@@ -204,6 +205,25 @@ test('主题先跟随系统，手动选择后跨刷新和文章导航保留', as
 });
 
 for (const mode of ['light', 'dark']) {
+  test(`${mode} 模式正文链接兼容旧版 Safari 的下划线解析`, async ({ page }) => {
+    // Safari before 26.2 ignores unprefixed decoration shorthands containing
+    // color/style/thickness. Model that parsing rule on the shipped CSS.
+    await page.route('**/assets/css/runtime/*.css*', async route => {
+      const response = await route.fetch();
+      const css = postcss.parse(await response.text());
+      css.walkDecls('text-decoration', declaration => {
+        if (declaration.value.trim().split(/\s+/).length > 1) declaration.remove();
+      });
+      await route.fulfill({ response, body: css.toString() });
+    });
+    await page.emulateMedia({ colorScheme: mode });
+    await page.goto('./posts/claude-code-four-working-habits/');
+    const link = page.locator('article .content a[href]:not(.anchor):not(.img-link)').first();
+    await expect(link).toHaveCSS('text-decoration-line', 'underline');
+    await expect(link).toHaveCSS('text-decoration-thickness', '2px');
+    await expect(link).toHaveCSS('text-decoration-color', mode === 'dark' ? 'rgb(56, 189, 248)' : 'rgb(14, 165, 233)');
+  });
+
   test(`${mode} 模式正文链接在鼠标和触摸交互后保留下划线`, async ({ page, isMobile }) => {
     await page.emulateMedia({ colorScheme: mode });
     await page.goto('./posts/claude-code-four-working-habits/');

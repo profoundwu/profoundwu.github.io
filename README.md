@@ -72,11 +72,11 @@ bundle exec htmlproofer _site --disable-external --allow-hash-href
 
 ```sh
 npm ci
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run test:e2e
 ```
 
-测试使用 Chromium 检查桌面和手机页面，覆盖页面初始化、明暗模式与刷新记忆、搜索、目录跳转及关键配色。测试会自动在本机启动和关闭静态预览，不会访问正式站点。
+测试使用 Chromium 检查桌面和手机页面，覆盖页面初始化、明暗模式与刷新记忆、搜索、目录跳转及关键配色。正文链接另用 WebKit 手机环境检查，并模拟旧版 Safari 忽略组合下划线声明的解析行为。测试会自动在本机启动和关闭静态预览，不会访问正式站点。
 
 Ruby 通过 Docker 运行时，可先构建，再在宿主机运行上述 npm 命令：
 
@@ -96,6 +96,7 @@ PR 和正式部署前均执行同一套检查，失败会阻止发布。失败�
 - `assets/css/themes.css`：统一的明暗配色变量，包含正文、导航、表面及交互状态的颜色。
 - 修改 `--main-bg` 时，同步 `_includes/head.html` 中明暗两种 `theme-color`。主题按钮直接复用这些颜色，避免初始化时强制计算整页样式；浏览器测试会检查两者一致。
 - `assets/css/light-air.css`：字体、正文排版与目录交互样式，通过变量使用配色。
+- 正文链接的下划线类型、颜色和粗细使用独立属性，兼容不支持完整 `text-decoration` 简写的 Safari。样式资源 URL 携带构建时间版本号，发布后刷新页面即可读取新 CSS。
 - 代码块随正文一次排版，避免滚动时用实际内容替换占位高度。Markdown 示例保持自动换行。手机目录浮栏显隐不改变正文位置，浏览器回归检查实际文章和多代码块长文的滚动高度稳定性。
 - 可复制的自然语言输入示例统一使用 `text` 代码围栏，无需额外 HTML 或类名。`text` / `plaintext` / `markdown` 与程序代码共用窗口外框、三色圆点、居中语言标签和复制按钮；自然语言内容自动换行且隐藏行号，程序代码继续标注实际语言并按需横向滚动。
 - `assets/css/code-theme.css`：全站代码窗口的明暗配色及 Rouge 语法颜色。浅色参考 Josh W. Comeau 的代码主题，深色采用 Dracula，注释、行号和顶部控件提亮以保证可读性。使用实际语言的代码围栏会自动着色，不需要额外高亮脚本；`text` 保持纯文本。配色只作用于文章代码窗口，不改变行内代码及正文配色。
