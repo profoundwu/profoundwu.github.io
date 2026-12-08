@@ -170,8 +170,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-post .bo-content-row:has(#toc-wrapper) > #panel-wrapper { grid-area: 1 / 2; }
   .bo-post .bo-content-row:has(#toc-wrapper) > .bo-reading-edge { display: block; grid-area: 1 / 1 / 2 / -1; align-self: start; z-index: 4; pointer-events: none; }
   .bo-post .bo-reading-rule { position: sticky; top: 0; height: 33px; background: var(--main-bg); }
-  .bo-post .bo-reading-rule::after { content: ''; position: absolute; left: 0; right: 24%; bottom: 0; border-bottom: 1px solid var(--bo-rule-color); }
-  .bo-post .bo-content-row:has(#toc-wrapper) article { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .bo-post .bo-reading-rule::after { content: ''; position: absolute; left: 16px; right: calc(24% + 16px); bottom: 0; border-bottom: 1px solid var(--bo-rule-color); }
   .bo-post .bo-content-row:has(#toc-wrapper) #panel-wrapper { align-self: start; margin-top: 32px; padding: 0; border: 0; border-radius: 0; min-height: 0; }
   .bo-post #toc-wrapper { top: 33px; margin-top: 0; padding: 24px 18px !important; max-height: calc(100dvh - 33px); display: flex; flex-direction: column; overflow: hidden; }
   .bo-post #toc-wrapper,.bo-post #toc-wrapper *,.bo-post #toc-wrapper::before,.bo-post #toc-wrapper::after { animation: none !important; transition: none !important; }
