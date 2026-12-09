@@ -113,9 +113,9 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 #related-posts .bo-post-list { gap: 0; }
 #related-posts .bo-post-item { background: transparent; border: 0; border-bottom: 1px solid var(--bo-soft-rule-color); border-radius: 0; }
 #related-posts .bo-post-item:last-child { border-bottom: 0; }
-#related-posts .bo-post-link { padding: 24px 0; }
+#related-posts .bo-post-link { margin: 8px -12px; padding: 16px 12px; border-radius: 12px; }
 #related-posts .bo-post-link h3 { overflow-wrap: anywhere; }
-#related-posts .bo-post-link:focus-visible { outline: 2px solid var(--bo-focus-color); outline-offset: 4px; border-radius: 4px; }
+#related-posts .bo-post-link:focus-visible { outline: 2px solid var(--bo-focus-color); outline-offset: 2px; background: var(--bo-hover-bg); }
 #related-posts.bo-related p { display: block; white-space: normal; -webkit-line-clamp: unset; overflow: visible; text-overflow: clip; }
 #related-posts.bo-related time { font-size: inherit; color: inherit; }
 .bo-post article[data-toc] div[class^=language-] .code-header { --code-header-text-color: var(--text-muted-color); --code-header-icon-color: var(--text-muted-color); display: grid; grid-template-columns: 64px minmax(0,1fr) 44px; height: 44px; margin-left: 0; margin-right: 0; }
@@ -249,7 +249,7 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-site #archives a { display: block; position: static; margin-left: 0; padding: 10px 0; overflow-wrap: anywhere; }
   .bo-site #archives a::before { position: absolute; float: none; left: 99px; top: 21px; }
   .bo-site #related-posts.bo-related { padding: 24px 22px 0; }
-  #related-posts .bo-post-link { padding-block: 20px; }
+  #related-posts .bo-post-link { padding-block: 12px; }
 }
 @media(max-width:575px) {
   .bo-empty { padding: 45px 16px; }
