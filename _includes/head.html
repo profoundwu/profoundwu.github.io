@@ -1,7 +1,9 @@
 <head>
   {% assign needs_article_runtime = false %}
-  {% if page.layout == 'post' or page.image or content contains '<img' or content contains 'class="highlight"' or page.mermaid %}
-    {% assign needs_article_runtime = true %}
+  {% if page.layout != 'home' %}
+    {% if page.layout == 'post' or page.image or content contains '<img' or content contains 'class="highlight"' or page.mermaid %}
+      {% assign needs_article_runtime = true %}
+    {% endif %}
   {% endif %}
   {% assign needs_article_styles = needs_article_runtime %}
   {% if content contains '<blockquote' or content contains '<table' %}
