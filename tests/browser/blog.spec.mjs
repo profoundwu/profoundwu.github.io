@@ -35,6 +35,16 @@ test('首页完成初始化并显示文章入口', async ({ page }) => {
   await expect(page.locator('.bo-post-link').first()).toBeVisible();
   await expect(page.getByRole('button', { name: '切换为黑暗模式' })).toBeVisible();
   await expect(page.locator('#mode-toggle')).toHaveCount(0);
+  // The owned hero must bypass Chirpy's post-image URL rewriting and wrappers.
+  const banners = page.locator('.bo-hero > img.bo-hero-banner');
+  await expect(banners).toHaveCount(2);
+  for (const banner of await banners.all()) {
+    const src = await banner.getAttribute('src');
+    expect(src).not.toMatch(/^\/\//);
+    expect(new URL(src, page.url()).origin).toBe(new URL(page.url()).origin);
+    await expect.poll(() => banner.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect(banner).not.toHaveAttribute('loading', 'lazy');
+  }
 });
 
 test('日期在禁用脚本和不同时区时保持构建结果', async ({ browser, baseURL }) => {

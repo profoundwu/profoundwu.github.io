@@ -30,7 +30,7 @@ layout: compress
             <div class="bo-reading-edge" aria-hidden="true"><div class="bo-reading-rule"></div></div>
           {% endif %}
           <main aria-label="Main Content" class="bo-main">
-            {% if layout.layout == 'default' %}
+            {% if layout.layout == 'default' and page.layout != 'home' %}
               {% include refactor-content.html content=content lang=lang %}
             {% else %}
               {{ content }}
