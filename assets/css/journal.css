@@ -60,11 +60,18 @@
 .bo-site #search-input { padding: 0; font-size: 18px; color: var(--bo-title-color); min-width: 0; }
 .bo-site #search-input::placeholder { color: var(--bo-search-placeholder); }
 .bo-site #search:focus-within { width: 220px; }
-.bo-home .bo-hero { position: relative; display: block; min-height: 250px; border: 1px solid var(--bo-surface-border); border-radius: 16px; background: var(--card-bg); padding: 32px 36px; margin: 0 0 36px; box-shadow: none; overflow: hidden; }
-.bo-home .bo-eyebrow { display: flex; align-items: center; gap: 11px; font: 11px/1.5 ui-monospace,monospace; letter-spacing: 2px; color: var(--bo-eyebrow-color); line-height: 1.5; margin-bottom: 24px; }
-.bo-home .bo-eyebrow > span { height: 6px; width: 6px; border-radius: 50%; background: #8ed6c3; box-shadow: 0 0 0 4px #e9f8f2; }
-.bo-home .bo-hero h1 { padding: 0 !important; position: relative; z-index: 1; color: var(--bo-title-color); font-size: 38px !important; font-weight: 650; line-height: 1.6; margin: 0 !important; letter-spacing: 0; max-width: 52%; }
-.bo-home .bo-hero-art { position: absolute; stroke: none; width: 440px; height: 270px; right: 20px; top: -10px; opacity: 1; }
+.bo-home .bo-hero { position: relative; display: block; border: 1px solid var(--bo-surface-border); border-radius: 16px; background: var(--card-bg); padding: 0; margin: 0 0 36px; box-shadow: none; overflow: hidden; }
+.bo-home .bo-hero h1 { position: absolute; width: 1px; height: 1px; padding: 0 !important; margin: -1px !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; color: var(--bo-title-color); }
+.bo-home .bo-hero-banner { display: block; width: 100%; height: auto; border-radius: 0; }
+/* Normalize the artwork's RGB 254 background to the cards' pure white. */
+.bo-home .bo-hero-banner-light { filter: brightness(1.004); }
+.bo-home .bo-hero-banner-dark { display: none; }
+:root[data-bs-theme="dark"] .bo-home .bo-hero-banner-light { display: none; }
+:root[data-bs-theme="dark"] .bo-home .bo-hero-banner-dark { display: block; }
+@media(prefers-color-scheme:dark) {
+  :root:not([data-bs-theme]) .bo-home .bo-hero-banner-light { display: none; }
+  :root:not([data-bs-theme]) .bo-home .bo-hero-banner-dark { display: block; }
+}
 .bo-section-head { display: flex; align-items: center; justify-content: space-between; padding: 0 0 20px; border-bottom: 1px solid var(--bo-rule-color); gap: 16px; }
 .bo-section-head h2 { font-size: 22px; font-weight: 650; line-height: 1.5; margin: 0; }
 .bo-section-head > a { font-size: 15px; color: var(--bo-accent-color); border: 0; white-space: nowrap; }
@@ -137,9 +144,6 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 @media(prefers-reduced-motion:reduce) {
   .bo-theme-toggle svg { transform: none !important; transition: opacity .12s ease !important; }
 }
-.bo-hero-art .bo-art-document { fill: var(--bo-art-document-bg); stroke: var(--bo-art-document-border); }
-.bo-hero-art .bo-art-document-lines { stroke: var(--bo-art-document-lines); }
-.bo-hero-art #hero-dot-pattern circle { fill: var(--bo-art-dots); }
 /* Anchor the year node to Chirpy's timeline, independent of year glyph widths. */
 .bo-site #archives .year::after { position: absolute; left: 99px; top: 18px; }
 .bo-site #archives .year::before { left: 103px; }
@@ -151,7 +155,15 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 @media(min-width:992px) {
   .bo-site:is(.bo-home,.bo-categories,.bo-archives) main { padding-top: 36px !important; }
   .bo-post-link { padding-inline: 32px; }
-  .bo-recent .bo-post-link { margin-inline: 20px; }
+  .bo-home .bo-recent .bo-section-head { border-bottom: 0; }
+  .bo-home .bo-recent .bo-post-list { display: grid; gap: 20px; }
+  .bo-home .bo-recent .bo-post-item { border: 1px solid var(--bo-surface-border); border-radius: 16px; background: var(--card-bg); overflow: hidden; }
+  .bo-home .bo-recent .bo-post-link { display: flex; flex-direction: column; margin: 0; padding: 24px 28px; border-radius: 15px; }
+  .bo-home .bo-recent .bo-meta { order: -1; flex-wrap: wrap; margin-bottom: 14px; }
+  .bo-home .bo-recent .bo-post-category { order: -1; padding: 3px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bo-home-link-color) 12%, transparent); font-weight: 600; line-height: 1.6; }
+  .bo-home .bo-recent .bo-post-category::before { content: none; }
+  .bo-home .bo-recent .bo-post-link p { margin-bottom: 0; }
+  .bo-home .bo-recent .bo-post-link:focus-visible { outline-offset: -3px; }
   .bo-site #sidebar { display: none !important; }
   /* Remove Chirpy's wide-screen sidebar inset so both page rules align. */
   .bo-site #tail-wrapper { padding-inline: 0 !important; }
@@ -214,17 +226,12 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-site #search-cancel { order: 6; }
   .bo-site #search-input { font-size: 16px; }
   .bo-site #search .fa-search { font-size: 14px; }
-  .bo-home .bo-hero h1 { font-size: 32px !important; }
-  .bo-home .bo-hero-art { right: 0; width: 330px; }
 }
 @media(max-width:767px) {
   .bo-home { background: var(--bo-home-mobile-bg); }
   .bo-site:is(.bo-home,.bo-categories,.bo-archives) :is(.bo-content-row,.bo-footer-row) { width: calc(100% - 8px); }
   .bo-home main { padding: 20px 0 0 !important; }
-  .bo-home .bo-hero { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); height: 178px; min-height: 178px; padding: 22px; border: 1px solid var(--bo-surface-border); border-radius: 16px; margin-bottom: 26px; box-shadow: none; }
-  .bo-home .bo-eyebrow { grid-area: 1/1; font-size: 9px; letter-spacing: 1.2px; line-height: 1.5; margin-bottom: 16px; }
-  .bo-home .bo-hero h1 { grid-area: 2/1; align-self: center; font-size: clamp(21px,6.4vw,25px) !important; line-height: 1.6; max-width: 100%; }
-  .bo-home .bo-hero-art { grid-area: 2/1; align-self: center; justify-self: end; position: static; width: clamp(88px,calc(100vw - 258px),132px); height: auto; aspect-ratio: 3 / 2; opacity: 1; }
+  .bo-home .bo-hero { margin-bottom: 26px; border-radius: 12px; }
   .bo-section-head { border: 0; padding: 0 2px 16px; gap: 12px; }
   .bo-section-head h2 { font-size: 19px; }
   .bo-section-head > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
