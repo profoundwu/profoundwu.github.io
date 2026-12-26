@@ -8,7 +8,7 @@ body{font-family:var(--bo-font-sans)}
 h1,h2,h3,h4,h5,h6,#toc-popup .header .label,#toc-popup #toc-popup-content,#toc-bar .label,#toc-solo-trigger .label{font-family:var(--bo-font-sans)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--bo-focus-color);outline-offset:3px}
 
-.content{font-size:15px;line-height:1.95}.content h2{font-size:23px}.content blockquote{background:var(--bo-reading-tint);padding:12px 18px;border-left:3px solid var(--blockquote-border-color);border-radius:12px}
+.content{font-size:15px;line-height:1.95}.content h2{font-size:23px}.content blockquote{background:var(--bo-quote-bg);padding:12px 18px;border-left:3px solid var(--blockquote-border-color);border-radius:12px}
 @media(max-width:575px){.content{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 
@@ -48,7 +48,15 @@ article[data-toc]>.content blockquote{font-family:var(--bo-font-reading);line-he
 /* Round the table viewport while keeping wide tables horizontally scrollable. */
 article[data-toc] .content .table-wrapper{border:1px solid var(--main-border-color);border-radius:12px;overflow-x:auto}
 article[data-toc] .content .table-wrapper>table{min-width:100%}
+article[data-toc] .content .table-wrapper thead{border-bottom:1px solid var(--bo-rule-color)}
 article[data-toc] .content .table-wrapper tbody tr:last-child{border-bottom:0}
+
+/* Keep code frames aligned with quotes while .highlight scrolls long lines. */
+article[data-toc] .content>div.highlighter-rouge{margin-inline:0;border:1px solid var(--language-border-color);border-radius:12px;box-shadow:none;overflow:hidden}
+@media(max-width:575px){
+  article[data-toc] .highlight .rouge-gutter{margin-inline:10px 4px}
+  article[data-toc] .highlight .rouge-code{padding-inline:8px!important}
+}
 
 /* Natural-language fences share the code window and wrap without line numbers. */
 article[data-toc] div:is(.language-markdown,.language-text,.language-plaintext) .rouge-gutter{display:none}
