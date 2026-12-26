@@ -265,11 +265,17 @@ for (const mode of ['light', 'dark']) {
     await page.goto('./');
     const background = await page.locator('html').evaluate(element => getComputedStyle(element).getPropertyValue('--main-bg').trim());
     await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', background);
-    await expect(page.locator('.bo-hero')).toHaveCSS('background-color', dark ? 'rgb(25, 31, 42)' : 'rgb(255, 255, 255)');
-    await expect(page.locator('.bo-hero h1')).toHaveCSS('color', dark ? 'rgb(240, 243, 248)' : 'rgb(48, 49, 57)');
+    const hero = page.locator('.bo-hero');
     if (isMobile) {
+      await expect(hero).toHaveCSS('background-color', dark ? 'rgb(18, 24, 38)' : 'rgb(255, 255, 255)');
+      await expect(hero.locator('h1')).toHaveCSS('color', dark ? 'rgb(245, 248, 255)' : 'rgb(27, 38, 59)');
+      expect((await hero.boundingBox()).height).toBeGreaterThanOrEqual(178);
+      await expect(hero.locator('h1')).toBeInViewport();
       await page.getByRole('button', { name: '打开导航' }).click();
       await expect(page.locator('#sidebar')).toHaveCSS('background-color', dark ? 'rgb(21, 29, 43)' : 'rgb(247, 249, 255)');
+    } else {
+      await expect(hero).toHaveCSS('background-color', dark ? 'rgb(25, 31, 42)' : 'rgb(255, 255, 255)');
+      await expect(hero.locator('h1')).toHaveCSS('color', dark ? 'rgb(240, 243, 248)' : 'rgb(48, 49, 57)');
     }
 
     await openArticle(page);

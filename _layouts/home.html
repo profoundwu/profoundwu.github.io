@@ -8,13 +8,17 @@ layout: default
 {% assign ordered_posts = pinned_posts | concat: normal_posts %}
 {% assign offset = paginator.page | default: 1 | minus: 1 | times: site.paginate %}
 <section class="bo-hero" aria-label="欢迎">
-  <h1 class="visually-hidden">探索原理与方法，记录思考与实践。</h1>
+  <div class="bo-hero-copy">
+    <div class="bo-hero-label" lang="en">A DEVELOPER’S JOURNAL</div>
+    <h1>探索原理与方法，<br>记录思考与实践。</h1>
+    <div class="bo-hero-quote" lang="en">“Stay hungry, stay foolish.” — Steve Jobs</div>
+  </div>
   <img class="bo-hero-banner bo-hero-banner-light" src="{{ '/assets/img/home-journal-light.webp' | relative_url }}"
        width="2172" height="724" fetchpriority="high"
-       alt="探索原理与方法，记录思考与实践。开发者日志：代码编辑器与笔记插画。Stay hungry, stay foolish. — Steve Jobs">
+       alt="代码编辑器与笔记插画">
   <img class="bo-hero-banner bo-hero-banner-dark" src="{{ '/assets/img/home-journal-dark.webp' | relative_url }}"
        width="2172" height="724" fetchpriority="high"
-       alt="探索原理与方法，记录思考与实践。开发者日志：代码编辑器与笔记插画。Stay hungry, stay foolish. — Steve Jobs">
+       alt="代码编辑器与笔记插画">
 </section>
 
 <section class="bo-recent" aria-labelledby="bo-recent-title">
