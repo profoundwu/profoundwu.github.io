@@ -1,0 +1,65 @@
+{% assign banner_widths = '480,960,1320,1770' | split: ',' %}
+{% assign light_banner = '/assets/img/home-journal-light' %}
+{% assign dark_banner = '/assets/img/home-journal-dark' %}
+{% assign banner_sizes = '(max-width: 359px) calc(103vw - 35px), (max-width: 539px) min(460px, calc(108vw - 37px)), (max-width: 767px) min(590px, calc(94vw - 32px)), (max-width: 991px) calc(100vw - 26px), min(1046px, calc(100vw - 58px))' %}
+{% assign dark_media = '(prefers-color-scheme: dark)' %}
+{% if site.theme_mode == 'light' %}
+  {% assign dark_media = 'not all' %}
+{% elsif site.theme_mode == 'dark' %}
+  {% assign dark_media = 'all' %}
+{% endif %}
+{%- capture banner -%}
+  <picture class="bo-hero-picture">
+    <source media="{{ dark_media }}" sizes="{{ banner_sizes }}"
+      srcset="{% for width in banner_widths %}{{ dark_banner | append: '-' | append: width | append: '.webp' | relative_url }} {{ width }}w, {% endfor %}{{ dark_banner | append: '.webp' | relative_url }} 2172w">
+    <img class="bo-hero-banner" src="{{ light_banner | append: '.webp' | relative_url }}"
+      srcset="{% for width in banner_widths %}{{ light_banner | append: '-' | append: width | append: '.webp' | relative_url }} {{ width }}w, {% endfor %}{{ light_banner | append: '.webp' | relative_url }} 2172w"
+      sizes="{{ banner_sizes }}" width="2172" height="724" fetchpriority="high" alt="代码编辑器与笔记插画">
+  </picture>
+{%- endcapture -%}
+<template>{{ banner }}</template>
+<script>
+  (() => {
+    /* The head resolves the saved theme before the picture can request an image. */
+    const root = document.documentElement;
+    const template = document.currentScript.previousElementSibling;
+    let displayed;
+    let pending;
+
+    function syncBanner() {
+      const theme = root.dataset.bsTheme || 'system';
+      if (pending?.dataset.theme === theme) return;
+      pending?.remove();
+      pending = null;
+      if (displayed?.dataset.theme === theme) return;
+
+      const picture = template.content.firstElementChild.cloneNode(true);
+      picture.dataset.theme = theme;
+      if (theme !== 'system') picture.querySelector('source').media = theme === 'dark' ? 'all' : 'not all';
+      if (!displayed) {
+        template.before(picture);
+        displayed = picture;
+        return;
+      }
+
+      /* Keep the current artwork visible while the next theme's image decodes. */
+      picture.hidden = true;
+      pending = picture;
+      template.before(picture);
+      picture.querySelector('img').decode().then(() => {
+        if (pending !== picture) return;
+        displayed.remove();
+        picture.hidden = false;
+        displayed = picture;
+        pending = null;
+      }, () => {
+        picture.remove();
+        if (pending === picture) pending = null;
+      });
+    }
+
+    syncBanner();
+    new MutationObserver(syncBanner).observe(root, { attributes: true, attributeFilter: ['data-bs-theme'] });
+  })();
+</script>
+<noscript>{{ banner }}</noscript>

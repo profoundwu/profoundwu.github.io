@@ -35,15 +35,107 @@ test('首页完成初始化并显示文章入口', async ({ page }) => {
   await expect(page.locator('.bo-post-link').first()).toBeVisible();
   await expect(page.getByRole('button', { name: '切换为黑暗模式' })).toBeVisible();
   await expect(page.locator('#mode-toggle')).toHaveCount(0);
-  // The owned hero must bypass Chirpy's post-image URL rewriting and wrappers.
-  const banners = page.locator('.bo-hero > img.bo-hero-banner');
-  await expect(banners).toHaveCount(2);
-  for (const banner of await banners.all()) {
-    const src = await banner.getAttribute('src');
-    expect(src).not.toMatch(/^\/\//);
-    expect(new URL(src, page.url()).origin).toBe(new URL(page.url()).origin);
-    await expect.poll(() => banner.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-    await expect(banner).not.toHaveAttribute('loading', 'lazy');
+});
+
+function trackBannerRequests(page) {
+  const requests = [];
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    const file = path.match(/\/assets\/img\/(home-journal-(?:light|dark)(?:-\d+)?\.webp)$/)?.[1];
+    if (file) requests.push(file);
+  });
+  return requests;
+}
+
+async function expectBanner(page, mode) {
+  const banner = page.locator('.bo-hero picture:not([hidden]) > img.bo-hero-banner');
+  await expect(banner).toBeVisible();
+  await expect(banner).toHaveAttribute('fetchpriority', 'high');
+  await expect(banner).not.toHaveAttribute('loading', 'lazy');
+  await expect.poll(() => banner.evaluate(img => img.complete && img.naturalWidth > 0 ? img.currentSrc : ''))
+    .toMatch(new RegExp(`/assets/img/home-journal-${mode}(?:-\\d+)?\\.webp$`));
+  const src = new URL(await banner.evaluate(img => img.currentSrc));
+  expect(src.origin).toBe(new URL(page.url()).origin);
+  return src.pathname.split('/').pop();
+}
+
+for (const mode of ['light', 'dark']) {
+  test(`首页横幅首次打开和手动覆盖系统 ${mode} 时只请求当前主题`, async ({ page }) => {
+    const otherMode = mode === 'dark' ? 'light' : 'dark';
+    await page.emulateMedia({ colorScheme: mode });
+    const requests = trackBannerRequests(page);
+    await page.goto('./');
+    const systemBanner = await expectBanner(page, mode);
+    expect(requests).toEqual([systemBanner]);
+
+    const nextImage = new RegExp(`/assets/img/home-journal-${otherMode}(?:-\\d+)?\\.webp$`);
+    const { promise: imagePaused, resolve: releaseImage } = Promise.withResolvers();
+    await page.route(nextImage, async route => {
+      await imagePaused;
+      await route.continue();
+    }, { times: 1 });
+    try {
+      const nextRequest = page.waitForRequest(nextImage);
+      await page.getByRole('button', { name: mode === 'dark' ? '切换为明亮模式' : '切换为黑暗模式' }).click();
+      await nextRequest;
+      expect(await expectBanner(page, mode)).toBe(systemBanner);
+    } finally {
+      releaseImage();
+    }
+    const manualBanner = await expectBanner(page, otherMode);
+    expect(requests).toEqual([systemBanner, manualBanner]);
+
+    requests.length = 0;
+    await page.reload();
+    expect(await expectBanner(page, otherMode)).toBe(manualBanner);
+    expect(requests).toEqual([manualBanner]);
+  });
+}
+
+test('首页横幅跟随未手动覆盖的系统主题变化', async ({ page }) => {
+  await page.goto('./');
+  await expectBanner(page, 'light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expectBanner(page, 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expectBanner(page, 'light');
+});
+
+test.describe('禁用脚本', () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const mode of ['light', 'dark']) {
+    test(`首页横幅仍只请求系统 ${mode} 主题图片`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: mode });
+      const requests = trackBannerRequests(page);
+      await page.goto('./');
+      expect(requests).toEqual([await expectBanner(page, mode)]);
+    });
+  }
+});
+
+test('首页横幅在手机宽度和桌面断点选择合适的尺寸', async ({ browser, baseURL, isMobile }) => {
+  test.skip(!isMobile, '手机尺寸和像素密度');
+  for (const [width, imageWidth] of [[320, 960], [393, 1320], [767, 1770], [768, null]]) {
+    const context = await browser.newContext({ baseURL, viewport: { width, height: 852 }, isMobile: true, deviceScaleFactor: 3 });
+    try {
+      const page = await context.newPage();
+      const requests = trackBannerRequests(page);
+      await page.goto('./');
+      const file = imageWidth ? `home-journal-light-${imageWidth}.webp` : 'home-journal-light.webp';
+      expect(await expectBanner(page, 'light')).toBe(file);
+      expect(requests).toEqual([file]);
+      const hero = page.locator('.bo-hero');
+      if (width < 768) {
+        await expect(hero).toHaveCSS('height', '178px');
+        await expect(hero.locator('h1')).toBeInViewport();
+        await expect(hero.locator('.bo-hero-quote')).toBeInViewport();
+      } else {
+        await expect(hero.locator('.bo-hero-copy')).toHaveCSS('clip-path', 'inset(50%)');
+      }
+    } finally {
+      await context.close();
+    }
   }
 });
 

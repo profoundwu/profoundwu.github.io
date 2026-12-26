@@ -66,17 +66,12 @@
 @media(min-width:768px) {
   .bo-home .bo-hero-copy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-.bo-home .bo-hero-banner { display: block; width: 100%; height: auto; border-radius: 0; transition: none; }
+.bo-home .bo-hero-picture:not([hidden]) { display: block; }
 /* Normalize the artwork's RGB 254 background to the cards' pure white. */
-.bo-home .bo-hero-banner-light { filter: brightness(1.004); }
-.bo-home .bo-hero-banner-dark { display: none; }
-:root[data-bs-theme="dark"] .bo-home .bo-hero-banner-light { display: none; }
-:root[data-bs-theme="dark"] .bo-home .bo-hero-banner-dark { display: block; }
-:root[data-bs-theme="dark"] .bo-home .bo-hero { --hero-bg: #121826; --hero-title: #f5f8ff; --hero-muted: #bbc8df; }
+.bo-home .bo-hero-banner { display: block; width: 100%; height: auto; border-radius: 0; transition: none; filter: var(--hero-filter,brightness(1.004)); }
+:root[data-bs-theme="dark"] .bo-home .bo-hero { --hero-bg: #121826; --hero-title: #f5f8ff; --hero-muted: #bbc8df; --hero-filter: none; --fade-top: 19%; --fade-bottom: 80%; }
 @media(prefers-color-scheme:dark) {
-  :root:not([data-bs-theme]) .bo-home .bo-hero { --hero-bg: #121826; --hero-title: #f5f8ff; --hero-muted: #bbc8df; }
-  :root:not([data-bs-theme]) .bo-home .bo-hero-banner-light { display: none; }
-  :root:not([data-bs-theme]) .bo-home .bo-hero-banner-dark { display: block; }
+  :root:not([data-bs-theme]) .bo-home .bo-hero { --hero-bg: #121826; --hero-title: #f5f8ff; --hero-muted: #bbc8df; --hero-filter: none; --fade-top: 19%; --fade-bottom: 80%; }
 }
 .bo-section-head { display: flex; align-items: center; justify-content: space-between; padding: 0 0 20px; border-bottom: 1px solid var(--bo-rule-color); gap: 16px; }
 .bo-section-head h2 { font-size: 22px; font-weight: 650; line-height: 1.5; margin: 0; }
@@ -249,7 +244,6 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
     mask-image: linear-gradient(to right,transparent 33%,black 53%),linear-gradient(transparent,black var(--fade-top,14%),black var(--fade-bottom,84%),transparent);
     mask-composite: intersect;
   }
-  .bo-home .bo-hero-banner-dark { --fade-top: 19%; --fade-bottom: 80%; }
   .bo-section-head { border: 0; padding: 0 2px 16px; gap: 12px; }
   .bo-section-head h2 { font-size: 19px; }
   .bo-section-head > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
