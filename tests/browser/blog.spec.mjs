@@ -380,6 +380,39 @@ test('主题先跟随系统，手动选择后跨刷新和文章导航保留', as
   await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#11151d');
 });
 
+test('手机菜单按钮随主题同步变色', async ({ page, isMobile }) => {
+  test.skip(!isMobile, '手机菜单按钮');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('./');
+  const menu = page.getByRole('button', { name: '打开导航', exact: true });
+  await expect(menu).toBeVisible();
+
+  for (const theme of ['dark', 'light']) {
+    const { before, immediate, settled } = await menu.evaluate(async (button, theme) => {
+      const root = document.documentElement;
+      const readColors = () => {
+        const style = getComputedStyle(button);
+        const icon = getComputedStyle(button.querySelector('i'));
+        return [style.backgroundColor, style.borderTopColor, icon.color];
+      };
+      const before = readColors();
+      const immediate = await new Promise(resolve => {
+        const observer = new MutationObserver(() => {
+          if (root.dataset.bsTheme !== theme) return;
+          observer.disconnect();
+          resolve(readColors());
+        });
+        observer.observe(root, { attributeFilter: ['data-bs-theme'] });
+        document.getElementById('bo-theme-toggle').click();
+      });
+      await Promise.all(button.getAnimations().map(animation => animation.finished));
+      return { before, immediate, settled: readColors() };
+    }, theme);
+    expect(settled).not.toEqual(before);
+    expect(immediate).toEqual(settled);
+  }
+});
+
 for (const mode of ['light', 'dark']) {
   test(`${mode} 模式正文链接兼容旧版 Safari 的下划线解析`, async ({ page }) => {
     // Safari before 26.2 ignores unprefixed decoration shorthands containing

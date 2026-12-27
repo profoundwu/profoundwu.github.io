@@ -222,7 +222,8 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-site[sidebar-display] #sidebar { transform: translateX(0); }
   .bo-site #sidebar-trigger,.bo-site #search-trigger { display: block; }
   .bo-site #sidebar-trigger,.bo-site #search-trigger { flex: 0 0 44px; width: 44px; height: 44px; padding: 0; }
-  .bo-site #sidebar-trigger { display: inline-grid; place-items: center; flex-basis: 40px; width: 40px; height: 40px; border: 1px solid var(--bo-toggle-border); border-radius: 6px; background: var(--bo-toggle-bg); color: var(--bo-toggle-color); text-decoration: none; }
+  /* Override Bootstrap's button transition so the menu colors switch with the theme. */
+  .bo-site #sidebar-trigger { display: inline-grid; place-items: center; flex-basis: 40px; width: 40px; height: 40px; border: 1px solid var(--bo-toggle-border); border-radius: 6px; background: var(--bo-toggle-bg); color: var(--bo-toggle-color); text-decoration: none; transition: none; }
   .bo-site #sidebar-trigger i { color: inherit; font-size: 16px; }
   .bo-site #sidebar-trigger:hover { background: var(--bo-toggle-hover-bg); border-color: var(--bo-toggle-hover-border); }
   .bo-site #search-trigger { margin-left: auto; }
