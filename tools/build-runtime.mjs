@@ -5,21 +5,23 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const check = process.argv.includes('--check');
-const result = await build({
+const options = {
   absWorkingDir: root,
-  entryPoints: { common: '_javascript/common.js', article: '_javascript/article.js' },
   outdir: 'assets/js/runtime',
   entryNames: '[name].min',
   bundle: true,
   minify: true,
-  format: 'iife',
   target: 'es2020',
   charset: 'utf8',
   legalComments: 'eof',
   write: false
-});
+};
+const builds = await Promise.all([
+  build({ ...options, format: 'iife', entryPoints: { common: '_javascript/common.js', article: '_javascript/article.js' } }),
+  build({ ...options, format: 'esm', entryPoints: { 'theme-sound': 'assets/js/theme-sound.js' } })
+]);
 
-for (const output of result.outputFiles) {
+for (const output of builds.flatMap(result => result.outputFiles)) {
   if (check) {
     const current = await readFile(output.path);
     if (!current.equals(output.contents)) throw new Error(`Rebuild ${output.path} with npm run build:js`);

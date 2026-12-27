@@ -102,7 +102,7 @@ PR 和正式部署前均执行同一套检查，失败会阻止发布。失败�
 - 可复制的自然语言输入示例统一使用 `text` 代码围栏，无需额外 HTML 或类名。`text` / `plaintext` / `markdown` 与程序代码共用窗口外框、三色圆点、居中语言标签和复制按钮；自然语言内容自动换行且隐藏行号，程序代码继续标注实际语言并按需横向滚动。
 - `assets/css/code-theme.css`：全站代码窗口的明暗配色及 Rouge 语法颜色。浅色参考 Josh W. Comeau 的代码主题，深色采用 Dracula，注释、行号和顶部控件提亮以保证可读性。使用实际语言的代码围栏会自动着色，不需要额外高亮脚本；`text` 保持纯文本。配色只作用于文章代码窗口，不改变行内代码及正文配色。
 - `assets/css/journal.css`：页面容器、导航、首页、文章外框及其桌面与手机布局。
-- `assets/css/runtime/`：公共、索引和文章的样式产物，页面按内容加载。上述 CSS 是编辑源，不再作为完整样式文件请求；构建保留媒体查询、交互状态和全部语法高亮标记，仅删除明确停用的主题控件。
+- `assets/css/runtime/`：公共、索引和文章的样式产物。`_data/style_bundles.json` 定义页面和编译器共同使用的加载条件。编译器用 Jekyll 生成的 HTML 和站点脚本判定上游选择器是否可达，并按使用位置分配配色变量。新增依赖上游样式的正文标记时也要检查分包产物。
 - 修改样式后，先执行生产 Jekyll 构建以编译主题，再运行 `npm run build:css`，由 `tools/build-styles.mjs` 生成精简样式和 `_data/style_versions.json`。重新执行同一条 Jekyll 构建命令，使页面引用新生成的版本。将精简样式和版本清单随源码一同提交。CI 在生产构建后用 `npm run check:css` 核对版本清单、已提交的 CSS 与发布目录中的 CSS。重新使用旧控件时，构建会要求恢复其样式，防止静默缺失。
 - `_layouts/home.html`：首页横幅、空状态和文章列表，保留每页 5 篇的分页。
 - `_includes/topbar.html`：顶部导航与搜索。
@@ -113,7 +113,7 @@ PR 和正式部署前均执行同一套检查，失败会阻止发布。失败�
 - `_javascript/clipboard.js`：代码和分享链接共用原生剪贴板写入；不可用或失败时尝试选区复制，随后恢复焦点与选区，失败则提示手动复制。页面不再请求 Clipboard.js。
 - “返回顶部”用 50px 位置标记和 IntersectionObserver 更新，不在初始化及每次滚动时同步读取布局。手机目录首次打开时生成，桌面目录在首帧后生成；日期与分享提示使用委托事件，复制提示首次使用时创建。
 - `assets/js/runtime/`：已生成并纳入版本库的精简脚本，Ruby 本地预览和 Docker 可直接使用。修改入口或相关脚本后，运行 `npm ci`、`npm run build:js`，并一并提交生成文件；CI 用 `npm run check:js` 检查源码与产物一致。
-- `_includes/search-loader.html`：首次聚焦搜索时读取索引，包含加载、失败重试和无结果反馈。
+- `_javascript/search.js`：统一处理桌面和移动端搜索交互。首次聚焦时读取 `assets/js/data/search.json`，匹配标题、分类、标签和最多 200 字的摘要。
 - `_layouts/categories.html`、`_data/topics.yml`：专题折叠列表与可选简介，点击整行展开全部文章；`assets/js/topics-toggle.js` 提供可中断动画，无脚本时保留原生展开功能。
 - `docs/design-review/index.html`：本轮同尺寸的修改前后截图与资源对比，不发布到正式站点。
 - `_includes/related-posts.html`：合并相关文章与相邻文章，去重后最多 5 条。

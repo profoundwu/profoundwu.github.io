@@ -1,61 +1,86 @@
 import postcss from 'postcss';
 import selectorParser from 'postcss-selector-parser';
+import { Parser } from 'htmlparser2';
 import { transform } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compactIcon, normalizePalettes, readSources, removeUnusedRootVariables } from './style-contract.mjs';
+import { compactIcon, normalizePalettes, partitionRootVariables, readSources, removeOverriddenShellRules } from './style-contract.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const site = resolve(root, process.env.E2E_SITE_DIR || '_site');
 const check = process.argv.includes('--check');
-const bundles = Object.fromEntries(['common', 'index', 'article'].map(name => [name, postcss.root()]));
+const routes = JSON.parse(await readFile(resolve(root, '_data/style_bundles.json'), 'utf8'));
+const bundleNames = ['common', ...Object.keys(routes)];
+const bundles = Object.fromEntries(bundleNames.map(name => [name, postcss.root()]));
 
 const retiredClass = /^(?:dropdown(?:-.+)?|dropup|dropend|dropstart|collapse|collapsing|accordion(?:-.+)?|modal(?:-.+)?|offcanvas(?:-.+)?|carousel(?:-.+)?|popover(?:-.+)?|card(?:-.+)?|post-preview|nav-tabs|nav-pills|navbar(?:-.+)?)$/;
-const retiredId = /^(?:mode-toggle|post-list|categories)$/;
-const runtimeName = /^(?:bs-tooltip-.+|tooltip(?:-.+)?|toc-|disqus_thread$|fb-root$|giscus|utterances|MathJax|mjx-|language-|prompt-|footnote|task-list|heading-anchor|mermaid|shimmer$|blur$)/;
+const retiredId = /^(?:mode-toggle|post-list|categories|breadcrumb)$/;
+const runtimeName = /^(?:bs-tooltip-.+|tooltip(?:-.+)?|toc-|disqus_thread$|fb-root$|giscus|utterances|MathJax|mjx-|language-|prompt-|footnote|task-list|heading-anchor|mermaid|img-link$|shimmer$|blur$|fade$)/;
 const articleIcon = /^fa-(?:check|clipboard|code|file-code|hashtag|link|list-ul|pen|spinner|tags)$/;
 const indexIcon = /^fa-(?:angle-left|angle-right|arrow-right)$/;
 const retiredIcon = /^\.fa-(?:sun|moon|display)$/;
-const articleClass = /^(?:bo-post|bo-post-details|bo-reading-meta|bo-post-taxonomy|bo-post-footer|bo-related|highlight|rouge-.+|code-header|lineno|language-.+|prompt-.+|tooltip(?:-.+)?|bs-tooltip-.+|btn-close|post-desc|post-tail-wrapper|post-tags|license-wrapper|share-wrapper|share-label|share-icons|toc-.+|node-name--H\d|preview-img|img-link|popup|shimmer|blur)$/;
-const indexClass = /^(?:bo-home|bo-categories|bo-archives|bo-hero(?:-.+)?|bo-eyebrow|bo-art-.+|bo-topics|bo-topic(?:-.+)?|bo-archive-date|pagination(?:-.+)?)$/;
+const articleClass = /^(?:bo-post-details|bo-reading-meta|bo-post-taxonomy|bo-post-footer|bo-related|table(?:-wrapper)?|blockquote(?:-footer)?|highlight|rouge-.+|code-header|lineno|language-.+|prompt-.+|tooltip(?:-.+)?|bs-tooltip-.+|btn-close|post-desc|post-tail-wrapper|post-tags|license-wrapper|share-wrapper|share-label|share-icons|toc-.+|node-name--H\d|preview-img|img-link|popup|shimmer|blur)$/;
+const indexClass = /^(?:bo-hero(?:-.+)?|bo-eyebrow|bo-art-.+|bo-topics|bo-topic(?:-.+)?|bo-archive-date|pagination(?:-.+)?)$/;
+const indexLayouts = new Set(routes.index.layouts.map(layout => `bo-${layout}`));
+const articleLayout = `bo-${routes.article.layout}`;
+const articleElements = new Set([...routes.article.elements, 'caption', 'thead', 'tbody', 'tfoot', 'th', 'td', 'tr', 'col', 'colgroup']);
 
 function family(selector) {
-  const names = { classes: [], ids: [], attributes: [] };
+  const names = { classes: [], ids: [], tags: [], attributes: [] };
   selector.walk(node => {
     for (let parent = node.parent; parent; parent = parent.parent) {
       if (parent.type === 'pseudo' && parent.value === ':not') return;
     }
     if (node.type === 'class') names.classes.push(node.value);
     if (node.type === 'id') names.ids.push(node.value);
+    if (node.type === 'tag') names.tags.push(node.value);
     if (node.type === 'attribute') names.attributes.push(node);
   });
   if (names.classes.some(name => retiredClass.test(name)) || names.ids.some(name => retiredId.test(name))) return null;
   // Shell padding competes with .bo-site main at equal specificity. Keep its
   // source order shared, even when a body class restricts it to one page.
   if (selector.last?.type === 'tag' && selector.last.value === 'main') return 'common';
-  const article = names.classes.some(name => articleClass.test(name)) ||
+  const article = names.classes.some(name => name === articleLayout || articleClass.test(name)) ||
     names.ids.some(name => /^(?:toc(?:-.+)?|related-posts|copy-link|post-extend-wrapper|post-append-wrapper)$/.test(name)) ||
+    names.tags.some(name => articleElements.has(name)) ||
     names.attributes.some(node => node.attribute === 'data-toc' || (node.attribute === 'class' && node.value?.includes('language-')));
-  const index = names.classes.some(name => indexClass.test(name)) ||
+  const index = names.classes.some(name => indexLayouts.has(name) || indexClass.test(name)) ||
     names.ids.some(name => /^(?:archives|tags|page-category|page-tag|post-paginator)$/.test(name));
   // Mixed selectors remain shared; :is() branches must not disappear on a route.
   return article && !index ? 'article' : index && !article ? 'index' : 'common';
 }
 
+function isReachable(selector, liveNames) {
+  return selector.nodes.every(({ type, value, nodes, attribute, operator }) => {
+    if (liveNames[type]) {
+      return liveNames[type].has(value) || runtimeNames.has(value) || runtimeName.test(value);
+    }
+    if (type === 'attribute' && operator === '=' && liveAttributes[attribute]) {
+      return liveAttributes[attribute].has(value) || runtimeNames.has(value);
+    }
+    if (type === 'attribute' && !operator && attribute === 'list') return hasDatalist;
+    if (type === 'pseudo' && fileInputPseudos.has(value)) return inputTypes.has('file') || runtimeNames.has('file');
+    if (type === 'pseudo' && (value === '::-webkit-date-and-time-value' || value.startsWith('::-webkit-datetime-edit'))) {
+      return ['date', 'datetime-local', 'month', 'week', 'time'].some(value => inputTypes.has(value));
+    }
+    if (type === 'pseudo' && [':is', ':where', ':has', ':matches'].includes(value)) {
+      return nodes.some(branch => isReachable(branch, liveNames));
+    }
+    return true;
+  });
+}
+
 function partition(container, liveNames) {
-  const result = Object.fromEntries(Object.keys(bundles).map(name => [name, []]));
+  const result = Object.fromEntries(bundleNames.map(name => [name, []]));
   for (const node of container.nodes || []) {
     if (node.type === 'comment') {
       if (node.text.startsWith('!')) result.common.push(node.clone());
     } else if (node.type === 'rule') {
-      const groups = Object.fromEntries(Object.keys(bundles).map(name => [name, []]));
+      const groups = Object.fromEntries(bundleNames.map(name => [name, []]));
       for (const selector of selectorParser().astSync(node.selector).nodes) {
-        // A missing required class or ID makes an upstream branch unreachable.
-        // Functional pseudos, attribute selectors and tag selectors are kept.
-        if (liveNames && selector.nodes.some(({ type, value }) =>
-          (type === 'class' || type === 'id') && !liveNames.has(value) && !runtimeName.test(value))) continue;
+        if (liveNames && !isReachable(selector, liveNames)) continue;
         const name = family(selector);
         if (name) groups[name].push(selector.toString());
       }
@@ -68,7 +93,7 @@ function partition(container, liveNames) {
     } else if (node.type === 'atrule' && node.nodes) {
       const children = partition(node, liveNames);
       for (const name of Object.keys(children)) {
-        if (children[name].length) result[name].push(node.clone({ nodes: children[name] }));
+        if (children[name].length) result[name].push(node.clone({ nodes: [] }).append(children[name]));
       }
     } else if (node.type !== 'atrule' || node.name !== 'charset') {
       result.common.push(node.clone());
@@ -89,22 +114,37 @@ if (!(await readFile(inputs[0], 'utf8')).includes('--bs-body-font-family')) {
   throw new Error('Build the production Jekyll site before running npm run build:css');
 }
 
-const liveNames = new Set();
+const liveNames = { class: new Set(), id: new Set(), tag: new Set(articleElements) };
+const runtimeNames = new Set();
+const liveAttributes = { type: new Set(['checkbox']), role: new Set(['tooltip', 'status']) };
+const inputTypes = new Set(['checkbox']);
+const fileInputPseudos = new Set(['::file-selector-button', '::-webkit-file-upload-button']);
+let hasDatalist = false;
 const variableConsumers = [];
 for await (const html of readSources(site, /\.html$/)) {
-  for (const [, attribute, doubleQuoted, singleQuoted, unquoted] of html.matchAll(/\s(class|id)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi)) {
-    const value = doubleQuoted ?? singleQuoted ?? unquoted;
-    for (const name of value.split(/\s+/)) {
-      const retired = attribute.toLowerCase() === 'id' ? retiredId : retiredClass;
-      if (retired.test(name)) throw new Error(`Restore retired widget styles used by ${attribute}="${value}"`);
-      liveNames.add(name);
+  new Parser({
+    onopentag(tag, attributes) {
+      liveNames.tag.add(tag);
+      for (const [attribute, values] of Object.entries(liveAttributes)) {
+        if (attributes[attribute]) values.add(attributes[attribute]);
+      }
+      if (tag === 'input' && attributes.type) inputTypes.add(attributes.type);
+      if (attributes.list) hasDatalist = true;
+      for (const [attribute, retired] of [['class', retiredClass], ['id', retiredId]]) {
+        const value = attributes[attribute];
+        if (!value) continue;
+        for (const name of value.trim().split(/\s+/)) {
+          if (retired.test(name)) throw new Error(`Restore retired widget styles used by ${attribute}="${value}"`);
+          liveNames[attribute].add(name);
+        }
+      }
+      if (attributes.style) variableConsumers.push(attributes.style);
     }
-  }
-  variableConsumers.push(...(html.match(/style=["'][^"']+["']/g) || []));
+  }).end(html);
 }
-for (const directory of ['_includes', '_layouts', '_javascript', 'assets/js', '_browser-fixtures', 'assets/lib']) {
-  for await (const source of readSources(resolve(root, directory), /(?<!\.min)\.(?:html|m?js|md)$|\.css$/)) {
-    for (const token of source.match(/[\w-]+/g) || []) liveNames.add(token);
+for (const directory of ['_javascript', 'assets/js']) {
+  for await (const source of readSources(resolve(root, directory), /(?<!\.min)\.m?js$/)) {
+    for (const token of source.match(/[\w-]+/g) || []) runtimeNames.add(token);
     variableConsumers.push(source);
   }
 }
@@ -112,6 +152,7 @@ for (const directory of ['_includes', '_layouts', '_javascript', 'assets/js', '_
 const sources = await Promise.all(inputs.map(async path => postcss.parse(await readFile(path, 'utf8'), { from: path })));
 const [upstream, icons, theme, , , code] = sources;
 normalizePalettes(upstream, theme, code);
+removeOverriddenShellRules(upstream);
 icons.walkRules(rule => {
   if (retiredIcon.test(rule.selector)) rule.remove();
   else compactIcon(rule);
@@ -130,7 +171,7 @@ for (const source of sources) {
   }
   for (const name of Object.keys(parts)) bundles[name].append(parts[name]);
 }
-removeUnusedRootVariables(bundles, variableConsumers);
+partitionRootVariables(bundles, variableConsumers);
 
 if (!check) await mkdir(resolve(root, 'assets/css/runtime'), { recursive: true });
 const versions = {};

@@ -1,6 +1,10 @@
 import { test, expect } from '@playwright/test';
 
 test('主题音效仅在手动切换时初始化，区分方向并及时休眠', async ({ page, context }) => {
+  const requests = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.endsWith('/theme-sound.min.js')) requests.push(request.url());
+  });
   await page.addInitScript(() => {
     window.themeAudio = { contexts: 0, starts: [] };
     const NativeAudio = window.AudioContext;
@@ -22,7 +26,12 @@ test('主题音效仅在手动切换时初始化，区分方向并及时休眠',
     };
   });
   await page.goto('./');
+  expect(requests).toHaveLength(0);
   expect(await page.evaluate(() => window.themeAudio.contexts)).toBe(0);
+  await page.locator('#bo-theme-toggle').evaluate(button => button.click());
+  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
+  expect(requests).toHaveLength(0);
+  await page.locator('#bo-theme-toggle').evaluate(button => button.click());
   await page.getByRole('button', { name: '切换为黑暗模式' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
   await expect.poll(() => page.evaluate(() => window.themeAudio.starts)).toEqual([0.95]);
@@ -30,6 +39,7 @@ test('主题音效仅在手动切换时初始化，区分方向并及时休眠',
   await page.getByRole('button', { name: '切换为明亮模式' }).focus();
   await page.keyboard.press('Enter');
   await expect.poll(() => page.evaluate(() => window.themeAudio.starts)).toEqual([0.95, 1.25]);
+  expect(requests).toHaveLength(1);
   expect(await page.evaluate(() => window.themeAudio.contexts)).toBe(1);
   await expect.poll(() => page.evaluate(() => window.themeAudio.context.state)).toBe('suspended');
   const otherTab = await context.newPage();

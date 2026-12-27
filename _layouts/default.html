@@ -22,7 +22,7 @@ layout: compress
 <html
   lang="{{ page.lang | default: site.alt_lang | default: site.lang }}"
   {%- if site.theme_mode == 'light' or site.theme_mode == 'dark' -%}
-    data-bs-theme="{{ site.theme_mode }}"
+    data-bs-theme="{{ site.theme_mode }}" data-fixed-theme
   {%- endif -%}
 >
   {% include head.html lang=lang %}
@@ -81,6 +81,5 @@ layout: compress
       {% include {{ _include_path }} %}
     {% endfor %}
 
-    {% include_cached search-loader.html lang=lang %}
   </body>
 </html>

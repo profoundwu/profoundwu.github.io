@@ -1,72 +1,26 @@
-<script>
-  (() => {
-    const root = document.documentElement;
-    const fixed = root.dataset.bsTheme;
-    const system = matchMedia('(prefers-color-scheme: dark)');
-    const colors = [...document.querySelectorAll('meta[name="theme-color"]')];
-    const palette = { light: colors[0].content, dark: colors[1].content };
-    const listeners = new Set();
-    let preference;
-    let mode;
-
-    const normalize = value => value === 'light' || value === 'dark' ? value : null;
-
-    function apply() {
-      const next = preference || fixed || (system.matches ? 'dark' : 'light');
-      if (mode === next) return;
-      mode = next;
-      root.dataset.bsTheme = mode;
-      colors.forEach(meta => { meta.content = palette[mode]; });
-      listeners.forEach(listener => listener(mode));
-    }
-
-    if (!fixed) {
-      try { preference = normalize(localStorage.getItem('theme')); } catch {}
-      system.addEventListener('change', apply);
-      window.addEventListener('storage', event => {
-        if (event.storageArea !== localStorage || (event.key !== 'theme' && event.key !== null)) return;
-        preference = normalize(event.newValue);
-        apply();
-      });
-    }
-
-    window.BlogTheme = {
-      get mode() { return mode; },
-      set(value) {
-        preference = normalize(value);
-        if (!fixed) {
-          try {
-            if (preference) localStorage.setItem('theme', preference);
-            else localStorage.removeItem('theme');
-          } catch { /* The choice still applies to this page. */ }
-        }
-        apply();
-      },
-      subscribe(listener) { listeners.add(listener); }
+{%- capture bootstrap -%}
+(()=>{
+let e=document.documentElement,t;
+try{t=localStorage.getItem('theme')}catch{}
+e.dataset.bsTheme||=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+{% if page.layout == 'home' %}
+new MutationObserver((_,o)=>{
+let i=document.querySelector('.bo-hero-banner');
+if(!i)return;
+i.parentElement.children[+(e.dataset.bsTheme==='light')].media='all';
+o.disconnect();
+}).observe(e,{childList:true,subtree:true});
+{% endif %}
+})();
+{%- endcapture -%}
+<script>{{ bootstrap | strip_newlines }}</script>
+{% if page.comments and site.comments.provider and site.comments.provider != empty %}
+  <script>
+    window.Theme = {
+      get resolvedTheme() { return document.documentElement.dataset.bsTheme; },
+      isToggleable: !document.documentElement.hasAttribute('data-fixed-theme'),
+      eventId: 'theme-updated',
+      newThemeMap: (light, dark) => ({ light, dark })
     };
-    apply();
-
-    {% if page.comments and site.comments.provider and site.comments.provider != empty %}
-      /* Chirpy's optional comment integrations still consume its legacy theme API. */
-      window.Theme = {
-        get resolvedTheme() { return mode; },
-        isToggleable: !fixed,
-        eventId: 'theme-updated',
-        newThemeMap: (light, dark) => ({ light, dark })
-      };
-      BlogTheme.subscribe(() => window.postMessage({ id: Theme.eventId }, window.location.origin));
-    {% endif %}
-
-    {% if page.layout == 'home' %}
-      {% include home-banner-sources.html %}
-      const preload = document.createElement('link');
-      preload.rel = 'preload';
-      preload.as = 'image';
-      preload.setAttribute('fetchpriority', 'high');
-      /* Browsers without responsive preload support can use the picture's candidates. */
-      preload.setAttribute('imagesrcset', mode === 'dark' ? {{ banner_dark_srcset | jsonify }} : {{ banner_light_srcset | jsonify }});
-      preload.setAttribute('imagesizes', {{ banner_sizes | jsonify }});
-      document.head.append(preload);
-    {% endif %}
-  })();
-</script>
+  </script>
+{% endif %}

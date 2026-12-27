@@ -5,15 +5,26 @@
   {% if main_content contains ' class="popup img-link' %}
     {% assign needs_image_lightbox = true %}
   {% endif %}
-  {% if needs_image_lightbox or page.layout == 'post' or page.image or main_content contains '<img' or main_content contains 'class="highlight"' or page.mermaid %}
+  {% if needs_image_lightbox or page.layout == site.data.style_bundles.article.layout or page.image or main_content contains '<img' or main_content contains 'class="highlight"' or page.mermaid %}
     {% assign needs_article_runtime = true %}
   {% endif %}
 {% endunless %}
 
 {% assign needs_article_styles = needs_article_runtime %}
-{% if main_content contains '<blockquote' or main_content contains '<table' %}
-  {% assign needs_article_styles = true %}
+{% assign needs_index_styles = false %}
+{% if site.data.style_bundles.index.layouts contains page.layout %}
+  {% assign needs_index_styles = true %}
 {% endif %}
+{% unless needs_article_styles %}
+  {% assign markup = main_content | downcase %}
+  {% for element in site.data.style_bundles.article.elements %}
+    {% assign open_tag = element | prepend: '<' %}
+    {% if markup contains open_tag %}
+      {% assign needs_article_styles = true %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endunless %}
 
 {% assign has_lazy_images = false %}
 {% assign image_tags = main_content | split: '<img ' %}

@@ -48,7 +48,6 @@
 .bo-site #sidebar .sidebar-bottom .fa-rss { background: var(--bo-rail-rss-icon); }
 .bo-site #topbar-wrapper { height: 88px; background: var(--bo-header-bg); border-bottom: 1px solid var(--bo-rule-color); }
 .bo-site #topbar { font-size: 12px; padding: 0 8px !important; gap: 24px; }
-.bo-site #breadcrumb { display: none; }
 .bo-header-brand { display: flex; align-items: center; gap: 18px; font-size: 25px; font-weight: 650; white-space: nowrap; color: var(--bo-title-color); border: 0; }
 .bo-header-brand img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 .bo-header-nav { display: flex; gap: 32px; margin-left: auto; align-items: center; }

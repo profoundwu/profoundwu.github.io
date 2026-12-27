@@ -5,7 +5,7 @@ import postcss from 'postcss';
 const explicitLight = ':root[data-bs-theme=light]';
 const explicitDark = ':root[data-bs-theme=dark]';
 const systemRoot = ':root:not([data-bs-theme])';
-const rootSelector = /^(?::root|\[data-bs-theme\])/;
+const rootSelector = /^(?::root(?:\[data-bs-theme(?:=[\w"'-]+)?\]|:not\(\[data-bs-theme\]\))?|\[data-bs-theme(?:=[\w"'-]+)?\])$/;
 const rougeSelector = /^:root(?:\[data-bs-theme=(?:light|dark)\]|:not\(\[data-bs-theme\]\)) \.highlight(?: \.[\w-]+)?$/;
 
 export async function* readSources(directory, extension) {
@@ -18,7 +18,8 @@ export async function* readSources(directory, extension) {
 }
 
 function isPalette(rule) {
-  return rule.nodes.length > 0 && rule.nodes.every(node => node.type === 'decl' && node.prop.startsWith('--'));
+  return rule.nodes.some(node => node.type === 'decl' && node.prop.startsWith('--')) &&
+    rule.nodes.every(node => node.type === 'decl' && (node.prop.startsWith('--') || node.prop === 'color-scheme'));
 }
 
 export function normalizePalettes(upstream, ownedTheme, ownedCode) {
@@ -27,7 +28,7 @@ export function normalizePalettes(upstream, ownedTheme, ownedCode) {
   for (const rule of ownedTheme.nodes) {
     if (rule.type !== 'rule') continue;
     const properties = rule.selector.includes('"dark"') ? dark : light;
-    rule.walkDecls(/^--/, decl => properties.add(decl.prop));
+    rule.walkDecls(/^(?:--|color-scheme$)/, decl => properties.add(decl.prop));
   }
 
   const palettes = [];
@@ -68,6 +69,18 @@ export function normalizePalettes(upstream, ownedTheme, ownedCode) {
   }
 }
 
+export function removeOverriddenShellRules(upstream) {
+  upstream.walkRules(rule => {
+    // journal.css owns these properties at every viewport width.
+    if (rule.selector === '#topbar-wrapper') {
+      rule.walkDecls(/^(?:height|background-color)$/, decl => decl.remove());
+    } else if (rule.selector === 'search') {
+      rule.walkDecls(/^(?:width|max-width|margin-right|border|border-radius|background|padding)$/, decl => decl.remove());
+    } else return;
+    if (!rule.nodes.length) rule.remove();
+  });
+}
+
 export function compactIcon(rule) {
   rule.walkDecls('--bo-icon', decl => {
     const match = decl.value.match(/^url\("data:image\/svg\+xml,(.+)"\)$/);
@@ -77,36 +90,58 @@ export function compactIcon(rule) {
   });
 }
 
-export function removeUnusedRootVariables(bundles, externalSources) {
-  const definitions = new Map();
-  const live = new Set();
-  const references = value => [...value.matchAll(/var\(\s*(--[\w-]+)/g)].map(match => match[1]);
-  for (const value of externalSources) {
-    for (const name of value.match(/--[\w-]+/g) || []) live.add(name);
+export function partitionRootVariables(bundles, externalSources) {
+  const roots = [];
+  const commonUses = new Set();
+  const routeUses = Object.fromEntries(Object.keys(bundles).map(name => [name, new Set()]));
+  const references = value => value.match(/--[\w-]+/g) || [];
+  for (const source of externalSources) {
+    for (const name of references(source)) commonUses.add(name);
   }
-  for (const css of Object.values(bundles)) {
+  bundles.common.walkRules(rule => {
+    if (rule.selectors.every(selector => rootSelector.test(selector))) roots.push(rule);
+  });
+  const rootRules = new Set(roots);
+  for (const [bundle, css] of Object.entries(bundles)) {
     css.walkDecls(decl => {
-      if (decl.prop.startsWith('--') && decl.parent.selectors?.every(selector => rootSelector.test(selector) &&
-          !/[ >+~]/.test(selector))) {
-        const declarations = definitions.get(decl.prop) || [];
-        declarations.push(decl);
-        definitions.set(decl.prop, declarations);
-      } else {
-        for (const name of references(decl.value)) live.add(name);
-      }
+      if (rootRules.has(decl.parent) && decl.prop.startsWith('--')) return;
+      for (const name of references(decl.value)) routeUses[bundle].add(name);
     });
   }
-  // A Set iterator also visits dependencies discovered while walking it.
-  for (const name of live) {
-    for (const decl of definitions.get(name) || []) {
-      for (const dependency of references(decl.value)) live.add(dependency);
+  for (const name of commonUses) routeUses.common.add(name);
+
+  const dependencies = new Map();
+  for (const rule of roots) {
+    rule.walkDecls(/^--/, decl => {
+      const names = dependencies.get(decl.prop) || new Set();
+      for (const name of references(decl.value)) names.add(name);
+      dependencies.set(decl.prop, names);
+    });
+  }
+  for (const uses of Object.values(routeUses)) {
+    for (const name of uses) {
+      for (const dependency of dependencies.get(name) || []) uses.add(dependency);
     }
   }
-  for (const [name, declarations] of definitions) {
-    if (!live.has(name)) for (const decl of declarations) decl.remove();
+
+  const routePalettes = Object.fromEntries(Object.keys(bundles).filter(name => name !== 'common')
+    .map(name => [name, postcss.root()]));
+  for (const rule of roots) {
+    for (const [name, palette] of Object.entries(routePalettes)) {
+      const declarations = rule.nodes.filter(decl => routeUses[name].has(decl.prop) && !routeUses.common.has(decl.prop));
+      if (!declarations.length) continue;
+      const clone = rule.clone({ nodes: [] }).append(declarations.map(decl => decl.clone()));
+      if (rule.parent.type === 'root') palette.append(clone);
+      else palette.append(rule.parent.clone({ nodes: [] }).append(clone));
+    }
+    rule.walkDecls(/^--/, decl => {
+      if (!routeUses.common.has(decl.prop)) decl.remove();
+    });
+    if (!rule.nodes.length) {
+      const parent = rule.parent;
+      rule.remove();
+      if (parent.type === 'atrule' && !parent.nodes.length) parent.remove();
+    }
   }
-  for (const css of Object.values(bundles)) {
-    css.walkRules(rule => { if (!rule.nodes.length) rule.remove(); });
-    css.walkAtRules('media', rule => { if (!rule.nodes?.length) rule.remove(); });
-  }
+  for (const [name, palette] of Object.entries(routePalettes)) bundles[name].prepend(palette);
 }

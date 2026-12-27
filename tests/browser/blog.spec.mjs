@@ -85,7 +85,10 @@ test('首页在样式表返回前就请求当前主题横幅', async ({ page }) 
   const bannerRequest = page.waitForRequest(/\/home-journal-dark(?:-\d+)?\.webp$/, { timeout: 5000 });
   const navigation = page.goto('./', { waitUntil: 'commit' });
   try {
-    await Promise.all([navigation, bannerRequest]);
+    const [response] = await Promise.all([navigation, bannerRequest]);
+    const html = await response.text();
+    expect(html.match(/home-journal-light-480\.webp/g)).toHaveLength(1);
+    expect(html.match(/home-journal-dark-480\.webp/g)).toHaveLength(1);
   } finally {
     releaseStylesheet();
   }
@@ -294,6 +297,14 @@ test('普通页面的行内代码保留共享样式', async ({ page }) => {
   await expect(inline).toHaveCSS('border-radius', '6px');
 });
 
+test('普通页面的表格和引用按需加载正文样式', async ({ page }) => {
+  await page.goto('browser-fixtures/standalone-rich-text/');
+  await expect(page.locator('link[href*="/runtime/article.min.css?"]')).toHaveCount(1);
+  await expect(page.locator('script[src*="/runtime/article.min.js"]')).toHaveCount(0);
+  await expect(page.locator('main blockquote')).toHaveCSS('border-left-width', '3px');
+  await expect(page.locator('main .table-wrapper table')).toBeVisible();
+});
+
 for (const [name, route] of [['首页', './'], ['专题', 'categories/'], ['归档', 'archives/']]) {
   test(`${name}手机关闭按钮触屏无外框、键盘有焦点提示`, async ({ page, isMobile }) => {
     test.skip(!isMobile, '手机抽屉导航');
@@ -456,11 +467,15 @@ test('搜索文章后可以返回首页列表', async ({ page, isMobile }) => {
   await expect(page.locator('.bo-post-link').first()).toBeVisible();
 });
 
-test('搜索库失败可重试且加载期间使用最新查询', async ({ page, isMobile }) => {
+test('索引首次聚焦才请求，失败可重试且加载期间使用最新查询', async ({ page, isMobile }) => {
   let requests = 0;
+  const legacyRequests = [];
+  page.on('request', request => {
+    if (request.url().includes('simple-jekyll-search')) legacyRequests.push(request.url());
+  });
   let release;
   const gate = new Promise(resolve => { release = resolve; });
-  await page.route('**/simple-jekyll-search.min.js', async route => {
+  await page.route('**/assets/js/data/search.json', async route => {
     requests++;
     if (requests === 1) await route.fulfill({ status: 503, body: '' });
     else {
@@ -484,6 +499,10 @@ test('搜索库失败可重试且加载期间使用最新查询', async ({ page,
   release();
   await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
   expect(requests).toBe(2);
+  expect(legacyRequests).toEqual([]);
+  const summary = await page.locator('#search-results article > p').first().innerText();
+  expect(summary.length).toBeGreaterThan(0);
+  expect(summary.length).toBeLessThanOrEqual(200);
 });
 
 test('归档无需日期库且搜索和主题切换正常', async ({ page, isMobile }) => {
