@@ -1,33 +1,13 @@
-import Tooltip from 'bootstrap/js/src/tooltip.js';
 import '../assets/js/toc-navigation.js';
 import { copyText } from './clipboard.js';
 import { initLightbox } from './lightbox.js';
+import { initTooltips } from './tooltip.js';
 
-// Delegate date/share hints; child instances are created on first hover/focus.
-if (document.querySelector('[data-bs-toggle="tooltip"]')) {
-  new Tooltip(document.body, { selector: '[data-bs-toggle="tooltip"]' });
-}
-
-const copyTimers = new WeakMap();
+const tooltips = initTooltips();
 function showCopyResult(button, copied) {
-  const original = button.getAttribute('data-bs-original-title') || button.dataset.bsTitle || '';
-  const icon = button.querySelector('i');
-  const codeButton = button.matches('.code-header > button');
   const message = copied ? button.dataset.titleSucceed : '复制失败，请手动复制';
-  // Bootstrap also requires a nonempty title when setContent supplies the body.
-  const tooltip = Tooltip.getOrCreateInstance(button, {
-    placement: 'left', trigger: 'manual', title: original || message
-  });
-  clearTimeout(copyTimers.get(button));
-  if (copied && codeButton) icon.className = 'fas fa-check';
-  tooltip.setContent({ '.tooltip-inner': message });
-  tooltip.show();
-  copyTimers.set(button, setTimeout(() => {
-    tooltip.hide();
-    tooltip.setContent({ '.tooltip-inner': original });
-    if (codeButton) icon.className = 'far fa-clipboard';
-    copyTimers.delete(button);
-  }, 2000));
+  const successIcon = copied && button.matches('.code-header > button') ? button.querySelector('i') : null;
+  tooltips.flash(button, message, button.dataset.bsPlacement || 'left', successIcon);
 }
 
 const codeButtons = document.querySelectorAll('.code-header > button');
@@ -38,7 +18,6 @@ codeButtons.forEach(button => {
     const copied = code ? await copyText(code.textContent) : false;
     showCopyResult(button, copied);
   });
-  button.addEventListener('mouseleave', () => Tooltip.getInstance(button)?.hide());
 });
 
 const copyLink = document.getElementById('copy-link');

@@ -885,9 +885,37 @@ test('文章日期提示和分享链接复制正常', async ({ page, context }) 
   await page.mouse.move(0, 0);
   await expect(page.getByRole('tooltip')).not.toBeVisible();
   const copy = page.getByRole('button', { name: 'Copy link', exact: true });
+  await copy.hover();
+  await expect(page.getByRole('tooltip')).toHaveText(await copy.getAttribute('data-bs-title'));
   await copy.click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
   await expect(page.getByRole('tooltip')).toHaveText(await copy.getAttribute('data-title-succeed'));
+});
+
+test('键盘可读出日期提示，提示在视口内并可用 Escape 关闭', async ({ page, isMobile }) => {
+  await openArticle(page);
+  const date = page.locator('article time[data-bs-toggle="tooltip"]').first();
+  if (isMobile) {
+    await date.tap();
+    await expect(page.getByRole('tooltip')).toHaveCount(0);
+  }
+  await date.evaluate(element => {
+    element.blur();
+    element.style.cssText = 'position:fixed;left:0;bottom:0;z-index:1050';
+    element.setAttribute('aria-describedby', 'existing-description');
+  });
+  await page.keyboard.press('Tab');
+  await date.focus();
+  const tooltip = page.getByRole('tooltip');
+  await expect(tooltip).toHaveText(await date.getAttribute('data-bs-title'));
+  const id = await tooltip.getAttribute('id');
+  await expect(date).toHaveAttribute('aria-describedby', `existing-description ${id}`);
+  await expect(tooltip).toHaveClass(/\bbs-tooltip-top\b/);
+  await expect(tooltip).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press('Escape');
+  await expect(tooltip).toHaveCount(0);
+  await expect(date).toBeFocused();
+  await expect(date).toHaveAttribute('aria-describedby', 'existing-description');
 });
 
 for (const mode of ['unavailable', 'rejected']) {

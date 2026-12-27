@@ -16,22 +16,10 @@ const result = await build({
   target: 'es2020',
   charset: 'utf8',
   legalComments: 'eof',
-  metafile: true,
   write: false
 });
 
-if (Object.keys(result.metafile.inputs).some(path => /bootstrap\/js\/src\/(collapse|dropdown)\.js$/.test(path))) {
-  throw new Error('Legacy navigation must not be included in the page runtime');
-}
-const licenses = await Promise.all([
-  readFile(resolve(root, 'node_modules/bootstrap/LICENSE'), 'utf8'),
-  readFile(resolve(root, 'node_modules/@popperjs/core/LICENSE.md'), 'utf8')
-]);
-const artifacts = [...result.outputFiles, {
-  path: resolve(root, 'assets/js/runtime/LICENSES.txt'),
-  contents: Buffer.from(`Bootstrap\n${licenses[0]}\n\nPopper\n${licenses[1]}`)
-}];
-for (const output of artifacts) {
+for (const output of result.outputFiles) {
   if (check) {
     const current = await readFile(output.path);
     if (!current.equals(output.contents)) throw new Error(`Rebuild ${output.path} with npm run build:js`);

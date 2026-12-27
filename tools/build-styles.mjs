@@ -152,13 +152,13 @@ for (const [name, css] of Object.entries(bundles)) {
 }
 const manifestPath = resolve(root, '_data/style_versions.json');
 const manifest = `${JSON.stringify(versions, null, 2)}\n`;
-const licenses = `Chirpy\n${await readFile(resolve(root, 'LICENSE'), 'utf8')}\n\nBootstrap\n${await readFile(resolve(root, 'node_modules/bootstrap/LICENSE'), 'utf8')}`;
-const licensePath = resolve(root, 'assets/css/runtime/LICENSES.txt');
 if (check) {
-  if (await readFile(licensePath, 'utf8') !== licenses) throw new Error('Rebuild CSS dependency licenses');
+  const license = 'assets/css/runtime/LICENSES.txt';
+  if (!(await readFile(resolve(root, license))).equals(await readFile(resolve(site, license)))) {
+    throw new Error('Rebuild the Jekyll site to publish the CSS dependency licenses');
+  }
   if (await readFile(manifestPath, 'utf8') !== manifest) throw new Error(`Rebuild ${manifestPath} with npm run build:css`);
 } else {
-  await writeFile(licensePath, licenses);
   await writeFile(manifestPath, manifest);
   console.log('Rebuild the Jekyll site to publish the styles and their URLs together.');
 }
