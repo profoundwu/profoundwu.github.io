@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('主题音效仅在手动切换时初始化，区分方向并及时休眠', async ({ page }) => {
+test('主题音效仅在手动切换时初始化，区分方向并及时休眠', async ({ page, context }) => {
   await page.addInitScript(() => {
     window.themeAudio = { contexts: 0, starts: [] };
     const NativeAudio = window.AudioContext;
@@ -32,10 +32,14 @@ test('主题音效仅在手动切换时初始化，区分方向并及时休眠',
   await expect.poll(() => page.evaluate(() => window.themeAudio.starts)).toEqual([0.95, 1.25]);
   expect(await page.evaluate(() => window.themeAudio.contexts)).toBe(1);
   await expect.poll(() => page.evaluate(() => window.themeAudio.context.state)).toBe('suspended');
-  await page.evaluate(() => window.dispatchEvent(new StorageEvent('storage', { key: 'theme', newValue: 'dark' })));
+  const otherTab = await context.newPage();
+  await otherTab.goto(page.url());
+  await otherTab.evaluate(() => localStorage.setItem('theme', 'dark'));
   await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
   expect(await page.evaluate(() => window.themeAudio.starts)).toEqual([0.95, 1.25]);
+  await otherTab.close();
   await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
   expect(await page.evaluate(() => window.themeAudio.contexts)).toBe(0);
 });
 

@@ -10,7 +10,7 @@ const test = base.extend({
     const legacyStyles = [];
     page.on('pageerror', error => errors.push(error.stack || error.message));
     page.on('request', request => {
-      if (/\/assets\/js\/dist\/(home|post|page|misc|commons|categories)\.min\.js|\/assets\/lib\/(dayjs|clipboard)\//.test(request.url())) {
+      if (/\/assets\/js\/dist\/(home|post|page|misc|commons|categories|theme)\.min\.js|\/assets\/lib\/(dayjs|clipboard)\//.test(request.url())) {
         legacyScripts.push(request.url());
       }
       if (/\/assets\/css\/(jekyll-theme-chirpy|icons|themes|light-air|journal)\.css(?:[?#]|$)/.test(request.url())) {
@@ -59,6 +59,24 @@ async function expectBanner(page, mode) {
   expect(src.origin).toBe(new URL(page.url()).origin);
   return src.pathname.split('/').pop();
 }
+
+test('首页在样式表返回前就请求当前主题横幅', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  const requests = trackBannerRequests(page);
+  const { promise: stylesheetReleased, resolve: releaseStylesheet } = Promise.withResolvers();
+  await page.route(/\/assets\/css\/runtime\/common\.min\.css/, async route => {
+    await stylesheetReleased;
+    await route.continue();
+  });
+  const bannerRequest = page.waitForRequest(/\/home-journal-dark(?:-\d+)?\.webp$/, { timeout: 5000 });
+  const navigation = page.goto('./', { waitUntil: 'commit' });
+  try {
+    await Promise.all([navigation, bannerRequest]);
+  } finally {
+    releaseStylesheet();
+  }
+  expect(requests).toEqual([await expectBanner(page, 'dark')]);
+});
 
 for (const mode of ['light', 'dark']) {
   test(`首页横幅首次打开和手动覆盖系统 ${mode} 时只请求当前主题`, async ({ page }) => {

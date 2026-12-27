@@ -60,10 +60,9 @@ document.querySelectorAll('article img').forEach(image => {
 });
 
 if (typeof GLightbox === 'function' && document.querySelector('.popup')) {
-  const selector = () => Theme.isDark ? '.popup:not(.light)' : '.popup:not(.dark)';
+  const selector = () => BlogTheme.mode === 'dark' ? '.popup:not(.light)' : '.popup:not(.dark)';
   let gallery = GLightbox({ selector: selector() });
-  window.addEventListener('message', event => {
-    if (event.source !== window || event.data?.id !== Theme.eventId) return;
+  BlogTheme.subscribe(() => {
     gallery.destroy();
     gallery = GLightbox({ selector: selector() });
   });
@@ -84,13 +83,11 @@ if (typeof mermaid !== 'undefined') {
       diagram.textContent = source;
       diagram.removeAttribute('data-processed');
     });
-    mermaid.initialize({ startOnLoad: false, theme: Theme.isDark ? 'dark' : 'default' });
+    mermaid.initialize({ startOnLoad: false, theme: BlogTheme.mode === 'dark' ? 'dark' : 'default' });
     mermaid.run({ nodes: diagrams.map(item => item.diagram) });
   };
   if (diagrams.length) {
     render();
-    window.addEventListener('message', event => {
-      if (event.source === window && event.data?.id === Theme.eventId) render();
-    });
+    BlogTheme.subscribe(render);
   }
 }
