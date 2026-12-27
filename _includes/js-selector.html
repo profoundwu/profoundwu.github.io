@@ -4,10 +4,6 @@
 
 {% assign urls = '' %}
 
-{% if needs_image_lightbox %}
-  {% assign urls = urls | append: ',' | append: site.data.origin[type].glightbox.js %}
-{% endif %}
-
 {% if site.toc and page.toc %}
   {% if content contains '<h2' or content contains '<h3' %}
     {% assign urls = urls | append: ',' | append: site.data.origin[type].toc.js %}
@@ -23,7 +19,12 @@
 
 <script defer src="{{ '/assets/js/runtime/common.min.js' | relative_url }}"></script>
 {% if needs_article_runtime %}
-  <script defer src="{{ '/assets/js/runtime/article.min.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/runtime/article.min.js' | relative_url }}"
+    {%- if needs_image_lightbox %}
+      data-lightbox-css="{{ site.data.origin[type].glightbox.css | relative_url | escape }}"
+      data-lightbox-js="{{ site.data.origin[type].glightbox.js | relative_url | escape }}"
+    {%- endif %}
+  ></script>
 {% endif %}
 {% if page.layout == 'categories' %}
   <script defer src="{{ '/assets/js/topics-toggle.js' | relative_url }}"></script>

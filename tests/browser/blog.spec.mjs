@@ -658,7 +658,7 @@ test('首屏避免图标字体和搜索索引，搜索失败后可以重试', as
 });
 
 
-test('文章灯箱、占位图与 Mermaid 跟随主题切换', async ({ page }) => {
+test('文章灯箱按需加载，图库和 Mermaid 跟随主题切换', async ({ page, isMobile }) => {
   const requested = [];
   page.on('request', request => {
     const file = new URL(request.url()).pathname.match(/\/glightbox\.min\.(css|js)$/)?.[1];
@@ -666,25 +666,48 @@ test('文章灯箱、占位图与 Mermaid 跟随主题切换', async ({ page }) 
   });
   const response = await page.goto('browser-fixtures/article-media/');
   expect(response.status()).toBe(200);
-  expect(requested.sort()).toEqual(['css', 'js']);
+  expect(requested).toEqual([]);
   const node = page.locator('.mermaid .node rect').first();
   await expect(node).toBeVisible();
   const lightFill = await node.evaluate(element => getComputedStyle(element).fill);
   const preview = page.locator('img[alt="Preview fixture"]');
   await expect.poll(() => preview.evaluate(image => image.complete && image.naturalWidth)).toBe(192);
   await expect(preview.locator('..')).not.toHaveClass(/blur/);
-  await page.locator('a.popup.light').click();
-  await expect(page.locator('.glightbox-container')).toBeVisible();
+  const { promise: stylesheetReleased, resolve: releaseStylesheet } = Promise.withResolvers();
+  await page.route('**/glightbox.min.css', async route => {
+    await stylesheetReleased;
+    await route.continue();
+  });
+  const lightbox = page.locator('.glightbox-container');
+  const lightImage = page.locator('a.popup.light');
+  try {
+    if (isMobile) await lightImage.tap();
+    else await lightImage.click();
+    await expect.poll(() => [...requested].sort()).toEqual(['css', 'js']);
+    await expect(lightbox).toHaveCount(0);
+    expect(page.url()).toMatch(/\/browser-fixtures\/article-media\/$/);
+  } finally {
+    releaseStylesheet();
+  }
+  await expect(lightbox).toBeVisible();
   await expect(page.locator('.gslide')).toHaveCount(2);
   await page.keyboard.press('Escape');
   await expect(page.locator('.glightbox-container')).not.toBeVisible();
   await page.getByRole('button', { name: '切换为黑暗模式' }).click();
   await expect(node).not.toHaveCSS('fill', lightFill);
-  await page.locator('a.popup.dark').click();
-  await expect(page.locator('.glightbox-container')).toBeVisible();
+  await page.locator('a.popup.dark').press('Enter');
+  await expect(lightbox).toBeVisible();
   await expect(page.locator('.gslide')).toHaveCount(2);
   await page.keyboard.press('Escape');
-  await expect(page.locator('.glightbox-container')).not.toBeVisible();
+  await expect(lightbox).not.toBeVisible();
+  expect(requested.sort()).toEqual(['css', 'js']);
+});
+
+test('灯箱资源加载失败时仍可打开原图', async ({ page }) => {
+  await page.route('**/glightbox.min.js', route => route.abort());
+  await page.goto('browser-fixtures/article-media/');
+  await page.locator('a.popup.light').press('Enter');
+  await expect(page).toHaveURL(/\/assets\/img\/avatar-96\.webp$/);
 });
 
 test('普通页面的链接图片保留原链接和旧浏览器的懒加载回退', async ({ page }) => {

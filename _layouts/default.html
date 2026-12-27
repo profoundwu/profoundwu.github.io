@@ -16,11 +16,7 @@ layout: compress
   {%- endif -%}
 {%- endcapture -%}
 
-{% comment %} Chirpy adds this class prefix to the links it creates for expandable images. {% endcomment %}
-{% assign needs_image_lightbox = false %}
-{% if main_content contains ' class="popup img-link' %}
-  {% assign needs_image_lightbox = true %}
-{% endif %}
+{% include page-capabilities.html %}
 
 <!-- `site.alt_lang` can specify a language different from the UI -->
 <html

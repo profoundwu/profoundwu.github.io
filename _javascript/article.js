@@ -1,6 +1,7 @@
 import Tooltip from 'bootstrap/js/src/tooltip.js';
 import '../assets/js/toc-navigation.js';
 import { copyText } from './clipboard.js';
+import { initLightbox } from './lightbox.js';
 
 // Delegate date/share hints; child instances are created on first hover/focus.
 if (document.querySelector('[data-bs-toggle="tooltip"]')) {
@@ -59,14 +60,7 @@ document.querySelectorAll('article img').forEach(image => {
   finish();
 });
 
-if (typeof GLightbox === 'function' && document.querySelector('.popup')) {
-  const selector = () => BlogTheme.mode === 'dark' ? '.popup:not(.light)' : '.popup:not(.dark)';
-  let gallery = GLightbox({ selector: selector() });
-  BlogTheme.subscribe(() => {
-    gallery.destroy();
-    gallery = GLightbox({ selector: selector() });
-  });
-}
+initLightbox(document.currentScript.dataset);
 
 if (typeof mermaid !== 'undefined') {
   // Keep source text outside Mermaid's generated SVG for theme changes.

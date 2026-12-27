@@ -1,0 +1,31 @@
+{% comment %} Chirpy adds this class prefix to links for expandable images. {% endcomment %}
+{% assign needs_image_lightbox = false %}
+{% assign needs_article_runtime = false %}
+{% unless page.layout == 'home' %}
+  {% if main_content contains ' class="popup img-link' %}
+    {% assign needs_image_lightbox = true %}
+  {% endif %}
+  {% if needs_image_lightbox or page.layout == 'post' or page.image or main_content contains '<img' or main_content contains 'class="highlight"' or page.mermaid %}
+    {% assign needs_article_runtime = true %}
+  {% endif %}
+{% endunless %}
+
+{% assign needs_article_styles = needs_article_runtime %}
+{% if main_content contains '<blockquote' or main_content contains '<table' %}
+  {% assign needs_article_styles = true %}
+{% endif %}
+
+{% assign has_lazy_images = false %}
+{% assign image_tags = main_content | split: '<img ' %}
+{% for image_tag in image_tags offset: 1 %}
+  {% assign image_attributes = image_tag | split: '>' | first | prepend: ' ' | append: ' ' %}
+  {% if image_attributes contains ' loading="lazy"' or image_attributes contains " loading='lazy'" or image_attributes contains ' loading=lazy ' %}
+    {% assign has_lazy_images = true %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% assign has_embeds = false %}
+{% if main_content contains '<iframe' %}
+  {% assign has_embeds = true %}
+{% endif %}

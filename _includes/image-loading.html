@@ -1,18 +1,3 @@
-{% assign has_lazy_images = false %}
-{% assign image_tags = main_content | split: '<img ' %}
-{% for image_tag in image_tags offset: 1 %}
-  {% assign image_attributes = image_tag | split: '>' | first | prepend: ' ' | append: ' ' %}
-  {% if image_attributes contains ' loading="lazy"' or image_attributes contains " loading='lazy'" or image_attributes contains ' loading=lazy ' %}
-    {% assign has_lazy_images = true %}
-    {% break %}
-  {% endif %}
-{% endfor %}
-
-{% assign has_embeds = false %}
-{% if main_content contains '<iframe' %}
-  {% assign has_embeds = true %}
-{% endif %}
-
 {% if has_lazy_images or has_embeds %}
   <script>
     (() => {

@@ -1,14 +1,4 @@
 <head>
-  {% assign needs_article_runtime = needs_image_lightbox %}
-  {% if page.layout != 'home' %}
-    {% if page.layout == 'post' or page.image or content contains '<img' or content contains 'class="highlight"' or page.mermaid %}
-      {% assign needs_article_runtime = true %}
-    {% endif %}
-  {% endif %}
-  {% assign needs_article_styles = needs_article_runtime %}
-  {% if content contains '<blockquote' or content contains '<table' %}
-    {% assign needs_article_styles = true %}
-  {% endif %}
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfcfd">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11151d">
@@ -107,11 +97,6 @@
   {% endif %}
 
   {% include image-loading.html %}
-
-  {% if needs_image_lightbox %}
-    <!-- Image Popup -->
-    <link rel="stylesheet" href="{{ site.data.origin[type].glightbox.css | relative_url }}">
-  {% endif %}
 
   <!-- Scripts -->
 
