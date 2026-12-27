@@ -610,7 +610,7 @@ test('首屏避免图标字体和搜索索引，搜索失败后可以重试', as
       : route.continue();
   });
   await page.goto('./');
-  expect(requested.some(path => /search\.json|simple-jekyll-search|loading-attribute-polyfill|relativeTime|\.woff2?$/.test(path))).toBe(false);
+  expect(requested.some(path => /search\.json|simple-jekyll-search|loading-attribute-polyfill|glightbox\.min\.|relativeTime|\.woff2?$/.test(path))).toBe(false);
   await expect(page.locator('meta[name="viewport"]')).not.toHaveAttribute('content', /user-scalable=no/);
   const title = await page.locator('.bo-post-link h3').first().innerText();
   if (isMobile) await page.getByRole('button', { name: '打开搜索' }).click();
@@ -622,24 +622,14 @@ test('首屏避免图标字体和搜索索引，搜索失败后可以重试', as
 
 
 test('文章灯箱、占位图与 Mermaid 跟随主题切换', async ({ page }) => {
-  // Exercise optional media through the real article shell and runtime entry.
-  await page.route('**/posts/write-prompts-like-assigning-tasks-to-an-intern/', async route => {
-    const response = await route.fetch();
-    const base = new URL('../../', route.request().url());
-    const asset = path => new URL(`assets/${path}`, base).pathname;
-    const libraries = `<link rel="stylesheet" href="${asset('lib/glightbox/glightbox.min.css')}">
-      <script defer src="${asset('lib/glightbox/glightbox.min.js')}"></script>
-      <script defer src="${asset('lib/mermaid/mermaid.min.js')}"></script>`;
-    const media = `<p><a class="popup img-link light shimmer" href="${asset('img/avatar-96.webp')}"><img src="${asset('img/avatar-96.webp')}" alt="Light fixture" loading="lazy" width="96" height="96"></a></p>
-      <p><a class="popup img-link dark shimmer" href="${asset('img/avatar-192.webp')}"><img src="${asset('img/avatar-192.webp')}" alt="Dark fixture" loading="lazy" width="96" height="96"></a></p>
-      <p><a class="popup img-link blur" href="${asset('img/avatar-192.webp')}"><img data-src="${asset('img/avatar-192.webp')}" data-lqip="true" src="${asset('img/avatar-96.webp')}" alt="Preview fixture" width="96" height="96"></a></p>
-      <pre><code class="language-mermaid">flowchart LR\n A[Start] --&gt; B[Done]</code></pre>`;
-    const body = (await response.text())
-      .replace(/(<script defer src="[^"]*\/assets\/js\/runtime\/article\.min\.js"><\/script>)/, `${libraries}$1`)
-      .replace('<div class="content">', `<div class="content">${media}`);
-    await route.fulfill({ response, body });
+  const requested = [];
+  page.on('request', request => {
+    const file = new URL(request.url()).pathname.match(/\/glightbox\.min\.(css|js)$/)?.[1];
+    if (file) requested.push(file);
   });
-  await openArticle(page);
+  const response = await page.goto('browser-fixtures/article-media/');
+  expect(response.status()).toBe(200);
+  expect(requested.sort()).toEqual(['css', 'js']);
   const node = page.locator('.mermaid .node rect').first();
   await expect(node).toBeVisible();
   const lightFill = await node.evaluate(element => getComputedStyle(element).fill);
@@ -658,6 +648,23 @@ test('文章灯箱、占位图与 Mermaid 跟随主题切换', async ({ page }) 
   await expect(page.locator('.gslide')).toHaveCount(2);
   await page.keyboard.press('Escape');
   await expect(page.locator('.glightbox-container')).not.toBeVisible();
+});
+
+test('普通页面的链接图片保留原链接和旧浏览器的懒加载回退', async ({ page }) => {
+  await page.addInitScript(() => { delete HTMLImageElement.prototype.loading; });
+  const requested = [];
+  page.on('request', request => requested.push(new URL(request.url()).pathname));
+  const response = await page.goto('browser-fixtures/linked-image/');
+  expect(response.status()).toBe(200);
+  const image = page.getByRole('img', { name: 'Linked fixture' });
+  await expect(image).toHaveAttribute('loading', 'lazy');
+  const link = page.getByRole('link', { name: 'Linked fixture' });
+  await expect(link).toHaveAttribute('href', /\/about\/$/);
+  await expect(link).not.toHaveClass(/\bpopup\b/);
+  expect(requested.filter(path => /loading-attribute-polyfill.*\.min\.(css|js)$/.test(path))).toHaveLength(2);
+  expect(requested.some(path => /glightbox\.min\./.test(path))).toBe(false);
+  await link.click();
+  await expect(page).toHaveURL(/\/about\/$/);
 });
 
 for (const mode of ['light', 'dark']) {

@@ -1,10 +1,23 @@
-{% if page.image or content contains '<img' or content contains '<iframe' %}
+{% assign has_lazy_images = false %}
+{% assign image_tags = main_content | split: '<img ' %}
+{% for image_tag in image_tags offset: 1 %}
+  {% assign image_attributes = image_tag | split: '>' | first | prepend: ' ' | append: ' ' %}
+  {% if image_attributes contains ' loading="lazy"' or image_attributes contains " loading='lazy'" or image_attributes contains ' loading=lazy ' %}
+    {% assign has_lazy_images = true %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% assign has_embeds = false %}
+{% if main_content contains '<iframe' %}
+  {% assign has_embeds = true %}
+{% endif %}
+
+{% if has_lazy_images or has_embeds %}
   <script>
     (() => {
-      const needsImages = {% if page.image or content contains '<img' %}true{% else %}false{% endif %}
-        && !('loading' in HTMLImageElement.prototype);
-      const needsFrames = {% if content contains '<iframe' %}true{% else %}false{% endif %}
-        && !('loading' in HTMLIFrameElement.prototype);
+      const needsImages = {{ has_lazy_images }} && !('loading' in HTMLImageElement.prototype);
+      const needsFrames = {{ has_embeds }} && !('loading' in HTMLIFrameElement.prototype);
       if (!needsImages && !needsFrames) return;
       const stylesheet = document.createElement('link');
       stylesheet.rel = 'stylesheet';

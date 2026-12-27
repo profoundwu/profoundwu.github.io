@@ -8,6 +8,20 @@ layout: compress
 
 {% include lang.html %}
 
+{%- capture main_content -%}
+  {%- if layout.layout == 'default' and page.layout != 'home' -%}
+    {% include refactor-content.html content=content lang=lang %}
+  {%- else -%}
+    {{ content }}
+  {%- endif -%}
+{%- endcapture -%}
+
+{% comment %} Chirpy adds this class prefix to the links it creates for expandable images. {% endcomment %}
+{% assign needs_image_lightbox = false %}
+{% if main_content contains ' class="popup img-link' %}
+  {% assign needs_image_lightbox = true %}
+{% endif %}
+
 <!-- `site.alt_lang` can specify a language different from the UI -->
 <html
   lang="{{ page.lang | default: site.alt_lang | default: site.lang }}"
@@ -30,11 +44,7 @@ layout: compress
             <div class="bo-reading-edge" aria-hidden="true"><div class="bo-reading-rule"></div></div>
           {% endif %}
           <main aria-label="Main Content" class="bo-main">
-            {% if layout.layout == 'default' and page.layout != 'home' %}
-              {% include refactor-content.html content=content lang=lang %}
-            {% else %}
-              {{ content }}
-            {% endif %}
+            {{ main_content }}
           </main>
 
           <aside aria-label="文章目录" id="panel-wrapper">

@@ -68,9 +68,10 @@ bundle exec htmlproofer _site --disable-external --allow-hash-href
 
 ## 浏览器回归检查
 
-安装 Node.js 22，完成上面的生产构建后运行：
+安装 Node.js 22，用浏览器测试配置构建站点后运行：
 
 ```sh
+JEKYLL_ENV=production bundle exec jekyll build --config _config.yml,tests/browser/jekyll.yml
 npm ci
 npx playwright install chromium webkit
 npm run test:e2e
@@ -81,7 +82,7 @@ npm run test:e2e
 Ruby 通过 Docker 运行时，可先构建，再在宿主机运行上述 npm 命令：
 
 ```sh
-docker run --rm -v "$PWD:/site" -w /site -e BUNDLE_PATH=/site/vendor/bundle -e JEKYLL_ENV=production ruby:3.4-bookworm bundle exec jekyll build
+docker run --rm -v "$PWD:/site" -w /site -e BUNDLE_PATH=/site/vendor/bundle -e JEKYLL_ENV=production ruby:3.4-bookworm bundle exec jekyll build --config _config.yml,tests/browser/jekyll.yml
 ```
 
 默认检查 `_site/`。使用其他构建目录可设置 `E2E_SITE_DIR`；构建使用非空 `baseurl` 时，还须将相同前缀传给测试，例如 `E2E_BASE_PATH=/blog npm run test:e2e`。测试使用本机 4173 端口，端口被占用时会停止，避免误测其他站点。
@@ -106,7 +107,7 @@ PR 和正式部署前均执行同一套检查，失败会阻止发布。失败�
 - `_layouts/home.html`：首页横幅、空状态和文章列表，保留每页 5 篇的分页。
 - `_includes/topbar.html`：顶部导航与搜索。
 - `assets/css/icons.css`：轻量 SVG 图标，保留 Chirpy 的图标类名以兼容交互。
-- `_includes/head.html`、`_includes/js-selector.html`：基于 Chirpy 7.6 的资源入口覆写；主题升级时对照上游检查。图片灯箱只在含图片的页面加载。
+- `_includes/head.html`、`_includes/js-selector.html`：基于 Chirpy 7.6 覆写资源入口。主题升级时对照上游检查。生成的正文含可放大图片链接时，页面才加载灯箱样式和脚本。
 - `_includes/datetime.html`：按站点时区在构建时生成日期、完整时间提示和 `datetime` 属性。格式在 `_data/locales/zh-CN.yml` 中配置；页面不再请求 Day.js 或在初始化时改写日期。
 - `_javascript/common.js`、`_javascript/article.js`：公共页面与文章的脚本入口，只导入实际使用的行为；Bootstrap 仅保留文章提示所需的 Tooltip，不再加载继承主题的整页脚本。
 - `_javascript/clipboard.js`：代码和分享链接共用原生剪贴板写入；不可用或失败时尝试选区复制，随后恢复焦点与选区，失败则提示手动复制。页面不再请求 Clipboard.js。

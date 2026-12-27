@@ -4,16 +4,8 @@
 
 {% assign urls = '' %}
 
-{% if page.layout == 'post' or page.layout == 'page' or page.layout == 'home' %}
-  {% unless page.layout == 'home' %}
-    <!-- Load the lightbox only for pages containing images. -->
-    {% if page.image or content contains '<img' %}
-    {% assign urls = urls
-      | append: ','
-      | append: site.data.origin[type].glightbox.js
-    %}
-    {% endif %}
-  {% endunless %}
+{% if needs_image_lightbox %}
+  {% assign urls = urls | append: ',' | append: site.data.origin[type].glightbox.js %}
 {% endif %}
 
 {% if site.toc and page.toc %}
