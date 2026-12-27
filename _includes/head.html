@@ -89,14 +89,14 @@
     {% endfor %}
   {% endunless %}
 
-  {% assign style_version = site.time | date: '%s' %}
-  <link rel="stylesheet" href="{{ '/assets/css/runtime/common.min.css' | relative_url }}?v={{ style_version }}">
+  {% assign style_versions = site.data.style_versions %}
+  <link rel="stylesheet" href="{{ '/assets/css/runtime/common.min.css' | relative_url }}?v={{ style_versions.common }}">
   {% case page.layout %}
     {% when 'home', 'categories', 'archives', 'category', 'tag', 'tags' %}
-      <link rel="stylesheet" href="{{ '/assets/css/runtime/index.min.css' | relative_url }}?v={{ style_version }}">
+      <link rel="stylesheet" href="{{ '/assets/css/runtime/index.min.css' | relative_url }}?v={{ style_versions.index }}">
   {% endcase %}
   {% if needs_article_styles %}
-    <link rel="stylesheet" href="{{ '/assets/css/runtime/article.min.css' | relative_url }}?v={{ style_version }}">
+    <link rel="stylesheet" href="{{ '/assets/css/runtime/article.min.css' | relative_url }}?v={{ style_versions.article }}">
   {% endif %}
 
   <!-- 3rd-party Dependencies -->

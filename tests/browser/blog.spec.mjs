@@ -1,4 +1,5 @@
 import { test as base, expect } from '@playwright/test';
+import { createHash } from 'node:crypto';
 import postcss from 'postcss';
 
 // Capture failures across navigations, before the first page script runs.
@@ -208,15 +209,33 @@ test('首页保留手机、平板和桌面的布局间距', async ({ page }) => 
   }
 });
 
-test('索引和文章只加载各自需要的样式', async ({ page }) => {
+test('索引和文章按需加载按内容版本化的样式', async ({ page, baseURL }) => {
+  const responses = new Map();
+  page.on('response', response => {
+    if (response.request().resourceType() === 'stylesheet') responses.set(response.url(), response);
+  });
+
+  async function checkStyles(names) {
+    await page.waitForLoadState();
+    const styles = await page.locator('link[rel="stylesheet"][href*="/assets/css/runtime/"]').evaluateAll(links =>
+      links.map(link => ({ href: link.href, loaded: Boolean(link.sheet) }))
+    );
+    const expectedPaths = names.map(name => new URL(`assets/css/runtime/${name}.min.css`, baseURL).pathname);
+    expect(styles.map(style => new URL(style.href).pathname)).toEqual(expectedPaths);
+    for (const { href, loaded } of styles) {
+      expect(loaded, href).toBe(true);
+      const response = responses.get(href);
+      expect(response?.status(), href).toBe(200);
+      const version = createHash('sha256').update(await response.body()).digest('hex');
+      expect(new URL(href).search, href).toBe(`?v=${version}`);
+    }
+    responses.clear();
+  }
+
   await page.goto('./');
-  await expect(page.locator('link[href*="/runtime/common.min.css?"]')).toHaveCount(1);
-  await expect(page.locator('link[href*="/runtime/index.min.css?"]')).toHaveCount(1);
-  await expect(page.locator('link[href*="/runtime/article.min.css?"]')).toHaveCount(0);
+  await checkStyles(['common', 'index']);
   await openArticle(page);
-  await expect(page.locator('link[href*="/runtime/common.min.css?"]')).toHaveCount(1);
-  await expect(page.locator('link[href*="/runtime/index.min.css?"]')).toHaveCount(0);
-  await expect(page.locator('link[href*="/runtime/article.min.css?"]')).toHaveCount(1);
+  await checkStyles(['common', 'article']);
 });
 
 test('普通页面的行内代码保留共享样式', async ({ page }) => {

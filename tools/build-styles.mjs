@@ -1,6 +1,7 @@
 import postcss from 'postcss';
 import selectorParser from 'postcss-selector-parser';
 import { transform } from 'esbuild';
+import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -106,25 +107,33 @@ for (const path of inputs) {
   for (const name of Object.keys(parts)) bundles[name].append(parts[name]);
 }
 
-await mkdir(resolve(root, 'assets/css/runtime'), { recursive: true });
+if (!check) await mkdir(resolve(root, 'assets/css/runtime'), { recursive: true });
+const versions = {};
 for (const [name, css] of Object.entries(bundles)) {
-  const result = await transform(css.toString(), { loader: 'css', minify: true, legalComments: 'eof', charset: 'utf8' });
-  const path = resolve(root, `assets/css/runtime/${name}.min.css`);
+  const { code } = await transform(css.toString(), { loader: 'css', minify: true, legalComments: 'eof', charset: 'utf8' });
+  const bytes = Buffer.from(code);
+  const asset = `assets/css/runtime/${name}.min.css`;
+  const path = resolve(root, asset);
   if (check) {
-    if (await readFile(path, 'utf8') !== result.code) throw new Error(`Rebuild ${path} with npm run build:css`);
+    if (!(await readFile(path)).equals(bytes)) throw new Error(`Rebuild ${path} with npm run build:css`);
+    if (!(await readFile(resolve(site, asset))).equals(bytes)) {
+      throw new Error(`Rebuild the Jekyll site to publish the current ${asset}`);
+    }
   } else {
-    await writeFile(path, result.code);
-    const published = resolve(site, `assets/css/runtime/${name}.min.css`);
-    await mkdir(resolve(site, 'assets/css/runtime'), { recursive: true });
-    await writeFile(published, result.code);
+    await writeFile(path, bytes);
   }
-  console.log(`${name}.min.css: ${Buffer.byteLength(result.code)} bytes${check ? ' (verified)' : ''}`);
+  versions[name] = createHash('sha256').update(bytes).digest('hex');
+  console.log(`${name}.min.css: ${bytes.length} bytes${check ? ' (verified)' : ''}`);
 }
+const manifestPath = resolve(root, '_data/style_versions.json');
+const manifest = `${JSON.stringify(versions, null, 2)}\n`;
 const licenses = `Chirpy\n${await readFile(resolve(root, 'LICENSE'), 'utf8')}\n\nBootstrap\n${await readFile(resolve(root, 'node_modules/bootstrap/LICENSE'), 'utf8')}`;
 const licensePath = resolve(root, 'assets/css/runtime/LICENSES.txt');
 if (check) {
   if (await readFile(licensePath, 'utf8') !== licenses) throw new Error('Rebuild CSS dependency licenses');
+  if (await readFile(manifestPath, 'utf8') !== manifest) throw new Error(`Rebuild ${manifestPath} with npm run build:css`);
 } else {
   await writeFile(licensePath, licenses);
-  await writeFile(resolve(site, 'assets/css/runtime/LICENSES.txt'), licenses);
+  await writeFile(manifestPath, manifest);
+  console.log('Rebuild the Jekyll site to publish the styles and their URLs together.');
 }
