@@ -81,13 +81,21 @@
 .bo-post-item { border-bottom: 1px solid var(--bo-rule-color); }
 .bo-post-link { display: block; padding: 28px 0; color: inherit; border: 0 !important; }
 .bo-post-link:hover { background: var(--bo-hover-bg); text-decoration: none; color: inherit; }
-.bo-recent .bo-post-link { margin: 8px -12px; padding: 20px 12px; border-radius: 12px; }
 .bo-post-link h3 { font-size: 23px; line-height: 1.6; font-weight: 600; letter-spacing: 0; margin: 0 0 12px; color: var(--bo-title-color); }
 .bo-post-link p { font-size: 15px; line-height: 1.85; margin: 0 0 14px; color: var(--bo-summary-color); text-wrap: pretty; }
 .bo-meta { display: flex; align-items: center; gap: 14px; font-size: 13px; line-height: 1.6; color: var(--bo-meta-color); font-variant-numeric: tabular-nums; }
 .bo-meta > span::before { content: '·'; padding-right: 14px; color: var(--bo-meta-color); }
 .bo-meta > span { color: var(--bo-accent-color); }
 .bo-home .bo-section-head > a,.bo-home .bo-meta > .bo-post-category { color: var(--bo-home-link-color); }
+.bo-home .bo-recent .bo-section-head { border-bottom: 0; }
+.bo-home .bo-recent .bo-post-list { display: grid; gap: 20px; }
+.bo-home .bo-recent .bo-post-item { border: 1px solid var(--bo-surface-border); border-radius: 16px; background: var(--card-bg); overflow: hidden; }
+.bo-home .bo-recent .bo-post-link { padding: 24px 28px; border-radius: 15px; }
+.bo-home .bo-recent .bo-meta { flex-wrap: wrap; margin-bottom: 14px; }
+.bo-home .bo-recent .bo-post-category { padding: 3px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bo-home-link-color) 12%, transparent); font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+.bo-home .bo-recent .bo-post-category::before { content: none; }
+.bo-home .bo-recent .bo-post-link p { margin-bottom: 0; }
+.bo-home .bo-recent .bo-post-link:focus-visible { outline-offset: -3px; }
 .bo-site #tail-wrapper footer { display: flex; justify-content: flex-start; font-size: 13px; margin: 0; padding: 20px 0; border-top: 1px solid var(--bo-rule-color); color: var(--bo-meta-color); background: transparent; }
 .bo-social { display: flex; align-items: center; gap: 18px; }
 .bo-site #tail-wrapper footer p { margin-bottom: 0; }
@@ -157,15 +165,6 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
 @media(min-width:992px) {
   .bo-site:is(.bo-home,.bo-categories,.bo-archives) main { padding-top: 36px !important; }
   .bo-post-link { padding-inline: 32px; }
-  .bo-home .bo-recent .bo-section-head { border-bottom: 0; }
-  .bo-home .bo-recent .bo-post-list { display: grid; gap: 20px; }
-  .bo-home .bo-recent .bo-post-item { border: 1px solid var(--bo-surface-border); border-radius: 16px; background: var(--card-bg); overflow: hidden; }
-  .bo-home .bo-recent .bo-post-link { display: flex; flex-direction: column; margin: 0; padding: 24px 28px; border-radius: 15px; }
-  .bo-home .bo-recent .bo-meta { order: -1; flex-wrap: wrap; margin-bottom: 14px; }
-  .bo-home .bo-recent .bo-post-category { order: -1; padding: 3px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bo-home-link-color) 12%, transparent); font-weight: 600; line-height: 1.6; }
-  .bo-home .bo-recent .bo-post-category::before { content: none; }
-  .bo-home .bo-recent .bo-post-link p { margin-bottom: 0; }
-  .bo-home .bo-recent .bo-post-link:focus-visible { outline-offset: -3px; }
   .bo-site #sidebar { display: none !important; }
   /* Remove Chirpy's wide-screen sidebar inset so both page rules align. */
   .bo-site #tail-wrapper { padding-inline: 0 !important; }
@@ -261,7 +260,8 @@ article.px-1 { background: var(--card-bg); border: 1px solid var(--card-border-c
   .bo-post-list { display: grid; gap: 14px; }
   .bo-post-list .bo-post-item { background: var(--card-bg); border: 1px solid var(--bo-surface-border); border-radius: 14px; overflow: hidden; }
   .bo-post-link { padding: 20px; }
-  .bo-recent .bo-post-link { margin: 8px; padding: 12px; }
+  .bo-home .bo-recent .bo-post-list { gap: 14px; }
+  .bo-home .bo-recent .bo-post-link { padding: 20px; }
   .bo-post-link h3 { font-size: 19px; line-height: 1.6; margin: 0 0 10px; overflow-wrap: anywhere; }
   .bo-post-link p { font-size: 15px; line-height: 1.8; margin: 0 0 16px; }
   .bo-meta { font-size: 12px; gap: 10px; flex-wrap: wrap; }

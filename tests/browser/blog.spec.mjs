@@ -38,6 +38,20 @@ test('首页完成初始化并显示文章入口', async ({ page }) => {
   await expect(page.locator('#mode-toggle')).toHaveCount(0);
 });
 
+test('首页最近文章在标题上方显示分类标签和日期', async ({ page }) => {
+  await page.goto('./');
+  const card = page.locator('.bo-recent .bo-post-link').filter({ has: page.locator('.bo-post-category') }).first();
+  const category = card.locator('.bo-post-category');
+  const date = card.locator('time');
+  const title = card.getByRole('heading');
+  await expect(category).toHaveCSS('border-radius', '999px');
+  const categoryBox = await category.boundingBox();
+  const dateBox = await date.boundingBox();
+  const titleBox = await title.boundingBox();
+  expect(categoryBox.x + categoryBox.width).toBeLessThan(dateBox.x);
+  expect(dateBox.y + dateBox.height).toBeLessThan(titleBox.y);
+});
+
 function trackBannerRequests(page) {
   const requests = [];
   page.on('request', request => {
