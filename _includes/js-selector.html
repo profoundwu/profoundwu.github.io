@@ -4,12 +4,6 @@
 
 {% assign urls = '' %}
 
-{% if site.toc and page.toc %}
-  {% if content contains '<h2' or content contains '<h3' %}
-    {% assign urls = urls | append: ',' | append: site.data.origin[type].toc.js %}
-  {% endif %}
-{% endif %}
-
 {% if page.mermaid %}
   {% assign urls = urls | append: ',' | append: site.data.origin[type].mermaid.js %}
 {% endif %}

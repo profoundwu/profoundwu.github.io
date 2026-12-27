@@ -10,10 +10,10 @@ const test = base.extend({
     const legacyStyles = [];
     page.on('pageerror', error => errors.push(error.stack || error.message));
     page.on('request', request => {
-      if (/\/assets\/js\/dist\/(home|post|page|misc|commons|categories|theme)\.min\.js|\/assets\/lib\/(dayjs|clipboard)\//.test(request.url())) {
+      if (/\/assets\/js\/dist\/(home|post|page|misc|commons|categories|theme)\.min\.js|\/assets\/lib\/(dayjs|clipboard)\/|\/tocbot[^/]*\.js(?:[?#]|$)/.test(request.url())) {
         legacyScripts.push(request.url());
       }
-      if (/\/assets\/css\/(jekyll-theme-chirpy|icons|themes|light-air|journal)\.css(?:[?#]|$)/.test(request.url())) {
+      if (/\/assets\/css\/(jekyll-theme-chirpy|icons|themes|light-air|journal)\.css(?:[?#]|$)|\/tocbot[^/]*\.css(?:[?#]|$)/.test(request.url())) {
         legacyStyles.push(request.url());
       }
     });
@@ -643,6 +643,20 @@ test('手机目录在首次打开时才生成，并在切换到桌面后正常�
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(page.locator('#toc a.toc-link').first()).toBeVisible();
+});
+
+test('只有四级标题的目录应用自定义标签和跳过规则', async ({ page, isMobile }) => {
+  await page.goto('browser-fixtures/toc-h4/');
+  if (isMobile) {
+    await expect(page.locator('a.toc-link')).toHaveCount(0);
+    await page.getByRole('button', { name: '打开目录' }).click();
+  }
+  const links = page.locator('a.toc-link');
+  await expect(links).toHaveCount(1);
+  await expect(links.first()).toHaveText('目录标签');
+  await expect(links.first()).toHaveAttribute('aria-current', 'location');
+  await links.first().click();
+  await expect(page).toHaveURL(url => decodeURIComponent(url.hash) === '#目录与链接');
 });
 
 

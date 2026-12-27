@@ -2,8 +2,10 @@
 (() => {
   const panel = document.getElementById('toc-popup-content');
   const dialog = document.getElementById('toc-popup');
-  if (!panel || !dialog || !document.querySelector('main > article[data-toc="true"]') ||
-      typeof tocbot === 'undefined') return;
+  const sidebar = document.getElementById('toc');
+  const article = document.querySelector('main > article[data-toc="true"]');
+  const content = article?.querySelector(':scope > .content');
+  if (!panel || !dialog || !sidebar || !content) return;
 
   const root = document.documentElement;
   const closeButton = dialog.querySelector('#toc-popup-close');
@@ -53,11 +55,11 @@
   function openPopup() {
     if (dialog.open || isClosing()) return;
     ensureOutline();
+    if (!entries.length) return;
     clearHighlight();
     setScrollLocked(true);
     dialog.showModal();
     closeButton?.blur();
-    // A responsive TOC refresh can temporarily leave no active entry.
     panel.querySelector('li.is-active-li')?.scrollIntoView({ block: 'center' });
   }
 
@@ -129,42 +131,155 @@
     closePopup();
   }, { capture: true });
   const desktop = matchMedia('(min-width: 1200px)');
-  const article = document.querySelector('main > article');
   const rail = document.getElementById('panel-wrapper');
   const readingEdge = document.querySelector('.bo-reading-edge');
-  const railSize = new ResizeObserver(([entry]) => {
-    if (!desktop.matches || !rail) return;
-    const height = entry.borderBoxSize[0].blockSize;
-    rail.style.height = `${height}px`;
-    if (readingEdge) readingEdge.style.height = `${height + 32}px`;
+  const entries = [];
+  let outline;
+  let active;
+  let offsetsDirty = true;
+  let maxScroll;
+  let frame;
+  let articleHeight;
+
+  const articleSize = new ResizeObserver(([entry]) => {
+    articleHeight = entry.borderBoxSize[0].blockSize;
+    sizeRail();
+    invalidateOffsets();
   });
-  function sizeDesktopRail() {
-    railSize.disconnect();
-    if (desktop.matches && article && rail) railSize.observe(article);
-    else {
+
+  function sizeRail() {
+    if (desktop.matches) {
+      if (!rail || articleHeight === undefined) return;
+      rail.style.height = `${articleHeight}px`;
+      if (readingEdge) readingEdge.style.height = `${articleHeight + 32}px`;
+    } else {
       rail?.style.removeProperty('height');
       readingEdge?.style.removeProperty('height');
     }
   }
-  sizeDesktopRail();
-  const options = () => ({
-    tocSelector: desktop.matches ? '#toc' : '#toc-popup-content',
-    contentSelector: 'main > article > .content',
-    ignoreSelector: '[data-toc-skip]',
-    headingSelector: 'h2, h3, h4',
-    orderedList: false,
-    scrollSmooth: false,
-    collapseDepth: desktop.matches ? 6 : 4,
-    // Activate the heading in the reading band just below the fixed top rule.
-    headingsOffset: desktop.matches ? 120 : 48
-  });
-  let initialized = false;
+
+  function updateArticleObserver() {
+    if (desktop.matches || outline) articleSize.observe(article, { box: 'border-box' });
+    sizeRail();
+  }
+
+  function list() {
+    const element = document.createElement('ul');
+    element.className = 'toc-list';
+    return element;
+  }
+
+  function buildOutline() {
+    const parents = [];
+    for (const heading of content.querySelectorAll(':is(h2, h3, h4)[id]:not([data-toc-skip])')) {
+      if (!heading.id) continue;
+      const level = Number(heading.tagName[1]);
+      while (parents.length && parents[parents.length - 1].level >= level) parents.pop();
+      const parent = parents[parents.length - 1];
+      if (parent && !parent.children) parent.children = parent.item.appendChild(list());
+
+      const item = document.createElement('li');
+      item.className = 'toc-list-item';
+      const link = document.createElement('a');
+      link.className = `toc-link node-name--${heading.tagName}`;
+      link.href = `#${encodeURIComponent(heading.id)}`;
+      link.textContent = heading.dataset.headingLabel || heading.textContent.trim();
+      item.append(link);
+      (parent?.children || outline).append(item);
+
+      const entry = { heading, level, item, link };
+      parents.push(entry);
+      entries.push(entry);
+    }
+  }
+
+  function setActive(entry) {
+    if (entry === active) return;
+    active?.link.classList.remove('is-active-link');
+    active?.link.removeAttribute('aria-current');
+    active?.item.classList.remove('is-active-li');
+    active = entry;
+    entry.link.classList.add('is-active-link');
+    entry.link.setAttribute('aria-current', 'location');
+    entry.item.classList.add('is-active-li');
+
+    revealActive();
+  }
+
+  function revealActive() {
+    // Change the outline's own scroll position without moving the reading position.
+    if (desktop.matches && sidebar.scrollHeight > sidebar.clientHeight) {
+      const viewport = sidebar.getBoundingClientRect();
+      const link = active.link.getBoundingClientRect();
+      if (link.top < viewport.top) sidebar.scrollTop += link.top - viewport.top;
+      else if (link.bottom > viewport.bottom) sidebar.scrollTop += link.bottom - viewport.bottom;
+    }
+  }
+
+  function updateOutline() {
+    if (!entries.length) return;
+    const scroll = window.scrollY;
+    if (offsetsDirty) {
+      for (const entry of entries) entry.top = entry.heading.getBoundingClientRect().top + scroll;
+      maxScroll = root.scrollHeight - root.clientHeight;
+      offsetsDirty = false;
+    }
+
+    // Activate the last heading to cross the reading band below the fixed top rule.
+    const readingOffset = desktop.matches ? 130 : 58;
+    const readingLine = scroll + readingOffset;
+    let entry = entries[0];
+    for (const candidate of entries) {
+      if (candidate.top <= readingLine) entry = candidate;
+    }
+    // Headings near the end may never reach the reading band after a fragment jump.
+    if (maxScroll > 0 && scroll >= maxScroll - 30) {
+      const target = entries.find(candidate => candidate.link.hash === window.location.hash ||
+        `#${candidate.heading.id}` === window.location.hash);
+      entry = target && target.top > maxScroll + readingOffset ? target : entries[entries.length - 1];
+    }
+    setActive(entry);
+  }
+
+  function scheduleOutline() {
+    if (!entries.length || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      updateOutline();
+    });
+  }
+
+  function invalidateOffsets() {
+    offsetsDirty = true;
+    scheduleOutline();
+  }
+
+  function mountOutline() {
+    (desktop.matches ? sidebar : panel).append(outline);
+    offsetsDirty = true;
+    const previous = active;
+    updateOutline();
+    if (active === previous) revealActive();
+  }
+
   function ensureOutline() {
-    if (initialized) return;
-    tocbot.init(options());
-    initialized = true;
+    if (outline) {
+      updateOutline();
+      return;
+    }
+    outline = list();
+    buildOutline();
+    if (!entries.length) return;
+    mountOutline();
+    updateArticleObserver();
+    window.addEventListener('scroll', scheduleOutline, { passive: true });
+    window.addEventListener('resize', invalidateOffsets);
+    window.addEventListener('hashchange', scheduleOutline);
+    article.addEventListener('load', invalidateOffsets, { capture: true });
+    document.fonts?.ready.then(invalidateOffsets);
     document.getElementById('toc-wrapper')?.classList.remove('invisible');
   }
+  updateArticleObserver();
   // A closed mobile dialog needs no generated links or scroll listeners.
   // On desktop, let the first frame paint before reading heading geometry.
   if (desktop.matches) {
@@ -173,9 +288,9 @@
     }, 0));
   }
   desktop.addEventListener('change', () => {
-    sizeDesktopRail();
     finishClose();
-    if (initialized) tocbot.refresh(options());
+    updateArticleObserver();
+    if (entries.length) mountOutline();
     else if (desktop.matches) ensureOutline();
   });
   const soloTrigger = document.getElementById('toc-solo-trigger');
@@ -195,12 +310,7 @@
     if (!panel.contains(event.relatedTarget)) clearHighlight();
   });
 
-  // Native dialog state and theme-generated content share one cleanup path.
-  const lifecycle = new MutationObserver(() => {
-    if (!dialog.open || (current && !panel.contains(current))) clearHighlight();
-  });
-  lifecycle.observe(dialog, { attributes: true, attributeFilter: ['open'] });
-  lifecycle.observe(panel, { childList: true, subtree: true });
+  dialog.addEventListener('close', clearHighlight);
   new ResizeObserver(() => {
     if (current?.isConnected && dialog.open) highlight(current);
   }).observe(panel);

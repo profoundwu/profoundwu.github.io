@@ -8,6 +8,7 @@ test('桌面大纲常开、无动画并与文章等高吸顶', async ({ page, is
   await expect(outline).not.toHaveClass(/invisible/);
   const links = page.locator('#toc a.toc-link');
   expect(await links.count()).toBe(await page.locator('article > .content :is(h2,h3,h4)').count());
+  await expect(page.locator('#toc li > ul > li > a.toc-link').first()).toBeVisible();
   await expect(page.locator('#toc .is-collapsed')).toHaveCount(0);
   const geometry = () => page.evaluate(() => {
     const article = document.querySelector('article').getBoundingClientRect();
