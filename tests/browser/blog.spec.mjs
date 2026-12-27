@@ -131,6 +131,16 @@ test.describe('禁用脚本', () => {
       expect(requests).toEqual([await expectBanner(page, mode)]);
     });
   }
+
+  test('正文和代码块采用系统暗色配色', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('./posts/claude-code-four-working-habits/');
+    await expect(page.locator('html')).not.toHaveAttribute('data-bs-theme', /.+/);
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(17, 21, 29)');
+    const block = page.locator('main div.highlight').first();
+    await expect(block).toHaveCSS('background-color', 'rgb(40, 42, 54)');
+    await expect(block).toHaveCSS('color', 'rgb(248, 248, 242)');
+  });
 });
 
 test('首页横幅在手机宽度和桌面断点选择合适的尺寸', async ({ browser, baseURL, isMobile }) => {

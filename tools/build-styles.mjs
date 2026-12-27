@@ -2,18 +2,22 @@ import postcss from 'postcss';
 import selectorParser from 'postcss-selector-parser';
 import { transform } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { compactIcon, normalizePalettes, readSources, removeUnusedRootVariables } from './style-contract.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const site = resolve(root, process.env.E2E_SITE_DIR || '_site');
 const check = process.argv.includes('--check');
 const bundles = Object.fromEntries(['common', 'index', 'article'].map(name => [name, postcss.root()]));
 
-// Only retired theme widgets are removed. Unknown selectors are retained.
 const retiredClass = /^(?:dropdown(?:-.+)?|dropup|dropend|dropstart|collapse|collapsing|accordion(?:-.+)?|modal(?:-.+)?|offcanvas(?:-.+)?|carousel(?:-.+)?|popover(?:-.+)?|card(?:-.+)?|post-preview|nav-tabs|nav-pills|navbar(?:-.+)?)$/;
 const retiredId = /^(?:mode-toggle|post-list|categories)$/;
+const runtimeName = /^(?:bs-tooltip-.+|tooltip(?:-.+)?|toc-|disqus_thread$|fb-root$|giscus|utterances|MathJax|mjx-|language-|prompt-|footnote|task-list|heading-anchor|mermaid|shimmer$|blur$)/;
+const articleIcon = /^fa-(?:check|clipboard|code|file-code|hashtag|link|list-ul|pen|spinner|tags)$/;
+const indexIcon = /^fa-(?:angle-left|angle-right|arrow-right)$/;
+const retiredIcon = /^\.fa-(?:sun|moon|display)$/;
 const articleClass = /^(?:bo-post|bo-post-details|bo-reading-meta|bo-post-taxonomy|bo-post-footer|bo-related|highlight|rouge-.+|code-header|lineno|language-.+|prompt-.+|tooltip(?:-.+)?|bs-tooltip-.+|btn-close|post-desc|post-tail-wrapper|post-tags|license-wrapper|share-wrapper|share-label|share-icons|toc-.+|node-name--H\d|preview-img|img-link|popup|shimmer|blur)$/;
 const indexClass = /^(?:bo-home|bo-categories|bo-archives|bo-hero(?:-.+)?|bo-eyebrow|bo-art-.+|bo-topics|bo-topic(?:-.+)?|bo-archive-date|pagination(?:-.+)?)$/;
 
@@ -40,7 +44,7 @@ function family(selector) {
   return article && !index ? 'article' : index && !article ? 'index' : 'common';
 }
 
-function partition(container) {
+function partition(container, liveNames) {
   const result = Object.fromEntries(Object.keys(bundles).map(name => [name, []]));
   for (const node of container.nodes || []) {
     if (node.type === 'comment') {
@@ -48,6 +52,10 @@ function partition(container) {
     } else if (node.type === 'rule') {
       const groups = Object.fromEntries(Object.keys(bundles).map(name => [name, []]));
       for (const selector of selectorParser().astSync(node.selector).nodes) {
+        // A missing required class or ID makes an upstream branch unreachable.
+        // Functional pseudos, attribute selectors and tag selectors are kept.
+        if (liveNames && selector.nodes.some(({ type, value }) =>
+          (type === 'class' || type === 'id') && !liveNames.has(value) && !runtimeName.test(value))) continue;
         const name = family(selector);
         if (name) groups[name].push(selector.toString());
       }
@@ -58,7 +66,7 @@ function partition(container) {
       const name = /^(?:slide-in|slide-out|shimmer)$/.test(node.params) ? 'article' : 'common';
       result[name].push(node.clone());
     } else if (node.type === 'atrule' && node.nodes) {
-      const children = partition(node);
+      const children = partition(node, liveNames);
       for (const name of Object.keys(children)) {
         if (children[name].length) result[name].push(node.clone({ nodes: children[name] }));
       }
@@ -69,8 +77,6 @@ function partition(container) {
   return result;
 }
 
-// Preserve the source cascade within each module, including all media queries,
-// pseudo states, syntax tokens and selectors created by runtime interactions.
 const inputs = [
   resolve(site, 'assets/css/jekyll-theme-chirpy.css'),
   resolve(root, 'assets/css/icons.css'),
@@ -83,29 +89,48 @@ if (!(await readFile(inputs[0], 'utf8')).includes('--bs-body-font-family')) {
   throw new Error('Build the production Jekyll site before running npm run build:css');
 }
 
-// Reintroducing an old widget must not silently lose its styles. This is a
-// validation of the explicit retirement list, not a purge of current content.
-async function checkConsumers(directory) {
-  for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if (entry.name.startsWith('.') || entry.name === 'assets') continue;
-    const path = resolve(directory, entry.name);
-    if (entry.isDirectory()) await checkConsumers(path);
-    else if (entry.name.endsWith('.html')) {
-      const html = await readFile(path, 'utf8');
-      for (const match of html.matchAll(/\s(class|id)=["']([^"']*)["']/g)) {
-        const retired = match[1] === 'id'
-          ? retiredId.test(match[2])
-          : match[2].split(/\s+/).some(name => retiredClass.test(name));
-        if (retired) throw new Error(`Restore retired widget styles used by ${path}: ${match[2]}`);
-      }
+const liveNames = new Set();
+const variableConsumers = [];
+for await (const html of readSources(site, /\.html$/)) {
+  for (const [, attribute, doubleQuoted, singleQuoted, unquoted] of html.matchAll(/\s(class|id)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi)) {
+    const value = doubleQuoted ?? singleQuoted ?? unquoted;
+    for (const name of value.split(/\s+/)) {
+      const retired = attribute.toLowerCase() === 'id' ? retiredId : retiredClass;
+      if (retired.test(name)) throw new Error(`Restore retired widget styles used by ${attribute}="${value}"`);
+      liveNames.add(name);
     }
   }
+  variableConsumers.push(...(html.match(/style=["'][^"']+["']/g) || []));
 }
-await checkConsumers(site);
-for (const path of inputs) {
-  const parts = partition(postcss.parse(await readFile(path, 'utf8'), { from: path }));
+for (const directory of ['_includes', '_layouts', '_javascript', 'assets/js', '_browser-fixtures', 'assets/lib']) {
+  for await (const source of readSources(resolve(root, directory), /(?<!\.min)\.(?:html|m?js|md)$|\.css$/)) {
+    for (const token of source.match(/[\w-]+/g) || []) liveNames.add(token);
+    variableConsumers.push(source);
+  }
+}
+
+const sources = await Promise.all(inputs.map(async path => postcss.parse(await readFile(path, 'utf8'), { from: path })));
+const [upstream, icons, theme, , , code] = sources;
+normalizePalettes(upstream, theme, code);
+icons.walkRules(rule => {
+  if (retiredIcon.test(rule.selector)) rule.remove();
+  else compactIcon(rule);
+});
+for (const source of sources) {
+  const parts = partition(source, source === upstream ? liveNames : null);
+  if (source === icons) {
+    for (const rule of [...parts.common]) {
+      if (rule.type !== 'rule' || !rule.selector.startsWith('.') || rule.nodes[0]?.prop !== '--bo-icon') continue;
+      const icon = rule.selector.slice(1);
+      const route = articleIcon.test(icon) ? 'article' : indexIcon.test(icon) ? 'index' : null;
+      if (!route) continue;
+      parts.common.splice(parts.common.indexOf(rule), 1);
+      parts[route].push(rule);
+    }
+  }
   for (const name of Object.keys(parts)) bundles[name].append(parts[name]);
 }
+removeUnusedRootVariables(bundles, variableConsumers);
 
 if (!check) await mkdir(resolve(root, 'assets/css/runtime'), { recursive: true });
 const versions = {};

@@ -2,7 +2,7 @@
    https://www.joshwcomeau.com/animation/scroll-driven-animations/
    Dark: Dracula, https://draculatheme.com/contribute
    Mapped to Rouge tokens; secondary text is adjusted for readable contrast. */
-:root article[data-toc]{
+:root :is(article[data-toc], main){
  --bo-code-bg:#e8f1fc;
  --bo-code-fg:#2a2a2a;
  --bo-code-border:#ccd9ed;
@@ -24,7 +24,7 @@
  --language-border-color:var(--bo-code-border);
  --highlight-lineno-color:var(--bo-code-muted);
 }
-:root[data-bs-theme="dark"] article[data-toc]{
+:root[data-bs-theme="dark"] :is(article[data-toc], main){
  --bo-code-bg:#282a36;
  --bo-code-fg:#f8f8f2;
  --bo-code-border:#44475a;
@@ -44,23 +44,23 @@
  --bo-code-deleted-bg:#282a36;
 }
 
-/* Specificity also overrides Chirpy's explicit light/dark token rules. */
-:root article[data-toc] div.highlighter-rouge,
-:root article[data-toc] .highlight{color:var(--bo-code-fg);background:var(--bo-code-bg)}
-:root article[data-toc] .highlight code{color:inherit}
-:root article[data-toc] .highlight [class]{color:var(--bo-code-fg);background:transparent;font-weight:400;font-style:normal}
-:root article[data-toc] .highlight :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.kv,.nb,.bp){color:var(--bo-code-keyword)}
-:root article[data-toc] .highlight :is(.na,.nl,.py,.nv,.vc,.vg,.vi,.vm){color:var(--bo-code-property)}
-:root article[data-toc] .highlight :is(.m,.mb,.mf,.mh,.mi,.il,.mo,.mx,.no){color:var(--bo-code-number)}
-:root article[data-toc] .highlight :is(.s,.s1,.s2,.sa,.sb,.sc,.sd,.se,.sh,.si,.sr,.ss,.sx,.dl){color:var(--bo-code-string)}
-:root article[data-toc] .highlight :is(.nf,.fm){color:var(--bo-code-function)}
-:root article[data-toc] .highlight :is(.nc,.nd,.ne,.nn,.nx){color:var(--bo-code-selector)}
-:root article[data-toc] .highlight .nt{color:var(--bo-code-tag)}
-:root article[data-toc] .highlight :is(.o,.ow,.p,.pi){color:var(--bo-code-punctuation)}
-:root article[data-toc] .highlight :is(.c,.c1,.cm,.cp,.cpf,.cs,.ch,.gu,.lineno){color:var(--bo-code-muted)}
-:root article[data-toc] .highlight :is(.gd,.err,.gr,.gt){color:var(--bo-code-deleted);background:var(--bo-code-deleted-bg)}
-:root article[data-toc] .highlight .gi{color:var(--bo-code-added);background:var(--bo-code-added-bg)}
-:root article[data-toc] .highlight .ge{font-style:italic}
-:root article[data-toc] .highlight :is(.gs,.gh){font-weight:600}
-:root article[data-toc] .highlight ::selection{background:var(--bo-code-selection);color:var(--bo-code-fg)}
-:root article[data-toc] div.highlighter-rouge .code-header{--code-header-text-color:var(--bo-code-muted);--code-header-icon-color:var(--bo-code-muted)}
+/* Rouge tokens share the palette on posts and standalone pages. */
+:root :is(article[data-toc], main) div.highlighter-rouge,
+:root :is(article[data-toc], main) .highlight{color:var(--bo-code-fg);background:var(--bo-code-bg)}
+:root :is(article[data-toc], main) .highlight code{color:inherit}
+:root :is(article[data-toc], main) .highlight [class]{color:var(--bo-code-fg);background:transparent;font-weight:400;font-style:normal}
+:root :is(article[data-toc], main) .highlight :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.kv,.nb,.bp){color:var(--bo-code-keyword)}
+:root :is(article[data-toc], main) .highlight :is(.na,.nl,.py,.nv,.vc,.vg,.vi,.vm){color:var(--bo-code-property)}
+:root :is(article[data-toc], main) .highlight :is(.m,.mb,.mf,.mh,.mi,.il,.mo,.mx,.no){color:var(--bo-code-number)}
+:root :is(article[data-toc], main) .highlight :is(.s,.s1,.s2,.sa,.sb,.sc,.sd,.se,.sh,.si,.sr,.ss,.sx,.dl){color:var(--bo-code-string)}
+:root :is(article[data-toc], main) .highlight :is(.nf,.fm){color:var(--bo-code-function)}
+:root :is(article[data-toc], main) .highlight :is(.nc,.nd,.ne,.nn,.nx){color:var(--bo-code-selector)}
+:root :is(article[data-toc], main) .highlight .nt{color:var(--bo-code-tag)}
+:root :is(article[data-toc], main) .highlight :is(.o,.ow,.p,.pi){color:var(--bo-code-punctuation)}
+:root :is(article[data-toc], main) .highlight :is(.c,.c1,.cm,.cp,.cpf,.cs,.ch,.gu,.lineno){color:var(--bo-code-muted)}
+:root :is(article[data-toc], main) .highlight :is(.gd,.err,.gr,.gt){color:var(--bo-code-deleted);background:var(--bo-code-deleted-bg)}
+:root :is(article[data-toc], main) .highlight .gi{color:var(--bo-code-added);background:var(--bo-code-added-bg)}
+:root :is(article[data-toc], main) .highlight .ge{font-style:italic}
+:root :is(article[data-toc], main) .highlight :is(.gs,.gh){font-weight:600}
+:root :is(article[data-toc], main) .highlight ::selection{background:var(--bo-code-selection);color:var(--bo-code-fg)}
+:root :is(article[data-toc], main) div.highlighter-rouge .code-header{--code-header-text-color:var(--bo-code-muted);--code-header-icon-color:var(--bo-code-muted)}
