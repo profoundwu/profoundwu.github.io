@@ -17,13 +17,17 @@ let soundRequest = 0;
 
 const normalize = value => value === 'light' || value === 'dark' ? value : null;
 
-function syncBanner(next) {
-  if (!displayedBanner || pendingBanner?.dataset.theme === next) return;
+async function apply() {
+  const next = preference || fixed || (system.matches ? 'dark' : 'light');
+  if (pendingBanner?.dataset.theme === next) return;
   pendingBanner?.remove();
   pendingBanner = null;
-  if (displayedMode === next) return;
+  if (!displayedBanner || displayedMode === next) {
+    commitTheme(next);
+    return;
+  }
 
-  // Keep the current image displayed while the replacement decodes.
+  // Keep the current palette and artwork visible until the new image decodes.
   const picture = displayedBanner.cloneNode(true);
   picture.hidden = true;
   picture.dataset.theme = next;
@@ -32,21 +36,24 @@ function syncBanner(next) {
   light.media = next === 'light' ? 'all' : 'not all';
   pendingBanner = picture;
   displayedBanner.after(picture);
-  picture.querySelector('img').decode().then(() => {
-    if (pendingBanner !== picture) return;
-    displayedBanner.replaceWith(picture);
+  try {
+    await picture.querySelector('img').decode();
+  } catch {
+    // A failed image request should still allow the theme to change.
+    picture.remove();
+  }
+  if (pendingBanner !== picture) return;
+  pendingBanner = null;
+  if (picture.isConnected) {
+    displayedBanner.remove();
     picture.hidden = false;
     displayedBanner = picture;
     displayedMode = next;
-    pendingBanner = null;
-  }, () => {
-    picture.remove();
-    if (pendingBanner === picture) pendingBanner = null;
-  });
+  }
+  commitTheme(next);
 }
 
-function apply() {
-  const next = preference || fixed || (system.matches ? 'dark' : 'light');
+function commitTheme(next) {
   const changed = mode !== next;
   mode = root.dataset.bsTheme = next;
   for (const meta of colors) meta.content = palette[mode];
@@ -57,7 +64,6 @@ function apply() {
     button.setAttribute('aria-pressed', String(dark));
     button.title = label;
   }
-  syncBanner(mode);
   if (changed) {
     listeners.forEach(listener => listener(mode));
     if (window.Theme) window.postMessage({ id: window.Theme.eventId }, window.location.origin);
@@ -106,7 +112,8 @@ async function playSound(next) {
 }
 
 button?.addEventListener('click', event => {
-  const next = mode === 'dark' ? 'light' : 'dark';
+  const requestedMode = pendingBanner?.dataset.theme ?? mode;
+  const next = requestedMode === 'dark' ? 'light' : 'dark';
   window.BlogTheme.set(next);
   if (event.isTrusted) playSound(next);
 });

@@ -115,10 +115,12 @@ for (const mode of ['light', 'dark']) {
       await page.getByRole('button', { name: mode === 'dark' ? '切换为明亮模式' : '切换为黑暗模式' }).click();
       await nextRequest;
       expect(await expectBanner(page, mode)).toBe(systemBanner);
+      expect(await page.locator('html').getAttribute('data-bs-theme')).toBe(mode);
     } finally {
       releaseImage();
     }
     const manualBanner = await expectBanner(page, otherMode);
+    await expect(page.locator('html')).toHaveAttribute('data-bs-theme', otherMode);
     expect(requests).toEqual([systemBanner, manualBanner]);
 
     requests.length = 0;
