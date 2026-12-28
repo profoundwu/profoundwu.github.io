@@ -1,0 +1,10 @@
+<section class="bo-archive-topic">
+  <header class="bo-archive-topic-header">
+    <h2 class="bo-archive-topic-title">{{ include.title | escape }}</h2>
+    <span>{{ include.posts.size }} 篇</span>
+  </header>
+  {% if site.data.topics[include.title] %}
+    <p class="bo-archive-description">{{ site.data.topics[include.title] | escape }}</p>
+  {% endif %}
+  {% include article-index-list.html posts=include.posts format='%Y/%m/%d' %}
+</section>

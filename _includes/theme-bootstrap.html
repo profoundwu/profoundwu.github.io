@@ -3,14 +3,6 @@
 let e=document.documentElement,t;
 try{t=localStorage.getItem('theme')}catch{}
 e.dataset.bsTheme||=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
-{% if page.layout == 'home' %}
-new MutationObserver((_,o)=>{
-let i=document.querySelector('.bo-hero-banner');
-if(!i)return;
-i.parentElement.children[+(e.dataset.bsTheme==='light')].media='all';
-o.disconnect();
-}).observe(e,{childList:true,subtree:true});
-{% endif %}
 })();
 {%- endcapture -%}
 <script>{{ bootstrap | strip_newlines }}</script>

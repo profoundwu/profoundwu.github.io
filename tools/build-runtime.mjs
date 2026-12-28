@@ -17,7 +17,11 @@ const options = {
   write: false
 };
 const builds = await Promise.all([
-  build({ ...options, format: 'iife', entryPoints: { common: '_javascript/common.js', article: '_javascript/article.js' } }),
+  build({ ...options, format: 'iife', entryPoints: {
+    common: '_javascript/common.js',
+    article: '_javascript/article.js',
+    'archive-search': '_javascript/search.js'
+  } }),
   build({ ...options, format: 'esm', entryPoints: { 'theme-sound': 'assets/js/theme-sound.js' } })
 ]);
 

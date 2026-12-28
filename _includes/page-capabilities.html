@@ -1,14 +1,12 @@
 {% comment %} Chirpy adds this class prefix to links for expandable images. {% endcomment %}
 {% assign needs_image_lightbox = false %}
 {% assign needs_article_runtime = false %}
-{% unless page.layout == 'home' %}
-  {% if main_content contains ' class="popup img-link' %}
-    {% assign needs_image_lightbox = true %}
-  {% endif %}
-  {% if needs_image_lightbox or page.layout == site.data.style_bundles.article.layout or page.image or main_content contains '<img' or main_content contains 'class="highlight"' or page.mermaid %}
-    {% assign needs_article_runtime = true %}
-  {% endif %}
-{% endunless %}
+{% if main_content contains ' class="popup img-link' %}
+  {% assign needs_image_lightbox = true %}
+{% endif %}
+{% if needs_image_lightbox or page.layout == site.data.style_bundles.article.layout or page.image or main_content contains '<img' or main_content contains 'class="highlight"' or page.mermaid %}
+  {% assign needs_article_runtime = true %}
+{% endif %}
 
 {% assign needs_article_styles = needs_article_runtime %}
 {% assign needs_index_styles = false %}

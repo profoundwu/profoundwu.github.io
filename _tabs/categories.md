@@ -1,5 +1,5 @@
 ---
-layout: categories
-icon: fas fa-stream
+layout: article-index-redirect
 order: 1
+sitemap: false
 ---

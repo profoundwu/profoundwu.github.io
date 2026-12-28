@@ -1,5 +1,5 @@
 ---
-layout: archives
-icon: fas fa-archive
+layout: article-index-redirect
 order: 3
+sitemap: false
 ---

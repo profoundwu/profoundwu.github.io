@@ -1,0 +1,11 @@
+<ul class="bo-archive-list" role="list">
+  {% for post in include.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        {% include datetime.html date=post.date format=include.format class='bo-archive-date' %}
+        <span>{{ post.title | escape }}</span>
+      </a>
+      {% if include.searchable %}<p class="bo-archive-snippet" hidden></p>{% endif %}
+    </li>
+  {% endfor %}
+</ul>

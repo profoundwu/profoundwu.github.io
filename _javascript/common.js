@@ -1,8 +1,4 @@
 import '../assets/js/theme-toggle.js';
-import '../assets/js/sidebar-navigation.js';
-import { initializeSearch } from './search.js';
-
-initializeSearch();
 
 const backToTop = document.getElementById('back-to-top');
 const scrollSentinel = document.getElementById('scroll-top-sentinel');

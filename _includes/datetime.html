@@ -1,4 +1,4 @@
-{% assign date_format = site.data.locales[include.lang].df.post.strftime | default: '%Y/%m/%d' %}
+{% assign date_format = include.format | default: site.data.locales[include.lang].df.post.strftime | default: '%Y/%m/%d' %}
 {% assign tooltip_format = site.data.locales[include.lang].df.post.tooltip | default: '%Y/%m/%d %H:%M %:z' %}
 {% assign date_value = include.date | date_to_xmlschema %}
 <time

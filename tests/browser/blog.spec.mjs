@@ -29,127 +29,29 @@ const test = base.extend({
   }, { auto: true }]
 });
 
-test('首页完成初始化并显示文章入口', async ({ page }) => {
+test('博客入口直接展示文章索引', async ({ page }) => {
   const response = await page.goto('./');
   expect(response.status()).toBe(200);
-  await expect(page.getByRole('main')).toBeVisible();
-  await expect(page.locator('.bo-post-link').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: '全部文章' })).toHaveCSS('position', 'absolute');
+  await expect(page.locator('.bo-archive-list a').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: '首页', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: '切换为黑暗模式' })).toBeVisible();
-  await expect(page.locator('#mode-toggle')).toHaveCount(0);
-});
-
-test('首页最近文章在标题上方显示分类标签和日期', async ({ page }) => {
-  await page.goto('./');
-  const card = page.locator('.bo-recent .bo-post-link').filter({ has: page.locator('.bo-post-category') }).first();
-  const category = card.locator('.bo-post-category');
-  const date = card.locator('time');
-  const title = card.getByRole('heading');
-  await expect(category).toHaveCSS('border-radius', '999px');
-  const categoryBox = await category.boundingBox();
-  const dateBox = await date.boundingBox();
-  const titleBox = await title.boundingBox();
-  expect(categoryBox.x + categoryBox.width).toBeLessThan(dateBox.x);
-  expect(dateBox.y + dateBox.height).toBeLessThan(titleBox.y);
-});
-
-function trackBannerRequests(page) {
-  const requests = [];
-  page.on('request', request => {
-    const path = new URL(request.url()).pathname;
-    const file = path.match(/\/assets\/img\/(home-journal-(?:light|dark)(?:-\d+)?\.webp)$/)?.[1];
-    if (file) requests.push(file);
-  });
-  return requests;
-}
-
-async function expectBanner(page, mode) {
-  const banner = page.locator('.bo-hero picture:not([hidden]) > img.bo-hero-banner');
-  await expect(banner).toBeVisible();
-  await expect(banner).toHaveAttribute('fetchpriority', 'high');
-  await expect(banner).not.toHaveAttribute('loading', 'lazy');
-  await expect.poll(() => banner.evaluate(img => img.complete && img.naturalWidth > 0 ? img.currentSrc : ''))
-    .toMatch(new RegExp(`/assets/img/home-journal-${mode}(?:-\\d+)?\\.webp$`));
-  const src = new URL(await banner.evaluate(img => img.currentSrc));
-  expect(src.origin).toBe(new URL(page.url()).origin);
-  return src.pathname.split('/').pop();
-}
-
-test('首页在样式表返回前就请求当前主题横幅', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'dark' });
-  const requests = trackBannerRequests(page);
-  const { promise: stylesheetReleased, resolve: releaseStylesheet } = Promise.withResolvers();
-  await page.route(/\/assets\/css\/runtime\/common\.min\.css/, async route => {
-    await stylesheetReleased;
-    await route.continue();
-  });
-  const bannerRequest = page.waitForRequest(/\/home-journal-dark(?:-\d+)?\.webp$/, { timeout: 5000 });
-  const navigation = page.goto('./', { waitUntil: 'commit' });
-  try {
-    const [response] = await Promise.all([navigation, bannerRequest]);
-    const html = await response.text();
-    expect(html.match(/home-journal-light-480\.webp/g)).toHaveLength(1);
-    expect(html.match(/home-journal-dark-480\.webp/g)).toHaveLength(1);
-  } finally {
-    releaseStylesheet();
-  }
-  expect(requests).toEqual([await expectBanner(page, 'dark')]);
-});
-
-for (const mode of ['light', 'dark']) {
-  test(`首页横幅首次打开和手动覆盖系统 ${mode} 时只请求当前主题`, async ({ page }) => {
-    const otherMode = mode === 'dark' ? 'light' : 'dark';
-    await page.emulateMedia({ colorScheme: mode });
-    const requests = trackBannerRequests(page);
-    await page.goto('./');
-    const systemBanner = await expectBanner(page, mode);
-    expect(requests).toEqual([systemBanner]);
-
-    const nextImage = new RegExp(`/assets/img/home-journal-${otherMode}(?:-\\d+)?\\.webp$`);
-    const { promise: imagePaused, resolve: releaseImage } = Promise.withResolvers();
-    await page.route(nextImage, async route => {
-      await imagePaused;
-      await route.continue();
-    }, { times: 1 });
-    try {
-      const nextRequest = page.waitForRequest(nextImage);
-      await page.getByRole('button', { name: mode === 'dark' ? '切换为明亮模式' : '切换为黑暗模式' }).click();
-      await nextRequest;
-      expect(await expectBanner(page, mode)).toBe(systemBanner);
-      expect(await page.locator('html').getAttribute('data-bs-theme')).toBe(mode);
-    } finally {
-      releaseImage();
-    }
-    const manualBanner = await expectBanner(page, otherMode);
-    await expect(page.locator('html')).toHaveAttribute('data-bs-theme', otherMode);
-    expect(requests).toEqual([systemBanner, manualBanner]);
-
-    requests.length = 0;
-    await page.reload();
-    expect(await expectBanner(page, otherMode)).toBe(manualBanner);
-    expect(requests).toEqual([manualBanner]);
-  });
-}
-
-test('首页横幅跟随未手动覆盖的系统主题变化', async ({ page }) => {
-  await page.goto('./');
-  await expectBanner(page, 'light');
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await expectBanner(page, 'dark');
-  await page.emulateMedia({ colorScheme: 'light' });
-  await expectBanner(page, 'light');
+  const archive = await page.locator('.bo-archive').boundingBox();
+  const controls = page.getByRole('group', { name: '文章浏览方式' });
+  await expect(controls.getByRole('button', { name: '按时间' })).toHaveAttribute('aria-pressed', 'true');
+  const bounds = await controls.boundingBox();
+  expect(bounds.x + bounds.width / 2).toBeCloseTo(archive.x + archive.width / 2, 0);
+  await expect(page.getByRole('searchbox')).not.toBeVisible();
 });
 
 test.describe('禁用脚本', () => {
   test.use({ javaScriptEnabled: false });
 
-  for (const mode of ['light', 'dark']) {
-    test(`首页横幅仍只请求系统 ${mode} 主题图片`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme: mode });
-      const requests = trackBannerRequests(page);
-      await page.goto('./');
-      expect(requests).toEqual([await expectBanner(page, mode)]);
-    });
-  }
+  test('文章列表可正常浏览', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.locator('.bo-archive-list a').first()).toBeVisible();
+    await expect(page.getByRole('searchbox')).not.toBeVisible();
+  });
 
   test('正文和代码块采用系统暗色配色', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
@@ -162,37 +64,12 @@ test.describe('禁用脚本', () => {
   });
 });
 
-test('首页横幅在手机宽度和桌面断点选择合适的尺寸', async ({ browser, baseURL, isMobile }) => {
-  test.skip(!isMobile, '手机尺寸和像素密度');
-  for (const [width, imageWidth] of [[320, 960], [393, 1320], [767, 1770], [768, null]]) {
-    const context = await browser.newContext({ baseURL, viewport: { width, height: 852 }, isMobile: true, deviceScaleFactor: 3 });
-    try {
-      const page = await context.newPage();
-      const requests = trackBannerRequests(page);
-      await page.goto('./');
-      const file = imageWidth ? `home-journal-light-${imageWidth}.webp` : 'home-journal-light.webp';
-      expect(await expectBanner(page, 'light')).toBe(file);
-      expect(requests).toEqual([file]);
-      const hero = page.locator('.bo-hero');
-      if (width < 768) {
-        await expect(hero).toHaveCSS('height', '178px');
-        await expect(hero.locator('h1')).toBeInViewport();
-        await expect(hero.locator('.bo-hero-quote')).toBeInViewport();
-      } else {
-        await expect(hero.locator('.bo-hero-copy')).toHaveCSS('clip-path', 'inset(50%)');
-      }
-    } finally {
-      await context.close();
-    }
-  }
-});
-
 test('日期在禁用脚本和不同时区时保持构建结果', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false, timezoneId: 'Pacific/Honolulu' });
   const page = await context.newPage();
   try {
     await page.goto('./');
-    await expect(page.locator('.bo-meta time').first()).toHaveText(/^\d{4}\/\d{2}\/\d{2}$/);
+    await expect(page.locator('.bo-archive-date').first()).toHaveText('12/26');
     await page.goto('./posts/write-prompts-like-assigning-tasks-to-an-intern/');
     const date = page.locator('.bo-post-details time').first();
     await expect(date).toHaveText('2026/10/26');
@@ -205,52 +82,20 @@ test('日期在禁用脚本和不同时区时保持构建结果', async ({ brows
   }
 });
 
-test('手机导航管理隐藏状态、焦点、关闭和桌面切换', async ({ page, isMobile }) => {
-  test.skip(!isMobile, '手机抽屉导航');
-  await page.goto('./');
-  const sidebar = page.locator('#sidebar');
-  const trigger = page.getByRole('button', { name: '打开导航', exact: true });
-  const close = page.getByRole('button', { name: '关闭导航', exact: true });
-  await expect(sidebar).toHaveAttribute('inert', '');
-  await trigger.focus();
-  await page.keyboard.press('Shift+Tab');
-  expect(await sidebar.evaluate(element => element.contains(document.activeElement))).toBe(false);
-
-  await trigger.click();
-  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-  await expect(close).toBeFocused();
-  await expect(sidebar).toHaveCSS('width', '80px');
-  await expect(sidebar.locator('.bo-brand,.site-subtitle')).toHaveCount(0);
-  await expect(sidebar.locator('#avatar')).toHaveCSS('width', '44px');
-  await expect(sidebar.getByRole('link', { name: '首页', exact: true })).toBeVisible();
-  await page.keyboard.press('Shift+Tab');
-  await expect(sidebar.getByRole('link', { name: 'rss', exact: true })).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(close).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(trigger).toBeFocused();
-  await expect(sidebar).toHaveAttribute('inert', '');
-
-  await trigger.click();
-  await close.click();
-  await expect(trigger).toBeFocused();
-  await trigger.click();
-  await page.locator('#mask').click({ position: { x: 300, y: 100 } });
-  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-  await trigger.click();
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await expect(page.locator('#main-wrapper')).not.toHaveAttribute('inert', '');
-  await expect(page.locator('.bo-header-brand')).toBeFocused();
-  await page.setViewportSize({ width: 390, height: 844 });
-  await trigger.click();
-  await sidebar.getByRole('link', { name: '专题', exact: true }).click();
-  await expect(page.locator('#topbar-title')).toHaveText('专题');
-  await expect(sidebar).toHaveAttribute('inert', '');
+test('每页只提供一组站点导航和订阅入口', async ({ page, baseURL }) => {
+  await openArticle(page);
+  const header = page.getByRole('banner');
+  await expect(header.getByRole('link')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'GitHub', exact: true })).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'RSS 订阅', exact: true })).toHaveCount(1);
+  await header.getByRole('link', { name: '吴博的网络日志' }).click();
+  await expect(page).toHaveURL(baseURL);
+  await expect(page.getByRole('button', { name: '按时间', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('首页保留手机、平板和桌面的布局间距', async ({ page }) => {
+test('文章页适配手机、平板和桌面的布局间距', async ({ page }) => {
   await page.goto('./');
-  for (const [width, padding] of [[390, '20px'], [900, '24px'], [1280, '36px']]) {
+  for (const [width, padding] of [[390, '24px'], [900, '24px'], [1280, '36px']]) {
     await page.setViewportSize({ width, height: 900 });
     await expect(page.getByRole('main')).toHaveCSS('padding-top', padding);
   }
@@ -307,40 +152,8 @@ test('普通页面的表格和引用按需加载正文样式', async ({ page }) 
   await expect(page.locator('main .table-wrapper table')).toBeVisible();
 });
 
-for (const [name, route] of [['首页', './'], ['专题', 'categories/'], ['归档', 'archives/']]) {
-  test(`${name}手机关闭按钮触屏无外框、键盘有焦点提示`, async ({ page, isMobile }) => {
-    test.skip(!isMobile, '手机抽屉导航');
-    await page.goto(route);
-    const trigger = page.getByRole('button', { name: '打开导航', exact: true });
-    const close = page.getByRole('button', { name: '关闭导航', exact: true });
-
-    // Begin with keyboard focus, then switch to touch to cover retained focus.
-    await trigger.focus();
-    await trigger.tap();
-    await expect(close).toBeFocused();
-    await expect(close).toHaveCSS('outline-style', 'none');
-    await close.tap();
-    await expect(trigger).toBeFocused();
-
-    await page.keyboard.press('Enter');
-    await expect(close).toBeFocused();
-    await expect(close).toHaveCSS('outline-style', 'solid');
-    await expect(close).toHaveCSS('outline-width', '3px');
-
-    // Switching back to touch should immediately remove the ring.
-    await close.tap();
-    await trigger.tap();
-    await expect(close).toBeFocused();
-    await expect(close).toHaveCSS('outline-style', 'none');
-    await page.keyboard.press('Shift+Tab');
-    await page.keyboard.press('Tab');
-    await expect(close).toBeFocused();
-    await expect(close).toHaveCSS('outline-style', 'solid');
-  });
-}
-
 for (const [name, route] of [
-  ['关于', 'about/'], ['专题', 'categories/'], ['归档', 'archives/'], ['标签', 'tags/']
+  ['关于', 'about/'], ['文章', './'], ['标签', 'tags/']
 ]) {
   test(`${name}页面正常初始化`, async ({ page }) => {
     const response = await page.goto(route);
@@ -353,8 +166,8 @@ for (const [name, route] of [
 async function openArticle(page) {
   await page.goto('./');
   // Media and code fixtures below target this article, regardless of publication order.
-  const link = page.locator('.bo-post-link[href$="/posts/write-prompts-like-assigning-tasks-to-an-intern/"]');
-  const title = await link.locator('h3').innerText();
+  const link = page.locator('#archive-timeline a[href$="/posts/write-prompts-like-assigning-tasks-to-an-intern/"]');
+  const title = await link.locator('span').innerText();
   await link.click();
   await expect(page.locator('article[data-toc] > header h1')).toHaveText(title);
 }
@@ -378,39 +191,6 @@ test('主题先跟随系统，手动选择后跨刷新和文章导航保留', as
   await expect(root).toHaveAttribute('data-bs-theme', 'dark');
   await expect(page.getByRole('button', { name: '切换为明亮模式' })).toBeVisible();
   await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#11151d');
-});
-
-test('手机菜单按钮随主题同步变色', async ({ page, isMobile }) => {
-  test.skip(!isMobile, '手机菜单按钮');
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('./');
-  const menu = page.getByRole('button', { name: '打开导航', exact: true });
-  await expect(menu).toBeVisible();
-
-  for (const theme of ['dark', 'light']) {
-    const { before, immediate, settled } = await menu.evaluate(async (button, theme) => {
-      const root = document.documentElement;
-      const readColors = () => {
-        const style = getComputedStyle(button);
-        const icon = getComputedStyle(button.querySelector('i'));
-        return [style.backgroundColor, style.borderTopColor, icon.color];
-      };
-      const before = readColors();
-      const immediate = await new Promise(resolve => {
-        const observer = new MutationObserver(() => {
-          if (root.dataset.bsTheme !== theme) return;
-          observer.disconnect();
-          resolve(readColors());
-        });
-        observer.observe(root, { attributeFilter: ['data-bs-theme'] });
-        document.getElementById('bo-theme-toggle').click();
-      });
-      await Promise.all(button.getAnimations().map(animation => animation.finished));
-      return { before, immediate, settled: readColors() };
-    }, theme);
-    expect(settled).not.toEqual(before);
-    expect(immediate).toEqual(settled);
-  }
 });
 
 for (const mode of ['light', 'dark']) {
@@ -458,24 +238,13 @@ for (const mode of ['light', 'dark']) {
     await checkLink();
   });
 
-  test(`${mode} 模式的首页、手机导航和正文配色正确`, async ({ page, isMobile }) => {
+  test(`${mode} 模式的文章索引和正文配色正确`, async ({ page }) => {
     const dark = mode === 'dark';
     await page.emulateMedia({ colorScheme: mode });
     await page.goto('./');
     const background = await page.locator('html').evaluate(element => getComputedStyle(element).getPropertyValue('--main-bg').trim());
     await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', background);
-    const hero = page.locator('.bo-hero');
-    if (isMobile) {
-      await expect(hero).toHaveCSS('background-color', dark ? 'rgb(18, 24, 38)' : 'rgb(255, 255, 255)');
-      await expect(hero.locator('h1')).toHaveCSS('color', dark ? 'rgb(245, 248, 255)' : 'rgb(27, 38, 59)');
-      expect((await hero.boundingBox()).height).toBeGreaterThanOrEqual(178);
-      await expect(hero.locator('h1')).toBeInViewport();
-      await page.getByRole('button', { name: '打开导航' }).click();
-      await expect(page.locator('#sidebar')).toHaveCSS('background-color', dark ? 'rgb(21, 29, 43)' : 'rgb(247, 249, 255)');
-    } else {
-      await expect(hero).toHaveCSS('background-color', dark ? 'rgb(25, 31, 42)' : 'rgb(255, 255, 255)');
-      await expect(hero.locator('h1')).toHaveCSS('color', dark ? 'rgb(240, 243, 248)' : 'rgb(48, 49, 57)');
-    }
+    await expect(page.locator('.bo-archive-year-title').first()).toHaveCSS('color', dark ? 'rgb(240, 243, 248)' : 'rgb(48, 49, 57)');
 
     await openArticle(page);
     await page.mouse.move(0, 0);
@@ -484,32 +253,52 @@ for (const mode of ['light', 'dark']) {
   });
 }
 
-test('搜索文章后可以返回首页列表', async ({ page, isMobile }) => {
+test('全文搜索命中仅出现在正文中的词，并可返回完整列表', async ({ page }) => {
   await page.goto('./');
-  const title = await page.locator('.bo-post-link h3').first().innerText();
-  if (isMobile) await page.getByRole('button', { name: '打开搜索' }).click();
+  const rows = page.locator('.bo-archive-list li:visible');
+  await expect(rows.first()).toBeVisible();
+  const total = await rows.count();
+  await page.getByRole('button', { name: '搜索', exact: true }).click();
   const input = page.getByRole('searchbox', { name: '搜索文章' });
-  await input.fill(title.slice(0, 8));
-  await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
+  await expect(input).toBeFocused();
+  await expect(rows).toHaveCount(0);
+  await input.fill('   ');
+  await expect(rows).toHaveCount(0);
+  await input.fill('recorderconfig');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first().locator('a span')).toContainText('（三）：验证');
+  await expect(rows.first().locator('.bo-archive-snippet mark')).toHaveText('RecorderConfig');
+  await expect(page.getByRole('status')).toHaveText('找到 1 篇文章');
+
+  await page.getByRole('button', { name: '按主题', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'AI 使用技巧' })).toBeVisible();
+  await expect(page.locator('#archive-topics .bo-archive-list li:visible')).toHaveCount(total);
+  await expect(page.getByRole('searchbox')).not.toBeVisible();
+  await page.getByRole('button', { name: '按时间', exact: true }).click();
+  await expect(rows).toHaveCount(total);
+  await page.getByRole('button', { name: '搜索', exact: true }).click();
+  await expect(input).toHaveValue('recorderconfig');
+  await expect(rows).toHaveCount(1);
+
+  await input.fill('(三):验证');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first().locator('a mark')).toHaveText('（三）：验证');
+
   await input.fill('不存在的测试条目xyz');
-  await expect(page.locator('#search-results')).toContainText('没有找到相关文章');
+  await expect(rows).toHaveCount(0);
+  await expect(page.getByRole('status')).toContainText('没有找到相关文章');
   await page.getByRole('button', { name: '清空搜索', exact: true }).click();
+  await expect(input).toBeFocused();
   await expect(input).toHaveValue('');
-  await input.fill(title.slice(0, 8));
-  await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
-  if (isMobile) await page.locator('#search-cancel').click();
-  else await input.fill('');
-  await expect(page.locator('.bo-post-link').first()).toBeVisible();
+  await expect(rows).toHaveCount(0);
+  await page.getByRole('button', { name: '按时间', exact: true }).click();
+  await expect(rows).toHaveCount(total);
+  await expect(rows.locator('mark')).toHaveCount(0);
 });
 
-test('索引首次聚焦才请求，失败可重试且加载期间使用最新查询', async ({ page, isMobile }) => {
+test('索引首次聚焦才请求，失败可重试且加载期间使用最新查询', async ({ page }) => {
   let requests = 0;
-  const legacyRequests = [];
-  page.on('request', request => {
-    if (request.url().includes('simple-jekyll-search')) legacyRequests.push(request.url());
-  });
-  let release;
-  const gate = new Promise(resolve => { release = resolve; });
+  const { promise: gate, resolve: release } = Promise.withResolvers();
   await page.route('**/assets/js/data/search.json', async route => {
     requests++;
     if (requests === 1) await route.fulfill({ status: 503, body: '' });
@@ -519,48 +308,58 @@ test('索引首次聚焦才请求，失败可重试且加载期间使用最新�
     }
   });
   await page.goto('./');
-  const title = await page.locator('.bo-post-link h3').first().innerText();
+  const results = page.locator('.bo-archive-list li:visible');
+  const title = await results.first().locator('a span').innerText();
   expect(requests).toBe(0);
-  if (isMobile) await page.getByRole('button', { name: '打开搜索' }).click();
+
+  await page.getByRole('button', { name: '搜索', exact: true }).click();
   const input = page.getByRole('searchbox', { name: '搜索文章' });
+  await expect.poll(() => requests).toBe(1);
   await input.fill(title.slice(0, 2));
   await expect(page.getByRole('button', { name: '重新加载', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: '重新加载', exact: true }).click();
-  await input.fill('不存在的中间查询');
-  await input.fill(title);
-  await input.blur();
-  await input.focus();
-  await expect.poll(() => requests).toBe(2);
-  release();
-  await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
+  await expect(results).toHaveCount(0);
+  try {
+    await page.getByRole('button', { name: '重新加载', exact: true }).click();
+    await input.fill('不存在的中间查询');
+    await input.fill(title);
+    await expect(results).toHaveCount(0);
+    await input.blur();
+    await input.focus();
+    await expect.poll(() => requests).toBe(2);
+  } finally {
+    release();
+  }
+  await expect(results).toHaveCount(1);
+  await expect(results.first().locator('a span')).toHaveText(title);
   expect(requests).toBe(2);
-  expect(legacyRequests).toEqual([]);
-  const summary = await page.locator('#search-results article > p').first().innerText();
-  expect(summary.length).toBeGreaterThan(0);
-  expect(summary.length).toBeLessThanOrEqual(200);
 });
 
-test('归档无需日期库且搜索和主题切换正常', async ({ page, isMobile }) => {
+test('文章索引按年显示日期，搜索和主题切换正常', async ({ page }) => {
   const requested = [];
   page.on('request', request => requested.push(request.url()));
-  await page.goto('archives/');
-  await expect(page.locator('#archives .bo-archive-date').first()).toBeVisible();
-  for (const date of await page.locator('#archives .bo-archive-date').all()) {
-    await expect(date).toHaveText(/^\d{4}\/\d{2}\/\d{2}$/);
+  await page.goto('./');
+  const dates = page.locator('#archive-timeline .bo-archive-date');
+  const firstTitle = page.locator('.bo-archive-list a span').first();
+  await expect(dates.first()).toBeVisible();
+  for (const date of await dates.all()) {
+    await expect(date).toHaveText(/^\d{2}\/\d{2}$/);
+    await expect(date).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}T/);
     expect(await date.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
   }
-  const dateBox = await page.locator('#archives .bo-archive-date').first().boundingBox();
-  const titleBox = await page.locator('#archives li a').first().boundingBox();
+  const dateBox = await dates.first().boundingBox();
+  const titleBox = await firstTitle.boundingBox();
   expect(titleBox.x - dateBox.x - dateBox.width).toBeGreaterThanOrEqual(8);
   expect(requested.some(url => /dayjs|simple-jekyll-search|loading-attribute-polyfill|\/misc\.min\.js/.test(url))).toBe(false);
-  const date = await page.locator('#archives .bo-archive-date').first().innerText();
-  const title = await page.locator('#archives li a').first().innerText();
+  const date = await dates.first().innerText();
+  const title = await firstTitle.innerText();
   await page.getByRole('button', { name: '切换为黑暗模式' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
-  await expect(page.locator('#archives .bo-archive-date').first()).toHaveText(date);
-  if (isMobile) await page.getByRole('button', { name: '打开搜索' }).click();
+  await expect(dates.first()).toHaveText(date);
+  await page.getByRole('button', { name: '搜索', exact: true }).click();
   await page.getByRole('searchbox', { name: '搜索文章' }).fill(title);
-  await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
+  const results = page.locator('.bo-archive-list li:visible');
+  await expect(results).toHaveCount(1);
+  await expect(results.first().locator('a span')).toHaveText(title);
 });
 
 test('目录链接定位章节并恢复正文滚动', async ({ page, isMobile, browserName }) => {
@@ -728,25 +527,16 @@ test('只有四级标题的目录应用自定义标签和跳过规则', async ({
 });
 
 
-test('首屏避免图标字体和搜索索引，搜索失败后可以重试', async ({ page, isMobile }) => {
+test('文章索引在搜索前不请求全文索引', async ({ page }) => {
   const requested = [];
   page.on('request', request => requested.push(new URL(request.url()).pathname));
-  let indexRequests = 0;
-  await page.route('**/assets/js/data/search.json', route => {
-    indexRequests++;
-    return indexRequests === 1
-      ? route.fulfill({ status: 503, body: 'Unavailable' })
-      : route.continue();
-  });
   await page.goto('./');
   expect(requested.some(path => /search\.json|simple-jekyll-search|loading-attribute-polyfill|glightbox\.min\.|relativeTime|\.woff2?$/.test(path))).toBe(false);
   await expect(page.locator('meta[name="viewport"]')).not.toHaveAttribute('content', /user-scalable=no/);
-  const title = await page.locator('.bo-post-link h3').first().innerText();
-  if (isMobile) await page.getByRole('button', { name: '打开搜索' }).click();
-  await page.getByRole('searchbox', { name: '搜索文章' }).fill(title.slice(0, 8));
-  await page.getByRole('button', { name: '重新加载', exact: true }).click();
-  await expect(page.locator('#search-results').getByRole('link', { name: title, exact: true })).toBeVisible();
-  expect(indexRequests).toBe(2);
+
+  await expect(page.getByRole('button', { name: '搜索', exact: true })).toBeVisible();
+  expect(requested.some(path => path.endsWith('/archive-search.min.js'))).toBe(true);
+  expect(requested.some(path => path.endsWith('/search.json'))).toBe(false);
 });
 
 
@@ -1046,38 +836,21 @@ test('两种复制方式均失败时显示提示并清理临时输入框', async
 });
 
 
-for (const motion of ['reduce', 'no-preference']) {
-  test(`专题展开收起、键盘与连续点击，动画偏好 ${motion}`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: motion });
-    await page.goto('categories/');
-    const topic = page.locator('.bo-topic').first();
-    const summary = topic.locator('summary');
-    const panel = topic.locator('.bo-topic-panel');
-    await expect(topic).not.toHaveAttribute('open');
-    await expect(panel.getByRole('link').first()).not.toBeVisible();
-    // Only the test DOM gets a second topic, to verify normal-flow displacement.
-    await topic.evaluate(element => element.after(element.cloneNode(true)));
-    const next = page.locator('.bo-topic').nth(1);
-    const before = await next.evaluate(element => element.getBoundingClientRect().top);
-    await summary.focus();
-    await page.keyboard.press('Enter');
-    await expect(panel.getByRole('link').first()).toBeVisible();
-    await expect.poll(() => topic.evaluate(element => element.getAnimations().length)).toBe(0);
-    const after = await next.evaluate(element => element.getBoundingClientRect().top);
-    expect(after - before).toBeGreaterThan(50);
-    await expect(panel).not.toHaveAttribute('inert');
-    await page.keyboard.press('Space');
-    await expect(topic).not.toHaveAttribute('open');
-    await expect(panel).toHaveAttribute('inert', '');
-    expect(await next.evaluate(element => element.getBoundingClientRect().top)).toBeCloseTo(before, 0);
-    // Interrupted transitions must use the current height and settle on the last intent.
-    await summary.evaluate(element => { for (let i = 0; i < 5; i++) element.click(); });
-    await expect.poll(() => topic.evaluate(element => element.getAnimations().length)).toBe(0);
-    await expect(topic).toHaveAttribute('open', '');
-    await expect(panel.getByRole('link').first()).toBeVisible();
-    await summary.click();
-    await expect(topic).not.toHaveAttribute('open');
-    await page.reload();
-    await expect(page.locator('.bo-topic').first()).not.toHaveAttribute('open');
-  });
-}
+test('旧归档与专题入口跳转到文章索引', async ({ page, baseURL }) => {
+  for (const alias of ['archives/', 'categories/']) {
+    await page.goto(alias);
+    await expect(page).toHaveURL(baseURL);
+    await expect(page.getByRole('button', { name: '按时间', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  }
+
+  await openArticle(page);
+  await page.locator('.bo-post-taxonomy').getByRole('link', { name: 'AI 使用技巧', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'AI 使用技巧', exact: true })).toBeVisible();
+  await expect(page.locator('.bo-archive-list a').first()).toBeVisible();
+
+  await expect(page.getByRole('searchbox')).toHaveCount(0);
+  await expect(page.locator('script[src*="archive-search.min.js"]')).toHaveCount(0);
+  await page.getByRole('link', { name: '吴博的网络日志' }).click();
+  await expect(page).toHaveURL(baseURL);
+  await expect(page.getByRole('button', { name: '按时间', exact: true })).toHaveAttribute('aria-pressed', 'true');
+});

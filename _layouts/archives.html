@@ -1,21 +1,4 @@
 ---
-layout: page
+layout: default
 ---
-{% include lang.html %}
-
-<div id="archives" class="pl-xl-3">
-  {% for post in site.posts %}
-    {% assign cur_year = post.date | date: '%Y' %}
-    {% if cur_year != last_year %}
-      {% unless forloop.first %}</ul>{% endunless %}
-      <time class="year lead d-block">{{ cur_year }}</time>
-      {{ '<ul class="list-unstyled">' }}
-      {% assign last_year = cur_year %}
-    {% endif %}
-    <li>
-      {% include datetime.html date=post.date lang=lang class='bo-archive-date' %}
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    </li>
-    {% if forloop.last %}</ul>{% endif %}
-  {% endfor %}
-</div>
+{% include article-index.html %}

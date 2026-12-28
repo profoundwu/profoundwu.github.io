@@ -9,7 +9,7 @@ layout: compress
 {% include lang.html %}
 
 {%- capture main_content -%}
-  {%- if layout.layout == 'default' and page.layout != 'home' -%}
+  {%- if layout.layout == 'default' -%}
     {% include refactor-content.html content=content lang=lang %}
   {%- else -%}
     {{ content }}
@@ -29,11 +29,10 @@ layout: compress
 
   <body class="bo-site bo-{{ page.layout | default: 'page' }}">
     <span id="scroll-top-sentinel" aria-hidden="true" style="position:absolute;top:50px;left:0;width:1px;height:0;pointer-events:none"></span>
-    {% include sidebar.html lang=lang %}
 
     <div id="main-wrapper" class="d-flex justify-content-center">
       <div class="container d-flex flex-column px-xxl-5">
-        {% include topbar.html lang=lang %}
+        {% include topbar.html %}
 
         <div class="bo-content-row row flex-grow-1">
           {% if page.layout == 'post' %}
@@ -43,12 +42,14 @@ layout: compress
             {{ main_content }}
           </main>
 
-          <aside aria-label="文章目录" id="panel-wrapper">
-            {% for _include in layout.panel_includes %}
-              {% assign _include_path = _include | append: '.html' %}
-              {% include {{ _include_path }} lang=lang %}
-            {% endfor %}
-          </aside>
+          {% if layout.panel_includes %}
+            <aside aria-label="文章目录" id="panel-wrapper">
+              {% for _include in layout.panel_includes %}
+                {% assign _include_path = _include | append: '.html' %}
+                {% include {{ _include_path }} lang=lang %}
+              {% endfor %}
+            </aside>
+          {% endif %}
         </div>
 
         <div class="bo-footer-row row">
@@ -57,8 +58,6 @@ layout: compress
             {% include_cached footer.html lang=lang %}
           </div>
         </div>
-
-        {% include_cached search-results.html lang=lang %}
       </div>
 
       <aside aria-label="Scroll to Top">
@@ -67,8 +66,6 @@ layout: compress
         </button>
       </aside>
     </div>
-
-    <div id="mask" class="d-none position-fixed w-100 h-100 z-1"></div>
 
     {% if site.pwa.enabled %}
       {% include_cached notification.html lang=lang %}

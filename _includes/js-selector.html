@@ -12,6 +12,9 @@
 {% include jsdelivr-combine.html urls=urls %}
 
 <script defer src="{{ '/assets/js/runtime/common.min.js' | relative_url }}"></script>
+{% if page.layout == 'archives' %}
+  <script defer src="{{ '/assets/js/runtime/archive-search.min.js' | relative_url }}"></script>
+{% endif %}
 {% if needs_article_runtime %}
   <script defer src="{{ '/assets/js/runtime/article.min.js' | relative_url }}"
     {%- if needs_image_lightbox %}
@@ -20,10 +23,6 @@
     {%- endif %}
   ></script>
 {% endif %}
-{% if page.layout == 'categories' %}
-  <script defer src="{{ '/assets/js/topics-toggle.js' | relative_url }}"></script>
-{% endif %}
-
 {% if page.math %}
   <!-- MathJax -->
   <script src="{{ '/assets/js/data/mathjax.js' | relative_url }}"></script>

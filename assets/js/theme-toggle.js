@@ -8,49 +8,14 @@ const listeners = new Set();
 const soundUrl = new URL('theme-sound.min.js', document.currentScript.src);
 let mode = root.dataset.bsTheme;
 let preference;
-let displayedBanner = document.querySelector('.bo-hero-picture');
-let displayedMode = mode;
-let pendingBanner;
 let audio;
 let sound;
 let soundRequest = 0;
 
 const normalize = value => value === 'light' || value === 'dark' ? value : null;
 
-async function apply() {
-  const next = preference || fixed || (system.matches ? 'dark' : 'light');
-  if (pendingBanner?.dataset.theme === next) return;
-  pendingBanner?.remove();
-  pendingBanner = null;
-  if (!displayedBanner || displayedMode === next) {
-    commitTheme(next);
-    return;
-  }
-
-  // Keep the current palette and artwork visible until the new image decodes.
-  const picture = displayedBanner.cloneNode(true);
-  picture.hidden = true;
-  picture.dataset.theme = next;
-  const [dark, light] = picture.querySelectorAll('source');
-  dark.media = next === 'dark' ? 'all' : 'not all';
-  light.media = next === 'light' ? 'all' : 'not all';
-  pendingBanner = picture;
-  displayedBanner.after(picture);
-  try {
-    await picture.querySelector('img').decode();
-  } catch {
-    // A failed image request should still allow the theme to change.
-    picture.remove();
-  }
-  if (pendingBanner !== picture) return;
-  pendingBanner = null;
-  if (picture.isConnected) {
-    displayedBanner.remove();
-    picture.hidden = false;
-    displayedBanner = picture;
-    displayedMode = next;
-  }
-  commitTheme(next);
+function apply() {
+  commitTheme(preference || fixed || (system.matches ? 'dark' : 'light'));
 }
 
 function commitTheme(next) {
@@ -112,8 +77,7 @@ async function playSound(next) {
 }
 
 button?.addEventListener('click', event => {
-  const requestedMode = pendingBanner?.dataset.theme ?? mode;
-  const next = requestedMode === 'dark' ? 'light' : 'dark';
+  const next = mode === 'dark' ? 'light' : 'dark';
   window.BlogTheme.set(next);
   if (event.isTrusted) playSound(next);
 });

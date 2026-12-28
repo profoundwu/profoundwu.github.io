@@ -1,0 +1,66 @@
+{% assign posts = site.posts %}
+{% if include.topic %}
+  {% assign posts = include.posts %}
+{% endif %}
+{% assign archived_posts = posts | where_exp: 'post', 'post.hidden != true' %}
+
+<div class="bo-archive">
+  {% if include.topic %}
+    <h1 class="bo-archive-title">{{ include.topic | escape }}</h1>
+    {% if site.data.topics[include.topic] %}
+      <p class="bo-archive-description">{{ site.data.topics[include.topic] | escape }}</p>
+    {% endif %}
+  {% else %}
+    <h1 class="visually-hidden">全部文章</h1>
+    <div class="bo-archive-views" role="group" aria-label="文章浏览方式" hidden>
+      <button type="button" data-view="timeline" aria-pressed="true" aria-controls="archive-timeline">
+        <i class="fas fa-stream" aria-hidden="true"></i>按时间
+      </button>
+      <button type="button" data-view="topics" aria-pressed="false" aria-controls="archive-topics">
+        <i class="far fa-folder" aria-hidden="true"></i>按主题
+      </button>
+      <button type="button" data-view="search" aria-pressed="false" aria-controls="archive-search archive-timeline">
+        <i class="fas fa-search" aria-hidden="true"></i>搜索
+      </button>
+    </div>
+    <search id="archive-search" class="bo-archive-search" hidden>
+      <div class="bo-archive-search-field">
+        <input type="search" aria-label="搜索文章" placeholder="搜索标题或正文" autocomplete="off"
+          data-index-url="{{ '/assets/js/data/search.json' | relative_url }}">
+        <button type="button" data-search-clear aria-label="清空搜索" hidden>清空</button>
+      </div>
+      <p class="bo-archive-search-status" role="status"></p>
+      <button type="button" class="bo-archive-search-retry" data-search-retry hidden>重新加载</button>
+    </search>
+  {% endif %}
+
+  <div id="archive-timeline">
+    {% assign searchable = false %}
+    {% unless include.topic %}{% assign searchable = true %}{% endunless %}
+    {% assign years = archived_posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+    {% for year in years %}
+      <section class="bo-archive-year" aria-labelledby="archive-{{ year.name }}">
+        <h2 class="bo-archive-year-title" id="archive-{{ year.name }}">{{ year.name }}</h2>
+        {% include article-index-list.html posts=year.items format='%m/%d' searchable=searchable %}
+      </section>
+    {% else %}
+      <p class="bo-archive-description">暂无文章。</p>
+    {% endfor %}
+  </div>
+
+  {% unless include.topic %}
+    <div id="archive-topics" hidden>
+      {% assign topics = site.archives | where: 'type', 'category' | sort: 'title' %}
+      {% for topic in topics %}
+        {% assign topic_posts = topic.posts | where_exp: 'post', 'post.hidden != true' %}
+        {% if topic_posts.size == 0 %}{% continue %}{% endif %}
+        {% include article-index-topic.html title=topic.title posts=topic_posts %}
+      {% endfor %}
+      {% assign uncategorized = archived_posts | where_exp: 'post', 'post.categories.size == 0' %}
+      {% if uncategorized.size > 0 %}
+        {% include article-index-topic.html title='未分类' posts=uncategorized %}
+      {% endif %}
+      {% if archived_posts.size == 0 %}<p class="bo-archive-description">暂无文章。</p>{% endif %}
+    </div>
+  {% endunless %}
+</div>

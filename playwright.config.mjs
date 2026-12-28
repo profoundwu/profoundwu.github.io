@@ -27,7 +27,7 @@ export default defineConfig({
     { name: 'mobile', use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
     {
       name: 'webkit-mobile',
-      grep: /正文链接|样式表返回|首页横幅(?:首次|仍|跟随)|主题音效|手机菜单按钮/,
+      grep: /正文链接|文章列表可正常浏览|全文搜索|主题音效|站点导航和订阅入口/,
       use: { browserName: 'webkit', launchOptions: {}, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }
     }
   ],

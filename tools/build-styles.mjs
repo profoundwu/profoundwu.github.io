@@ -19,10 +19,9 @@ const retiredClass = /^(?:dropdown(?:-.+)?|dropup|dropend|dropstart|collapse|col
 const retiredId = /^(?:mode-toggle|post-list|categories|breadcrumb)$/;
 const runtimeName = /^(?:bs-tooltip-.+|tooltip(?:-.+)?|toc-|disqus_thread$|fb-root$|giscus|utterances|MathJax|mjx-|language-|prompt-|footnote|task-list|heading-anchor|mermaid|img-link$|shimmer$|blur$|fade$)/;
 const articleIcon = /^fa-(?:check|clipboard|code|file-code|hashtag|link|list-ul|pen|spinner|tags)$/;
-const indexIcon = /^fa-(?:angle-left|angle-right|arrow-right)$/;
-const retiredIcon = /^\.fa-(?:sun|moon|display)$/;
+const indexIcon = /^fa-(?:angle-left|angle-right|arrow-right|search)$/;
 const articleClass = /^(?:bo-post-details|bo-reading-meta|bo-post-taxonomy|bo-post-footer|bo-related|table(?:-wrapper)?|blockquote(?:-footer)?|highlight|rouge-.+|code-header|lineno|language-.+|prompt-.+|tooltip(?:-.+)?|bs-tooltip-.+|btn-close|post-desc|post-tail-wrapper|post-tags|license-wrapper|share-wrapper|share-label|share-icons|toc-.+|node-name--H\d|preview-img|img-link|popup|shimmer|blur)$/;
-const indexClass = /^(?:bo-hero(?:-.+)?|bo-eyebrow|bo-art-.+|bo-topics|bo-topic(?:-.+)?|bo-archive-date|pagination(?:-.+)?)$/;
+const indexClass = /^bo-archive(?:-.+)?$/;
 const indexLayouts = new Set(routes.index.layouts.map(layout => `bo-${layout}`));
 const articleLayout = `bo-${routes.article.layout}`;
 const articleElements = new Set([...routes.article.elements, 'caption', 'thead', 'tbody', 'tfoot', 'th', 'td', 'tr', 'col', 'colgroup']);
@@ -154,8 +153,12 @@ const [upstream, icons, theme, , , code] = sources;
 normalizePalettes(upstream, theme, code);
 removeOverriddenShellRules(upstream);
 icons.walkRules(rule => {
-  if (retiredIcon.test(rule.selector)) rule.remove();
-  else compactIcon(rule);
+  const icon = rule.selector.match(/^\.(fa-[\w-]+)$/)?.[1];
+  if (icon && rule.first?.prop === '--bo-icon' && !liveNames.class.has(icon) && !runtimeNames.has(icon)) {
+    rule.remove();
+  } else {
+    compactIcon(rule);
+  }
 });
 for (const source of sources) {
   const parts = partition(source, source === upstream ? liveNames : null);

@@ -55,17 +55,15 @@
   {% endif %}
 
   <title>
-    {%- unless page.layout == 'home' -%}
-      {%- capture title -%}
-        {%- if page.collection == 'tabs' -%}
-          {%- assign tab_key = page.title | downcase -%}
-          {{- site.data.locales[include.lang].tabs[tab_key] -}}
-        {%- else -%}
-          {{- page.title -}}
-        {%- endif -%}
-      {%- endcapture -%}
-      {{- title | append: ' | ' -}}
-    {%- endunless -%}
+    {%- capture title -%}
+      {%- if page.collection == 'tabs' -%}
+        {%- assign tab_key = page.title | downcase -%}
+        {{- site.data.locales[include.lang].tabs[tab_key] -}}
+      {%- else -%}
+        {{- page.title -}}
+      {%- endif -%}
+    {%- endcapture -%}
+    {{- title | append: ' | ' -}}
     {{- site.title -}}
   </title>
 

@@ -1,65 +1,21 @@
 <!-- The Top Bar -->
 
-<header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar">
+<header id="topbar-wrapper" class="flex-shrink-0" aria-label="网站顶栏">
   <div
     id="topbar"
     class="d-flex align-items-center justify-content-between px-lg-3 h-100"
   >
-    <a class="bo-header-brand" href="{{ '/' | relative_url }}">
+    <a class="bo-header-brand" href="{{ '/' | relative_url }}"{% if page.layout == 'archives' %} aria-current="page"{% endif %}>
       <img src="{{ site.avatar | relative_url }}"
         {% if site.avatar == '/assets/img/avatar-192.webp' %}
-          srcset="{{ '/assets/img/avatar-96.webp' | relative_url }} 96w, {{ '/assets/img/avatar-192.webp' | relative_url }} 192w" sizes="48px"
+          srcset="{{ '/assets/img/avatar-96.webp' | relative_url }} 96w, {{ '/assets/img/avatar-192.webp' | relative_url }} 192w" sizes="(max-width: 991px) 32px, 48px"
         {% endif %}
         width="48" height="48" alt="">
       <span>吴博的网络日志</span>
     </a>
-    <nav class="bo-header-nav" aria-label="主导航">
-      <a href="{{ '/' | relative_url }}" {% if page.layout == 'home' %}aria-current="page"{% endif %}>首页</a>
-      <a href="{{ '/categories/' | relative_url }}" {% if page.layout == 'categories' or page.layout == 'category' %}aria-current="page"{% endif %}>专题</a>
-      <a href="{{ '/archives/' | relative_url }}" {% if page.layout == 'archives' %}aria-current="page"{% endif %}>归档</a>
-    </nav>
-    <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false">
-      <i class="fas fa-bars fa-fw"></i>
-    </button>
-
-    <div id="topbar-title">
-      {% if page.layout == 'home' or page.url == '/404.html' %}
-        吴博的网络日志
-      {% elsif page.layout == 'categories' %}
-        专题
-      {% elsif page.layout == 'category' or page.layout == 'tag' %}
-        {{ page.title }}
-      {% elsif page.collection == 'tabs' or page.layout == 'page' %}
-        {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
-        {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
-      {% else %}
-        {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
-      {% endif %}
-    </div>
-
-    <button type="button" id="search-trigger" class="btn btn-link" aria-label="打开搜索">
-      <i class="fas fa-search fa-fw"></i>
-    </button>
-
-    <search id="search" class="align-items-center ms-3 ms-lg-0">
-      <i class="fas fa-search fa-fw"></i>
-      <input
-        class="form-control"
-        id="search-input"
-        type="search"
-        aria-label="搜索文章"
-        autocomplete="off"
-        placeholder="搜索"
-        data-index-url="{{ '/assets/js/data/search.json' | relative_url }}"
-      >
-    </search>
-
     <button id="bo-theme-toggle" class="bo-theme-toggle" type="button" aria-label="切换为黑暗模式" aria-pressed="false" title="切换为黑暗模式">
       <svg class="bo-theme-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M12 2v1m0 18v1M2 12h1m18 0h1M4.93 4.93l.71 .71m12.72 12.72 .71 .71M4.93 19.07l.71-.71M18.36 5.64l.71-.71"/></svg>
       <svg class="bo-theme-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A9 9 0 0 1 9.8 3.4 9 9 0 1 0 20.6 14.2Z"/></svg>
-    </button>
-    <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">
-      {{- site.data.locales[include.lang].search.cancel -}}
     </button>
   </div>
 </header>

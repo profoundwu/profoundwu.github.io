@@ -1,82 +1,102 @@
-const resultMarkup = `<article class="px-1 px-sm-2 px-lg-4 px-xl-0">
-  <header>
-    <h2><a></a></h2>
-    <div class="post-meta d-flex flex-column flex-sm-row text-muted mt-1 mb-1">
-      <div class="me-sm-4"><i class="far fa-folder fa-fw"></i></div>
-      <div><i class="fa fa-tag fa-fw"></i></div>
-    </div>
-  </header>
-  <p></p>
-</article>`;
+const normalize = text => text.normalize('NFKC').toLowerCase();
+const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
 
-const loading = '<p class="bo-search-status" role="status">正在加载文章索引…</p>';
-const unavailable = '<p class="bo-search-status" role="status">搜索暂时不可用。<button type="button" class="bo-search-reset" data-search-retry>重新加载</button></p>';
-const noResults = '<div class="bo-search-status"><p role="status">没有找到相关文章，试试其他关键词。</p><button type="button" class="bo-search-reset" data-search-clear>清空搜索</button></div>';
-
-const searchableFields = ['title', 'categories', 'tags', 'summary'];
-
-function renderResult(template, entry) {
-  const article = template.content.firstElementChild.cloneNode(true);
-  const link = article.querySelector('a');
-  link.href = entry.url;
-  link.textContent = entry.title;
-  article.querySelector('p').textContent = entry.summary;
-  const metadata = article.querySelector('.post-meta');
-  for (const [element, value] of [[metadata.firstElementChild, entry.categories], [metadata.lastElementChild, entry.tags]]) {
-    if (value) element.append(value);
-    else element.remove();
+function* matchesIn(text, pattern) {
+  const normalized = text.normalize('NFKC');
+  const target = !segmenter && normalized.length !== text.length ? text : normalized;
+  let offsets;
+  if (target !== text && segmenter) {
+    // Keep the displayed glyphs when normalization expands or combines characters.
+    offsets = [];
+    for (const { segment, index } of segmenter.segment(text)) {
+      const range = { start: index, end: index + segment.length };
+      for (let i = 0; i < segment.normalize('NFKC').length; i++) offsets.push(range);
+    }
   }
-  return article;
+  for (const match of target.matchAll(pattern)) {
+    const end = match.index + match[0].length;
+    yield { start: offsets?.[match.index]?.start ?? match.index, end: offsets?.[end - 1]?.end ?? end };
+  }
 }
 
-export function initializeSearch() {
-  const input = document.getElementById('search-input');
-  const search = document.getElementById('search');
-  const trigger = document.getElementById('search-trigger');
-  const cancel = document.getElementById('search-cancel');
-  const wrapper = document.getElementById('search-result-wrapper');
-  const results = document.getElementById('search-results');
-  if (!input || !search || !trigger || !cancel || !wrapper || !results) return;
+function excerpt(entry, pattern) {
+  const match = matchesIn(entry.body, pattern).next().value;
+  if (!match) return entry.summary;
 
-  const hints = document.getElementById('search-hints');
-  const rows = document.querySelectorAll('.bo-content-row, .bo-footer-row');
-  const controls = [trigger, document.getElementById('sidebar-trigger'), document.getElementById('topbar-title')];
-  const mobile = matchMedia('(max-width: 991px)');
-  let expanded = false;
+  const start = Math.max(0, match.start - 30);
+  const end = Math.min(entry.body.length, match.end + 55);
+  return `${start ? '…' : ''}${entry.body.slice(start, end).trim()}${end < entry.body.length ? '…' : ''}`;
+}
+
+function highlight(element, text, pattern) {
+  const content = [];
+  let offset = 0;
+  for (const { start, end } of pattern ? matchesIn(text, pattern) : []) {
+    if (end <= offset) continue;
+    const mark = document.createElement('mark');
+    mark.textContent = text.slice(Math.max(offset, start), end);
+    content.push(text.slice(offset, start), mark);
+    offset = end;
+  }
+  content.push(text.slice(offset));
+  element.replaceChildren(...content);
+}
+
+function initializeArchiveSearch(search, archive) {
+  const input = search.querySelector('input');
+  const status = search.querySelector('[role="status"]');
+  const clear = search.querySelector('[data-search-clear]');
+  const retry = search.querySelector('[data-search-retry]');
+  const timeline = archive.querySelector('#archive-timeline');
+  const groups = Array.from(archive.querySelectorAll('.bo-archive-year'), section => ({
+    section,
+    rows: Array.from(section.querySelectorAll('li'), row => {
+      const link = row.querySelector('a');
+      const title = link.querySelector('span');
+      return { row, path: link.pathname, title, titleText: title.textContent, snippet: row.querySelector('.bo-archive-snippet') };
+    })
+  }));
   let index;
   let pending;
   let failed = false;
-  let template;
+  let view = 'timeline';
 
   function render() {
-    const query = input.value.trim().toLowerCase();
-    const visible = expanded || Boolean(query);
-    controls.forEach(control => control?.classList.toggle('d-none', expanded));
-    search.classList.toggle('d-flex', expanded);
-    cancel.classList.toggle('d-block', expanded);
-    wrapper.classList.toggle('d-none', !visible);
-    rows.forEach(row => row.classList.toggle('d-none', visible));
-    hints?.classList.toggle('d-none', Boolean(query));
+    const query = search.hidden ? '' : normalize(input.value).trim();
+    const terms = query.split(/\s+/).sort((a, b) => b.length - a.length);
+    const filtering = Boolean(query && index);
+    const pattern = filtering ? new RegExp(terms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'giu') : null;
+    let count = 0;
 
-    if (!query) results.replaceChildren();
-    else if (!index) results.innerHTML = failed ? unavailable : loading;
-    else {
-      const terms = query.split(/\s+/);
-      const matches = index.filter(({ fields }) => fields.some(field => terms.every(term => field.includes(term)))).slice(0, 10);
-      if (!matches.length) {
-        results.innerHTML = noResults;
-        return;
+    for (const { section, rows } of groups) {
+      let visible = 0;
+      for (const { row, path, title, titleText, snippet } of rows) {
+        const entry = index?.get(path);
+        const matches = filtering && entry && terms.every(term => entry.text.includes(term));
+        row.hidden = filtering && !matches;
+        const summary = matches ? excerpt(entry, pattern) : '';
+        highlight(title, titleText, matches ? pattern : null);
+        highlight(snippet, summary, matches ? pattern : null);
+        snippet.hidden = !summary;
+        if (!row.hidden) visible++;
       }
-      template ||= document.createElement('template');
-      if (!template.content.firstElementChild) template.innerHTML = resultMarkup;
-      results.replaceChildren(...matches.map(({ entry }) => renderResult(template, entry)));
+      section.hidden = visible === 0;
+      count += visible;
     }
+
+    const browsing = view === 'timeline' && !query;
+    timeline.hidden = !(browsing || (filtering && count > 0));
+    clear.hidden = !input.value;
+    retry.hidden = !query || !failed;
+    if (!query) status.textContent = '';
+    else if (failed) status.textContent = '搜索暂时不可用。';
+    else if (!index) status.textContent = '正在加载文章索引…';
+    else status.textContent = count ? `找到 ${count} 篇文章` : '没有找到相关文章，试试其他关键词。';
   }
 
   function loadIndex() {
     if (index || pending) return;
     failed = false;
-    results.setAttribute('aria-busy', 'true');
     render();
     pending = fetch(input.dataset.indexUrl)
       .then(response => {
@@ -84,49 +104,59 @@ export function initializeSearch() {
         return response.json();
       })
       .then(entries => {
-        index = entries.map(entry => ({ entry, fields: searchableFields.map(field => entry[field].toLowerCase()) }));
+        index = new Map(entries.map(entry => [new URL(entry.url, location.href).pathname, {
+          ...entry,
+          text: normalize([entry.title, entry.categories, entry.tags, entry.summary, entry.body].join('\n'))
+        }]));
       })
       .catch(() => { failed = true; })
       .finally(() => {
         pending = undefined;
-        results.setAttribute('aria-busy', 'false');
         render();
       });
   }
 
-  trigger.addEventListener('click', () => {
-    expanded = true;
-    render();
-    input.focus();
-  });
-  cancel.addEventListener('click', () => {
-    expanded = false;
+  function onInput(event) {
+    if (event.isComposing) return;
+    if (!search.hidden && input.value.trim() && !index && !pending && !failed) loadIndex();
+    else render();
+  }
+
+  function clearSearch() {
     input.value = '';
     render();
-    trigger.focus();
-  });
-  input.addEventListener('input', () => {
-    if (input.value.trim() && !index && !pending && !failed) loadIndex();
-    else render();
-  });
-  input.addEventListener('focus', () => {
-    search.classList.add('input-focus');
-    loadIndex();
-  });
-  input.addEventListener('blur', () => search.classList.remove('input-focus'));
-  mobile.addEventListener('change', () => {
-    expanded = false;
-    render();
-  });
-  results.addEventListener('click', event => {
-    if (event.target.closest('[data-search-clear]')) {
-      input.value = '';
-      render();
-      input.focus();
-    } else if (event.target.closest('[data-search-retry]')) {
-      input.focus();
-      loadIndex();
+    input.focus();
+  }
+
+  input.addEventListener('focus', loadIndex);
+  input.addEventListener('input', onInput);
+  input.addEventListener('compositionend', onInput);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.isComposing && input.value) {
+      event.preventDefault();
+      clearSearch();
     }
   });
-  if (document.activeElement === input || input.value.trim()) loadIndex();
+  clear.addEventListener('click', clearSearch);
+  retry.addEventListener('click', () => {
+    loadIndex();
+    input.focus();
+  });
+  const views = archive.querySelector('.bo-archive-views');
+  const topics = archive.querySelector('#archive-topics');
+  const buttons = views.querySelectorAll('button[data-view]');
+  views.addEventListener('click', event => {
+    const selected = event.target.closest('button[data-view]');
+    if (!selected) return;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button === selected));
+    view = selected.dataset.view;
+    search.hidden = view !== 'search';
+    topics.hidden = view !== 'topics';
+    render();
+    if (view === 'search') input.focus();
+  });
+  views.hidden = false;
 }
+
+const search = document.querySelector('.bo-archive-search');
+if (search) initializeArchiveSearch(search, search.closest('.bo-archive'));
