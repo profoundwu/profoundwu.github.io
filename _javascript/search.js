@@ -21,7 +21,20 @@ function* matchesIn(text, pattern) {
 
 function excerpt(entry, pattern) {
   const match = matchesIn(entry.body, pattern).next().value;
-  if (!match) return entry.summary;
+  if (!match) {
+    if (matchesIn(entry.title, pattern).next().value || matchesIn(entry.summary, pattern).next().value) {
+      return entry.summary;
+    }
+
+    const sources = [
+      ['分类', entry.categories],
+      ['标签', entry.tags]
+    ];
+    return sources
+      .filter(([, value]) => matchesIn(value, pattern).next().value)
+      .map(([label, value]) => `${label}：${value}`)
+      .join(' · ') || entry.summary;
+  }
 
   const start = Math.max(0, match.start - 30);
   const end = Math.min(entry.body.length, match.end + 55);

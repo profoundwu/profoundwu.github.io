@@ -260,7 +260,7 @@ for (const mode of ['light', 'dark']) {
   });
 }
 
-test('全文搜索命中仅出现在正文中的词，并可返回完整列表', async ({ page }) => {
+test('全文搜索展示正文及分类标签的命中，并可返回完整列表', async ({ page }) => {
   await page.goto('./');
   const rows = page.locator('.bo-archive-list li:visible');
   await expect(rows.first()).toBeVisible();
@@ -290,6 +290,11 @@ test('全文搜索命中仅出现在正文中的词，并可返回完整列表',
   await input.fill('(三):验证');
   await expect(rows).toHaveCount(1);
   await expect(rows.first().locator('a mark')).toHaveText('（三）：验证');
+
+  await input.fill('ai');
+  const metadataMatch = rows.filter({ has: page.locator('a[href$="/posts/claude-code-four-working-habits/"]') });
+  await expect(metadataMatch.locator('.bo-archive-snippet')).toContainText('分类：AI 使用技巧 · 标签：AI 编程');
+  await expect(metadataMatch.locator('.bo-archive-snippet mark')).toHaveText(['AI', 'AI']);
 
   await input.fill('不存在的测试条目xyz');
   await expect(rows).toHaveCount(0);
