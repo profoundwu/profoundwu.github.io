@@ -51,14 +51,16 @@
   {% unless include.topic %}
     <div id="archive-topics" hidden>
       {% assign topics = site.archives | where: 'type', 'category' | sort: 'title' %}
+      {% assign open_topic = true %}
       {% for topic in topics %}
         {% assign topic_posts = topic.posts | where_exp: 'post', 'post.hidden != true' %}
         {% if topic_posts.size == 0 %}{% continue %}{% endif %}
-        {% include article-index-topic.html title=topic.title posts=topic_posts %}
+        {% include article-index-topic.html title=topic.title posts=topic_posts key=forloop.index open=open_topic %}
+        {% assign open_topic = false %}
       {% endfor %}
       {% assign uncategorized = archived_posts | where_exp: 'post', 'post.categories.size == 0' %}
       {% if uncategorized.size > 0 %}
-        {% include article-index-topic.html title='未分类' posts=uncategorized %}
+        {% include article-index-topic.html title='未分类' posts=uncategorized key='uncategorized' open=open_topic %}
       {% endif %}
       {% if archived_posts.size == 0 %}<p class="bo-archive-description">暂无文章。</p>{% endif %}
     </div>

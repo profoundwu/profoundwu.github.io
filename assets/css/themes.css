@@ -42,7 +42,6 @@
   --bo-accent-color: #526c96;
   --bo-nav-active-color: #c2410c;
   --bo-nav-active-bg: #fff1e6;
-  --bo-nav-active-border: color-mix(in srgb,var(--bo-nav-active-color) 16%,transparent);
   --bo-archive-bg: #faf8f5;
   --bo-archive-surface: var(--card-bg);
   --bo-archive-title: #211e1b;
@@ -137,7 +136,6 @@
   --bo-accent-color: var(--link-color);
   --bo-nav-active-color: #81a3f1;
   --bo-nav-active-bg: #272e40;
-  --bo-nav-active-border: #46567c;
   --bo-archive-bg: #101217;
   --bo-archive-surface: #181b23;
   --bo-archive-title: #e7eaf1;

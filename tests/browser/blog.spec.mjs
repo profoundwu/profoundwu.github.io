@@ -99,9 +99,9 @@ test('每页只提供一组站点导航和订阅入口', async ({ page, baseURL 
   await expect(page.getByRole('button', { name: '按时间', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('文章页适配手机、平板和桌面的布局间距', async ({ page }) => {
+test('文章索引适配手机、平板和桌面的布局间距', async ({ page }) => {
   await page.goto('./');
-  for (const [width, padding] of [[390, '24px'], [900, '24px'], [1280, '36px']]) {
+  for (const [width, padding] of [[390, '16px'], [900, '24px'], [1280, '36px']]) {
     await page.setViewportSize({ width, height: 900 });
     await expect(page.getByRole('main')).toHaveCSS('padding-top', padding);
   }
@@ -251,7 +251,8 @@ for (const mode of ['light', 'dark']) {
     await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', dark ? '#101217' : '#faf8f5');
     await expect(page.locator('body')).toHaveCSS('background-color', dark ? 'rgb(16, 18, 23)' : 'rgb(250, 248, 245)');
     await expect(page.locator('.bo-archive-year-title').first()).toHaveCSS('color', dark ? 'rgb(119, 128, 150)' : 'rgb(117, 111, 104)');
-    await expect(page.getByRole('button', { name: '按时间' })).toHaveCSS('color', dark ? 'rgb(129, 163, 241)' : 'rgb(194, 65, 12)');
+    const activeColor = dark ? 'rgb(129, 163, 241)' : 'rgb(174, 78, 29)';
+    await expect(page.getByRole('button', { name: '按时间' })).toHaveCSS('color', activeColor);
 
     await openArticle(page);
     await page.mouse.move(0, 0);
@@ -259,6 +260,39 @@ for (const mode of ['light', 'dark']) {
     await expect(page.locator('article[data-toc] > header h1')).toHaveCSS('color', dark ? 'rgb(240, 243, 248)' : 'rgb(29, 29, 31)');
   });
 }
+
+test('专题列表在手机和桌面可折叠并保留文章入口', async ({ page, isMobile }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: '按主题', exact: true }).click();
+  const topic = page.locator('.bo-archive-topic').first();
+  const list = topic.getByRole('list', { includeHidden: true });
+  const toggle = topic.getByRole('button', { includeHidden: true });
+  await expect(list).toBeVisible();
+  await expect(toggle).toHaveAccessibleName(/AI 使用技巧 \d+ 篇/);
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(list.locator('time')).toHaveCount(0);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(list).toBeHidden();
+  await expect(topic.getByText(/提示词、AI 编程工具/)).toBeVisible();
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(list).toBeVisible();
+
+  if (isMobile) {
+    await page.setViewportSize({ width: 320, height: 740 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  }
+  const article = list.getByRole('link').first();
+  expect(await article.evaluate(link => getComputedStyle(link, '::after').content)).toBe('none');
+  const bookTitle = list.getByText(/^《驾驭 AI 编程》/).first();
+  const plainTitle = list.getByText('像给实习生布置任务一样写提示词', { exact: true });
+  expect(parseFloat(await bookTitle.evaluate(title => getComputedStyle(title).textIndent))).toBeLessThan(0);
+  await expect(plainTitle).toHaveCSS('text-indent', '0px');
+  const path = await article.getAttribute('href');
+  await article.click();
+  expect(new URL(page.url()).pathname).toBe(path);
+});
 
 test('全文搜索展示正文及分类标签的命中，并可返回完整列表', async ({ page }) => {
   await page.goto('./');
@@ -369,7 +403,7 @@ test('文章索引按年显示日期，搜索和主题切换正常', async ({ pa
     await expect(readTime).toHaveCSS('opacity', '0');
     await firstRow.getByRole('link').hover();
     await expect(readTime).toHaveCSS('opacity', '1');
-    await expect(readTime).toHaveText(/\d+ 分钟\s*→/);
+    await expect(readTime).toHaveText(/^\s*\d+\s+分钟\s*$/);
     await expect(dates.first()).toHaveCSS('color', 'rgb(174, 78, 29)');
     await page.mouse.move(0, 0);
   }

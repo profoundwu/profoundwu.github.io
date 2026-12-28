@@ -157,6 +157,12 @@ function initializeArchiveSearch(search, archive) {
   });
   const views = archive.querySelector('.bo-archive-views');
   const topics = archive.querySelector('#archive-topics');
+  topics.addEventListener('click', event => {
+    const toggle = event.target.closest('.bo-archive-topic-toggle');
+    if (!toggle) return;
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+  });
   const buttons = views.querySelectorAll('button[data-view]');
   views.addEventListener('click', event => {
     const selected = event.target.closest('button[data-view]');

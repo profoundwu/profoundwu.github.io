@@ -1,10 +1,18 @@
 <section class="bo-archive-topic">
   <header class="bo-archive-topic-header">
-    <h2 class="bo-archive-topic-title">{{ include.title | escape }}</h2>
-    <span>{{ include.posts.size }} 篇</span>
+    <div class="bo-archive-topic-heading">
+      <h2 class="bo-archive-topic-title" id="archive-topic-title-{{ include.key }}">{{ include.title | escape }}</h2>
+      <span class="bo-archive-topic-count" id="archive-topic-count-{{ include.key }}">{{ include.posts.size }} 篇</span>
+    </div>
+    {% if site.data.topics[include.title] %}
+      <p class="bo-archive-description">{{ site.data.topics[include.title] | escape }}</p>
+    {% endif %}
+    <button type="button" class="bo-archive-topic-toggle"
+      aria-labelledby="archive-topic-title-{{ include.key }} archive-topic-count-{{ include.key }}"
+      aria-controls="archive-topic-posts-{{ include.key }}"
+      aria-expanded="{% if include.open %}true{% else %}false{% endif %}"></button>
   </header>
-  {% if site.data.topics[include.title] %}
-    <p class="bo-archive-description">{{ site.data.topics[include.title] | escape }}</p>
-  {% endif %}
-  {% include article-index-list.html posts=include.posts format='%Y/%m/%d' %}
+  <div class="bo-archive-topic-posts" id="archive-topic-posts-{{ include.key }}">
+    {% include article-index-list.html posts=include.posts %}
+  </div>
 </section>

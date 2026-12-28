@@ -2,15 +2,16 @@
   {% assign opening_punctuation = '《「（『〈【〔' %}
   {% for post in include.posts %}
     {% assign title_initial = post.title | slice: 0, 1 %}
-    {% assign reading_lang = post.lang | default: site.lang %}
     <li>
       <a href="{{ post.url | relative_url }}">
-        {% include datetime.html date=post.date format=include.format class='bo-archive-date' %}
         <span class="bo-archive-link-title{% if title_initial != empty and opening_punctuation contains title_initial %} bo-archive-link-title-hanging{% endif %}">{{ post.title | escape }}</span>
-        <span class="bo-archive-read-time">
-          {% include read-time.html content=post.content lang=reading_lang %}
-          <span aria-hidden="true">→</span>
-        </span>
+        {% if include.format %}
+          {% assign reading_lang = post.lang | default: site.lang %}
+          {% include datetime.html date=post.date format=include.format class='bo-archive-date' %}
+          <span class="bo-archive-read-time">
+            {% include read-time.html content=post.content lang=reading_lang %}
+          </span>
+        {% endif %}
       </a>
       {% if include.searchable %}<p class="bo-archive-snippet" hidden></p>{% endif %}
     </li>
