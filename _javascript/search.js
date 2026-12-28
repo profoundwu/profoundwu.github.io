@@ -52,7 +52,7 @@ function initializeArchiveSearch(search, archive) {
     section,
     rows: Array.from(section.querySelectorAll('li'), row => {
       const link = row.querySelector('a');
-      const title = link.querySelector('span');
+      const title = link.querySelector('.bo-archive-link-title');
       return { row, path: link.pathname, title, titleText: title.textContent, snippet: row.querySelector('.bo-archive-snippet') };
     })
   }));

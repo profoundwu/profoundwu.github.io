@@ -41,6 +41,12 @@ test('博客入口直接展示文章索引', async ({ page }) => {
   await expect(controls.getByRole('button', { name: '按时间' })).toHaveAttribute('aria-pressed', 'true');
   const bounds = await controls.boundingBox();
   expect(bounds.x + bounds.width / 2).toBeCloseTo(archive.x + archive.width / 2, 0);
+  const topbar = await page.locator('#topbar').boundingBox();
+  expect(topbar.x).toBeCloseTo(archive.x, 0);
+  expect(topbar.width).toBeCloseTo(archive.width, 0);
+  await expect(controls).toHaveCSS('border-radius', '9999px');
+  const year = page.locator('.bo-archive-year-title').first();
+  expect(await year.evaluate(element => getComputedStyle(element, '::after').borderTopWidth)).toBe('1px');
   await expect(page.getByRole('searchbox')).not.toBeVisible();
 });
 
@@ -167,7 +173,7 @@ async function openArticle(page) {
   await page.goto('./');
   // Media and code fixtures below target this article, regardless of publication order.
   const link = page.locator('#archive-timeline a[href$="/posts/write-prompts-like-assigning-tasks-to-an-intern/"]');
-  const title = await link.locator('span').innerText();
+  const title = await link.locator('.bo-archive-link-title').innerText();
   await link.click();
   await expect(page.locator('article[data-toc] > header h1')).toHaveText(title);
 }
@@ -242,9 +248,10 @@ for (const mode of ['light', 'dark']) {
     const dark = mode === 'dark';
     await page.emulateMedia({ colorScheme: mode });
     await page.goto('./');
-    const background = await page.locator('html').evaluate(element => getComputedStyle(element).getPropertyValue('--main-bg').trim());
-    await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', background);
-    await expect(page.locator('.bo-archive-year-title').first()).toHaveCSS('color', dark ? 'rgb(240, 243, 248)' : 'rgb(48, 49, 57)');
+    await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', dark ? '#101217' : '#faf8f5');
+    await expect(page.locator('body')).toHaveCSS('background-color', dark ? 'rgb(16, 18, 23)' : 'rgb(250, 248, 245)');
+    await expect(page.locator('.bo-archive-year-title').first()).toHaveCSS('color', dark ? 'rgb(119, 128, 150)' : 'rgb(117, 111, 104)');
+    await expect(page.getByRole('button', { name: '按时间' })).toHaveCSS('color', dark ? 'rgb(129, 163, 241)' : 'rgb(194, 65, 12)');
 
     await openArticle(page);
     await page.mouse.move(0, 0);
@@ -266,7 +273,7 @@ test('全文搜索命中仅出现在正文中的词，并可返回完整列表',
   await expect(rows).toHaveCount(0);
   await input.fill('recorderconfig');
   await expect(rows).toHaveCount(1);
-  await expect(rows.first().locator('a span')).toContainText('（三）：验证');
+  await expect(rows.first().locator('.bo-archive-link-title')).toContainText('（三）：验证');
   await expect(rows.first().locator('.bo-archive-snippet mark')).toHaveText('RecorderConfig');
   await expect(page.getByRole('status')).toHaveText('找到 1 篇文章');
 
@@ -309,7 +316,7 @@ test('索引首次聚焦才请求，失败可重试且加载期间使用最新�
   });
   await page.goto('./');
   const results = page.locator('.bo-archive-list li:visible');
-  const title = await results.first().locator('a span').innerText();
+  const title = await results.first().locator('.bo-archive-link-title').innerText();
   expect(requests).toBe(0);
 
   await page.getByRole('button', { name: '搜索', exact: true }).click();
@@ -330,17 +337,19 @@ test('索引首次聚焦才请求，失败可重试且加载期间使用最新�
     release();
   }
   await expect(results).toHaveCount(1);
-  await expect(results.first().locator('a span')).toHaveText(title);
+  await expect(results.first().locator('.bo-archive-link-title')).toHaveText(title);
   expect(requests).toBe(2);
 });
 
-test('文章索引按年显示日期，搜索和主题切换正常', async ({ page }) => {
+test('文章索引按年显示日期，搜索和主题切换正常', async ({ page, isMobile }) => {
   const requested = [];
   page.on('request', request => requested.push(request.url()));
   await page.goto('./');
   const dates = page.locator('#archive-timeline .bo-archive-date');
-  const firstTitle = page.locator('.bo-archive-list a span').first();
+  const firstTitle = page.locator('.bo-archive-link-title').first();
   await expect(dates.first()).toBeVisible();
+  await expect(dates.first()).toHaveCSS('font-variant-numeric', 'tabular-nums');
+  expect(parseFloat(await firstTitle.evaluate(element => getComputedStyle(element).textIndent))).toBeLessThan(0);
   for (const date of await dates.all()) {
     await expect(date).toHaveText(/^\d{2}\/\d{2}$/);
     await expect(date).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}T/);
@@ -349,6 +358,16 @@ test('文章索引按年显示日期，搜索和主题切换正常', async ({ pa
   const dateBox = await dates.first().boundingBox();
   const titleBox = await firstTitle.boundingBox();
   expect(titleBox.x - dateBox.x - dateBox.width).toBeGreaterThanOrEqual(8);
+  if (!isMobile) {
+    const firstRow = page.locator('#archive-timeline .bo-archive-list li').first();
+    const readTime = firstRow.locator('.bo-archive-read-time');
+    await expect(readTime).toHaveCSS('opacity', '0');
+    await firstRow.getByRole('link').hover();
+    await expect(readTime).toHaveCSS('opacity', '1');
+    await expect(readTime).toHaveText(/\d+ 分钟\s*→/);
+    await expect(dates.first()).toHaveCSS('color', 'rgb(174, 78, 29)');
+    await page.mouse.move(0, 0);
+  }
   expect(requested.some(url => /dayjs|simple-jekyll-search|loading-attribute-polyfill|\/misc\.min\.js/.test(url))).toBe(false);
   const date = await dates.first().innerText();
   const title = await firstTitle.innerText();
@@ -359,7 +378,7 @@ test('文章索引按年显示日期，搜索和主题切换正常', async ({ pa
   await page.getByRole('searchbox', { name: '搜索文章' }).fill(title);
   const results = page.locator('.bo-archive-list li:visible');
   await expect(results).toHaveCount(1);
-  await expect(results.first().locator('a span')).toHaveText(title);
+  await expect(results.first().locator('.bo-archive-link-title')).toHaveText(title);
 });
 
 test('目录链接定位章节并恢复正文滚动', async ({ page, isMobile, browserName }) => {
