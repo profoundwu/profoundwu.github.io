@@ -21,6 +21,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .toc-list{margin:0}
 a.toc-link{color:currentColor;height:100%}
 #toc-popup-content{position:relative;isolation:isolate}
+#toc-popup-content .toc-list .toc-list{padding-inline-start:.75rem}
 #toc-popup-content a.toc-link{position:relative;z-index:1;border-radius:8px;transition:color .16s ease}
 #toc-popup-content a.bo-toc-hover{color:var(--bo-toc-hover-color)}
 #toc-popup-content .bo-toc-glow{position:absolute;top:0;left:0;z-index:0;pointer-events:none;border-radius:8px;border:1px solid var(--bo-toc-glow-border);background:var(--bo-toc-glow-bg);box-shadow:var(--bo-toc-glow-shadow);opacity:0;transition:transform .18s cubic-bezier(.2,.7,.3,1),height .18s ease,width .18s ease,opacity .12s ease}

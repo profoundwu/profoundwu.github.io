@@ -381,6 +381,23 @@ test('文章索引按年显示日期，搜索和主题切换正常', async ({ pa
   await expect(results.first().locator('.bo-archive-link-title')).toHaveText(title);
 });
 
+test('弹出目录逐级缩进三级和四级标题', async ({ page, isMobile }) => {
+  if (!isMobile) await page.setViewportSize({ width: 900, height: 844 });
+  await page.goto('./posts/harnessing-ai-coding-constrain/');
+  await page.getByRole('button', { name: '打开目录' }).click();
+
+  const popup = page.locator('#toc-popup-content');
+  const branch = popup.locator(':scope > .toc-list > li').filter({
+    has: page.getByRole('link', { name: '软约束：把项目里的判断依据写清楚', exact: true })
+  });
+  const parent = branch.locator(':scope > a');
+  const child = branch.getByRole('link', { name: '写什么：记录智能体难以猜准的约定', exact: true });
+  const grandchild = branch.getByRole('link', { name: '目录结构与架构边界', exact: true });
+  const [parentBox, childBox, grandchildBox] = await Promise.all([parent, child, grandchild].map(link => link.boundingBox()));
+  expect(childBox.x - parentBox.x).toBeGreaterThanOrEqual(12);
+  expect(grandchildBox.x - childBox.x).toBeGreaterThanOrEqual(12);
+});
+
 test('目录链接定位章节并恢复正文滚动', async ({ page, isMobile, browserName }) => {
   await openArticle(page);
   if (isMobile) {
